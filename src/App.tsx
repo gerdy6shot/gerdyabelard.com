@@ -230,23 +230,60 @@ function HomePage() {
 
   return (
     <>
-      <section className="grid min-h-[calc(100vh-5rem)] grid-cols-1 items-center gap-8 bg-black px-6 pb-12 pt-28 sm:px-10 md:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] md:gap-12 md:px-16 md:pb-16 md:pt-32 lg:px-24">
-        <div className="flex h-full min-h-[28rem] items-center justify-center md:min-h-[38rem]">
-          <img
-            src="/images/gerdy-home-portrait.png"
-            alt="Gerdy Abelard seated in a white cardigan"
-            className="max-h-[72vh] w-full object-contain object-center grayscale contrast-105"
-            fetchPriority="high"
-          />
+      <section className="hero-stage relative isolate grid min-h-[calc(100vh-5rem)] grid-cols-1 items-center gap-8 overflow-hidden bg-[#070707] px-6 pb-12 pt-28 sm:px-10 md:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] md:gap-12 md:px-16 md:pb-16 md:pt-32 lg:px-24">
+        <div className="hero-stage__glow pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="hero-stage__vignette pointer-events-none absolute inset-0" aria-hidden="true" />
+
+        <div className="hero-stage__wordmark pointer-events-none absolute inset-x-0 top-16 z-0 flex select-none justify-center md:top-20" aria-hidden="true">
+          <span className="hero-stage__wordmark-text font-title-signature">Portfolio</span>
         </div>
-        <div className="border-t border-white/20 pt-5 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+
+        <div className="hero-meta absolute inset-x-6 top-24 z-30 flex items-center justify-between sm:inset-x-10 md:top-28 md:inset-x-16 lg:inset-x-24">
+          <span>
+            Portfolio <span className="text-white/35">[2026]</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            Available for freelance
+            <span className="hero-status-dot" aria-hidden="true" />
+          </span>
+        </div>
+
+        <div className="relative z-10 flex h-full min-h-[28rem] items-center justify-center md:min-h-[38rem]">
+          <div className="hero-portrait__frame relative w-full max-w-[32rem]">
+            <img
+              src="/images/gerdy-home-portrait.png"
+              alt="Gerdy Abelard seated in a white cardigan"
+              className="hero-portrait__img max-h-[70vh] w-full object-contain object-center"
+              fetchPriority="high"
+            />
+            <div className="hero-portrait__tint pointer-events-none absolute inset-0" aria-hidden="true" />
+          </div>
+        </div>
+
+        <div className="relative z-10 border-t border-white/20 pt-5 md:border-l md:border-t-0 md:pl-10 md:pt-0">
           <h1 className="font-title-signature text-[clamp(2rem,5vw,4.5rem)] uppercase leading-none tracking-[0.12em] text-white">
             Gerdy Abelard
           </h1>
           <p className="mt-5 font-['GFS_Didot',serif] text-base italic tracking-[0.08em] text-white/65 sm:text-lg">
             Director · Photographer · Founder
           </p>
-          <div className="mt-7 flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-8 font-title-signature text-[10px] uppercase tracking-[0.15em] text-white/70 sm:text-xs">
+
+          <div className="mt-6 grid grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-4">
+            {[
+              { value: "3+", label: "Years Experience" },
+              { value: "40+", label: "Projects Completed" },
+              { value: "20+", label: "Happy Clients" },
+            ].map((stat) => (
+              <div key={stat.label} className="px-3 first:pl-0 last:pr-0">
+                <div className="font-title-signature text-2xl leading-none text-white md:text-3xl">
+                  {stat.value}
+                </div>
+                <div className="hero-stat-label mt-2">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-7 flex flex-col items-start gap-1 font-title-signature text-[10px] uppercase tracking-[0.15em] text-white/70 sm:flex-row sm:items-center sm:gap-8 sm:text-xs">
             <a
               href="https://comviewmedia.com/motion"
               className="inline-flex min-h-11 items-center hover:text-white transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-white"
