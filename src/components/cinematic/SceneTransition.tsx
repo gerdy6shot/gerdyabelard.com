@@ -5,7 +5,7 @@ import { useAudioSystem } from '../../audio/AudioManager';
 
 interface SceneTransitionProps {
   isActive?: boolean;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 type TransitionLevel = 'title' | 'project' | 'world';
