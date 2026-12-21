@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { useAudioSystem } from '../../audio/AudioManager';
 
 interface SceneTransitionProps {
+  isActive?: boolean;
   children: React.ReactNode;
 }
 
@@ -112,11 +113,11 @@ export const SceneTransition: React.FC<SceneTransitionProps> = ({ children }) =>
           initial={currentVariant.initial}
           animate={{
             ...currentVariant.animate,
-            transition: currentVariant.transitionAnimate,
+            transition: currentVariant.transitionAnimate as any,
           }}
           exit={{
             ...currentVariant.exit,
-            transition: currentVariant.transitionExit,
+            transition: currentVariant.transitionExit as any,
           }}
           className="w-full min-h-screen relative"
         >

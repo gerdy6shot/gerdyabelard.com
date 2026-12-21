@@ -342,7 +342,7 @@ export const ProjectManager: React.FC = () => {
                         {project.title}
                       </h3>
                       {project.featured && (
-                        <Star className="w-3.5 h-3.5 text-[#c5a059] fill-[#c5a059]" title="Featured Masterwork" />
+                        <span title="Featured Masterwork"><Star className="w-3.5 h-3.5 text-[#c5a059] fill-[#c5a059]" /></span>
                       )}
                     </div>
                     <div className="text-[10px] font-mono text-[#8a8a8a] uppercase tracking-wider truncate">
