@@ -187,13 +187,15 @@
   align-items: baseline;
   justify-content: center;
   width: 100%;
-  font-family: 'Bodoni Moda', 'Didot', 'Didot HTF', 'Bodoni MT', serif;
-  font-weight: 900;
+  font-family: var(--font-didone);
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 600;
   text-transform: uppercase;
   color: #ffffff;
   user-select: none;
   white-space: nowrap;
-  font-variation-settings: "opsz" 96, "wght" 900;
+  font-variation-settings: 'opsz' 96, 'wght' 600;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -201,21 +203,21 @@
 
 .word-gerdy {
   font-size: clamp(2.6rem, 7.5vw, 7.5rem);
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1;
   color: #ffffff;
-  font-variation-settings: "opsz" 96, "wght" 900;
+  font-variation-settings: "opsz" 96, 'wght' 600;
   display: inline-block;
 }
 
 .word-abelard {
   font-size: clamp(2.6rem, 7.5vw, 7.5rem);
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1;
   color: #ffffff;
-  font-variation-settings: "opsz" 96, "wght" 900;
+  font-variation-settings: "opsz" 96, 'wght' 600;
   margin-left: -0.15em;
   transform: translateY(-0.35em);
   display: inline-block;
