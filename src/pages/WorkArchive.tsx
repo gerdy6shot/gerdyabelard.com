@@ -9,6 +9,23 @@ import { PageReveal } from '../components/cinematic/PageReveal';
 
 import { CinematicSceneHero } from '../components/cinematic/CinematicSceneHero';
 
+// Local portfolio entry. Year 0 means the release year is undisclosed.
+const SHAWTY_ARCHIVE_PROJECT: DbArchiveProject = {
+  id: 'local-shawty',
+  title: 'SHAWTY',
+  slug: 'shawty',
+  category: 'Music Video',
+  year: 0,
+  client: null,
+  short_description: 'Music video.',
+  featured: false,
+  cover_image: '/images/projects/shawty/shawty-48s.jpg',
+  hero_image: '/images/projects/shawty/shawty-48s.jpg',
+  status: 'published',
+  created_at: '',
+  updated_at: '',
+};
+
 export const WorkArchive: React.FC = () => {
   const [projects, setProjects] = useState<DbArchiveProject[]>([]);
   const [loading, setLoading] = useState(true);
@@ -30,7 +47,10 @@ export const WorkArchive: React.FC = () => {
             .order('year', { ascending: false });
 
           if (!error && data && data.length > 0) {
-            setProjects(data as DbArchiveProject[]);
+            setProjects([
+                ...(data as DbArchiveProject[]).filter((project) => project.slug !== 'shawty'),
+                SHAWTY_ARCHIVE_PROJECT,
+              ]);
             setLoading(false);
             return;
           }
@@ -53,7 +73,10 @@ export const WorkArchive: React.FC = () => {
           updated_at: p.created_at,
         }));
 
-        setProjects(fallbackProjects);
+        setProjects([
+            ...fallbackProjects.filter((project) => project.slug !== 'shawty'),
+            SHAWTY_ARCHIVE_PROJECT,
+          ]);
       } catch (err) {
         console.error('Error loading director archive:', err);
       } finally {
@@ -116,7 +139,7 @@ export const WorkArchive: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="relative bg-[#0d0d10] border border-[#22222c] overflow-hidden group"
           >
-            <Link to={`/projects/${featuredProject.slug}`} className="block">
+            <Link to={`/work/${featuredProject.slug}`} className="block">
               <div className="relative aspect-[21/9] sm:aspect-[21/8] bg-[#121218] overflow-hidden">
                 <img
                   src={featuredProject.hero_image || featuredProject.cover_image || ''}
@@ -136,7 +159,7 @@ export const WorkArchive: React.FC = () => {
                 <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 sm:right-10 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
                   <div className="space-y-2 max-w-2xl">
                     <span className="text-[10px] font-mono text-[#8a8a8a] tracking-[0.3em] uppercase block">
-                      {featuredProject.category} // {featuredProject.year}
+                      {featuredProject.category} // {featuredProject.year || '—'}
                     </span>
                     <h2 className="font-serif-display text-3xl sm:text-5xl text-[#ffffff] uppercase tracking-wide group-hover:text-[#c5a059] transition-colors">
                       {featuredProject.title}
@@ -257,7 +280,7 @@ export const WorkArchive: React.FC = () => {
                 transition={{ duration: 0.5, delay: idx * 0.05 }}
               >
                 <Link
-                  to={`/projects/${project.slug}`}
+                  to={`/work/${project.slug}`}
                   onMouseEnter={() => setHoveredProjectId(project.id)}
                   onMouseLeave={() => setHoveredProjectId(null)}
                   className="group bg-[#0d0d10] border border-[#22222c] overflow-hidden transition-all duration-500 hover:border-[#c5a059] flex flex-col justify-between h-full"
@@ -276,7 +299,7 @@ export const WorkArchive: React.FC = () => {
                     </div>
 
                     <div className="absolute bottom-4 right-4 bg-[#08080a]/90 backdrop-blur-md px-2.5 py-1 border border-[#22222c] font-mono text-[10px] text-[#f4f3ef]">
-                      {project.year}
+                      {project.year || '—'}
                     </div>
                   </div>
 
@@ -315,14 +338,14 @@ export const WorkArchive: React.FC = () => {
               >
                 <div className="absolute -left-[31px] top-6 w-2.5 h-2.5 rounded-full bg-[#22222c] group-hover:bg-[#c5a059] transition-colors border-2 border-[#08080a]" />
                 <Link
-                  to={`/projects/${project.slug}`}
+                  to={`/work/${project.slug}`}
                   className="block bg-[#0d0d10] border border-[#22222c] p-6 hover:border-[#c5a059] transition-all"
                 >
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-3">
                         <span className="text-[10px] font-mono text-[#c5a059] uppercase tracking-widest">
-                          {project.year} // {project.category}
+                          {project.year || '—'} // {project.category}
                         </span>
                       </div>
                       <h3 className="font-serif-display text-xl text-[#f4f3ef] group-hover:text-[#c5a059] transition-colors uppercase">
@@ -352,7 +375,7 @@ export const WorkArchive: React.FC = () => {
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
               >
                 <Link
-                  to={`/projects/${project.slug}`}
+                  to={`/work/${project.slug}`}
                   className="group block bg-[#0d0d10] border border-[#22222c] overflow-hidden hover:border-[#c5a059] transition-all"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center p-8 sm:p-12">
@@ -367,7 +390,7 @@ export const WorkArchive: React.FC = () => {
                     <div className="space-y-6">
                       <div className="space-y-2">
                         <span className="text-[10px] font-mono text-[#c5a059] uppercase tracking-[0.3em] block">
-                          CHAPTER {idx + 1} // {project.category} ({project.year})
+                          CHAPTER {idx + 1} // {project.category} ({project.year || '—'})
                         </span>
                         <h2 className="font-serif-display text-3xl sm:text-5xl text-[#ffffff] uppercase tracking-wide group-hover:text-[#c5a059] transition-colors">
                           {project.title}
@@ -397,7 +420,7 @@ export const WorkArchive: React.FC = () => {
                 transition={{ duration: 0.3, delay: idx * 0.02 }}
               >
                 <Link
-                  to={`/projects/${project.slug}`}
+                  to={`/work/${project.slug}`}
                   className="group block bg-[#0d0d10] border border-[#22222c] p-2 hover:border-[#c5a059] transition-all text-center space-y-2"
                 >
                   <div className="aspect-[4/3] bg-[#121218] overflow-hidden border border-[#1a1a22]">
