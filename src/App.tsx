@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
+import UnfazedHome from "./components/unfazed/UnfazedHome";
 
 interface ProjectItem {
   id: string;
@@ -840,10 +841,10 @@ export default function App() {
           entered ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
-        <Header />
+        {location.pathname !== "/" && <Header />}
 
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<UnfazedHome />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/film" element={<FilmPage />} />
           <Route path="/ventures" element={<VenturesPage />} />

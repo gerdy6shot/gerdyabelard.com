@@ -1,0 +1,181 @@
+.unfazed {
+  --void: #030405;
+  --bone: #F2F0EB;
+  --crt-glow: #8FA8A0;
+  --crt-glow-warm: #C8A37E;
+
+  --unfazed-font-display: "Helvetica Neue", "Arial Black", Arial, sans-serif;
+  --unfazed-font-body: Inter, "Helvetica Neue", Arial, sans-serif;
+  --unfazed-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --unfazed-header-height: 72px;
+  --unfazed-gutter: clamp(16px, 3vw, 40px);
+
+  width: 100%;
+  min-height: 100vh;
+  background: var(--void);
+  color: var(--bone);
+  font-family: var(--unfazed-font-body);
+}
+
+/* The app root clips horizontally with overflow-x: hidden, which turns it into
+   a scroll container and breaks sticky positioning. Use clip on this page only. */
+body:has(.unfazed) > #root > div {
+  overflow-x: clip;
+}
+
+.unfazed a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.unfazed a:focus-visible {
+  outline: 1px solid var(--crt-glow);
+  outline-offset: 3px;
+}
+
+.unfazed-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 55;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: var(--unfazed-header-height);
+  padding-inline: var(--unfazed-gutter);
+  background: var(--void);
+  border-bottom: 1px solid color-mix(in srgb, var(--bone) 12%, transparent);
+  font-family: var(--unfazed-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.unfazed .unfazed-header__brand {
+  flex: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.unfazed-header__divider {
+  color: color-mix(in srgb, var(--bone) 35%, transparent);
+}
+
+.unfazed-header__nav {
+  margin-left: auto;
+  min-width: 0;
+}
+
+.unfazed-header__list {
+  display: flex;
+  align-items: center;
+  gap: 8px clamp(16px, 2vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.unfazed-header__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.unfazed-header__list a:hover,
+.unfazed .unfazed-header__brand:hover {
+  color: var(--crt-glow);
+}
+
+/* Full-bleed stages stay 100vh; inner content in later phases should inset by
+   --unfazed-header-height. */
+.scene-bodies,
+.scene-unfazed,
+.work-handoff {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  scroll-margin-top: var(--unfazed-header-height);
+}
+
+.scene-bodies {
+  height: 100vh;
+  overflow: clip;
+}
+
+.scene-unfazed {
+  height: 250vh;
+}
+
+.scene-unfazed__stage {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100vh;
+  overflow: clip;
+}
+
+.work-handoff {
+  min-height: 100vh;
+  padding-top: var(--unfazed-header-height);
+}
+
+.unfazed-footer {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  width: 100%;
+  padding: 32px var(--unfazed-gutter);
+  border-top: 1px solid color-mix(in srgb, var(--bone) 12%, transparent);
+  background: var(--void);
+  color: var(--crt-glow-warm);
+  font-family: var(--unfazed-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .unfazed {
+    --unfazed-header-height: 108px;
+  }
+
+  .unfazed-header {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 0;
+    padding-block: 10px 4px;
+  }
+
+  .unfazed-header__divider,
+  .unfazed-footer__divider {
+    display: none;
+  }
+
+  .unfazed-header__nav {
+    margin-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .unfazed-header__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .unfazed-header__list {
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 10px;
+    letter-spacing: 0.03em;
+  }
+}
