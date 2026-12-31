@@ -43,17 +43,32 @@ export default function BodiesScene() {
 
           gsap.fromTo(
             media,
-            { yPercent: 0, scale: 1, opacity: 1 },
+            { yPercent: 0, scale: 1 },
             {
               yPercent: -12,
               scale: 1.02,
-              opacity: 0,
               ease: "none",
               force3D: true,
               scrollTrigger: {
                 trigger: sceneRef.current,
                 start: "top top",
                 end: "bottom top",
+                scrub: true,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+          // Finish fading before Act I leaves the viewport.
+          gsap.fromTo(
+            media,
+            { opacity: 1 },
+            {
+              opacity: 0,
+              ease: "sine.inOut",
+              scrollTrigger: {
+                trigger: sceneRef.current,
+                start: "top top",
+                end: "bottom 25%",
                 scrub: true,
                 invalidateOnRefresh: true,
               },

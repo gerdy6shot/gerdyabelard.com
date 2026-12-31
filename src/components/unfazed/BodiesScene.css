@@ -58,9 +58,15 @@
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    transparent 56%,
-    color-mix(in srgb, var(--void) 24%, transparent) 70%,
-    color-mix(in srgb, var(--void) 72%, transparent) 85%,
+    transparent 65%,
+    color-mix(in srgb, var(--void) 4%, transparent) 68.75%,
+    color-mix(in srgb, var(--void) 16%, transparent) 72.5%,
+    color-mix(in srgb, var(--void) 32%, transparent) 76.25%,
+    color-mix(in srgb, var(--void) 50%, transparent) 80%,
+    color-mix(in srgb, var(--void) 68%, transparent) 83.75%,
+    color-mix(in srgb, var(--void) 84%, transparent) 87.5%,
+    color-mix(in srgb, var(--void) 96%, transparent) 91.25%,
+    var(--void) 95%,
     var(--void) 100%
   );
 }
