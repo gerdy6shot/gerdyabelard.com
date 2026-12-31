@@ -608,9 +608,14 @@ export default function App() {
             : "opacity-100 scale-100 cursor-pointer"
         }`}
       >
-        <span className="wordmark-wrapper hover:opacity-75 transition-opacity duration-700 motion-reduce:transition-none">
-          <span className="word-gerdy">GERDY</span>
-          <span className="word-abelard">ABELARD</span>
+        <span className="flex flex-col items-center justify-center gap-8 px-4 hover:opacity-80 transition-opacity duration-700 motion-reduce:transition-none">
+          <span className="wordmark-wrapper">
+            <span className="word-gerdy">GERDY</span>
+            <span className="word-abelard">ABELARD</span>
+          </span>
+          <span className="font-title-signature text-[11px] sm:text-xs tracking-[0.35em] uppercase text-white/65">
+            ENTER
+          </span>
         </span>
       </button>
 

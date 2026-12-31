@@ -1,526 +1,68 @@
 .unfazed .scene-unfazed__stage {
-  --crt-cabinet: color-mix(in srgb, var(--bone) 72%, var(--crt-glow-warm));
-  --crt-cabinet-dark: color-mix(in srgb, var(--void) 78%, var(--crt-glow-warm));
-  --crt-wood: #6b4630;
-  --crt-wood-dark: #26160e;
-  --crt-wood-light: #9a6a45;
-  --crt-black: #191b1d;
-  --crt-black-dark: #08090a;
-  --crt-silver: #b7b3aa;
-  --crt-silver-dark: #55534e;
-  --crt-tower-ratio: 0.9232;
-
   isolation: isolate;
   background: var(--void);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
 }
 
-.scene-unfazed__glow {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 44% 40% at 38% 46%,
-      color-mix(in srgb, var(--crt-glow) 18%, transparent),
-      transparent 72%
-    ),
-    radial-gradient(
-      ellipse 40% 38% at 66% 48%,
-      color-mix(in srgb, var(--crt-glow-warm) 14%, transparent),
-      transparent 72%
-    );
-}
-
-.scene-unfazed__stars {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.42;
-  background-image:
-    radial-gradient(circle at 7% 18%, var(--bone) 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 16% 43%, var(--bone) 0 0.7px, transparent 1.4px),
-    radial-gradient(circle at 23% 12%, var(--crt-glow) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 11% 67%, var(--bone) 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 29% 29%, var(--bone) 0 0.6px, transparent 1.3px),
-    radial-gradient(circle at 38% 16%, var(--bone) 0 0.9px, transparent 1.7px),
-    radial-gradient(circle at 63% 13%, var(--bone) 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 72% 27%, var(--crt-glow-warm) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 81% 16%, var(--bone) 0 0.7px, transparent 1.4px),
-    radial-gradient(circle at 91% 34%, var(--bone) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 77% 48%, var(--bone) 0 0.7px, transparent 1.4px),
-    radial-gradient(circle at 95% 61%, var(--crt-glow) 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 85% 73%, var(--bone) 0 0.7px, transparent 1.4px),
-    radial-gradient(circle at 3% 39%, var(--bone) 0 0.6px, transparent 1.3px),
-    radial-gradient(circle at 20% 78%, var(--bone) 0 0.8px, transparent 1.5px),
-    radial-gradient(circle at 52% 9%, var(--bone) 0 0.6px, transparent 1.3px),
-    radial-gradient(circle at 46% 6%, var(--bone) 0 0.7px, transparent 1.4px),
-    radial-gradient(circle at 58% 22%, var(--bone) 0 0.6px, transparent 1.2px);
-}
-
-/* 3:4 reference frame. Portrait is width-fitted and bottom-aligned.
-   Landscape is height-fitted below the header and centered, so the
-   tower silhouette is not stretched. */
+/* 3:4 reference frame matching the 1500x2000 uploaded photograph.
+   Landscape: height-fitted below the header and centered.
+   Portrait: width-fitted (with a gentle cap on tall phones that keeps the
+   entire UNFAZED wordmark visible). */
 .scene-unfazed__frame {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  bottom: 0;
+  position: relative;
   width: 100%;
   height: min(100%, calc(100vw * 4 / 3));
-  background: transparent;
-  overflow: visible;
-  pointer-events: none;
+  background: var(--void);
+  transform-origin: center center;
 }
 
-.crt-tower {
-  position: absolute;
-  z-index: 1;
-  left: 9%;
-  top: 8%;
-  width: 86.9%;
-  aspect-ratio: var(--crt-tower-ratio);
-}
-
-/* Physical CRT cabinet with recessed bezel, outer bevel highlight, and ambient
-   phosphor spill onto neighboring sets. Positions/rotations come untouched
-   from crt-layout.json. */
-.crt {
-  --crt-signal: var(--crt-glow);
-  position: absolute;
-  box-sizing: border-box;
-  display: flex;
-  gap: 4%;
-  padding: 6px 5px 7px 6px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 7% 6.5% 6% 6.5% / 9% 8.5% 8% 8.5%;
-  background:
-    linear-gradient(
-      148deg,
-      color-mix(in srgb, var(--crt-black) 84%, var(--bone)) 0%,
-      var(--crt-black) 38%,
-      var(--crt-black-dark) 100%
-    );
-  box-shadow:
-    inset 0 0 18px rgba(0, 0, 0, 0.95),
-    inset 0 0 4px rgba(255, 255, 255, 0.12),
-    inset 2px 2px 3px rgba(255, 255, 255, 0.14),
-    inset -4px -5px 9px rgba(0, 0, 0, 0.85),
-    0 12px 24px rgba(0, 0, 0, 0.88),
-    0 0 28px color-mix(in srgb, var(--crt-signal) 24%, transparent);
-}
-
-.crt--wood {
-  border-color: color-mix(in srgb, var(--crt-wood-light) 55%, var(--void));
-  background:
-    repeating-linear-gradient(
-      92deg,
-      color-mix(in srgb, var(--crt-wood-dark) 58%, transparent) 0 2px,
-      transparent 2px 7px
-    ),
-    linear-gradient(
-      148deg,
-      var(--crt-wood-light) 0%,
-      var(--crt-wood) 46%,
-      var(--crt-wood-dark) 100%
-    );
-}
-
-.crt--silver {
-  border-color: color-mix(in srgb, var(--bone) 42%, var(--void));
-  background:
-    linear-gradient(
-      148deg,
-      color-mix(in srgb, var(--crt-silver) 82%, var(--bone)) 0%,
-      var(--crt-silver) 40%,
-      var(--crt-silver-dark) 100%
-    );
-}
-
-.crt--black {
-  background:
-    linear-gradient(
-      148deg,
-      color-mix(in srgb, var(--crt-black) 68%, #3c4044) 0%,
-      var(--crt-black) 46%,
-      var(--crt-black-dark) 100%
-    );
-}
-
-.crt__antenna {
-  position: absolute;
-  left: 18%;
-  bottom: calc(100% - 2px);
-  width: 64%;
-  height: 62%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.crt__antenna path {
-  fill: none;
-  stroke: color-mix(in srgb, var(--bone) 72%, var(--void));
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.crt__antenna circle {
-  fill: color-mix(in srgb, var(--bone) 78%, var(--void));
-}
-
-.crt__antenna .crt__antenna-base {
-  fill: color-mix(in srgb, var(--bone) 36%, var(--void));
-}
-
-.crt--warm {
-  --crt-signal: var(--crt-glow-warm);
-}
-
-/* Recessed curved glass tube */
-.crt__screen {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  border-radius: min(14px, 13%) / min(18px, 16%);
-  border: 2px solid #070809;
-  background: radial-gradient(
-    ellipse at 45% 40%,
-    color-mix(in srgb, var(--crt-signal) 82%, var(--bone)) 0%,
-    var(--crt-signal) 48%,
-    color-mix(in srgb, var(--crt-signal) 55%, var(--void)) 100%
-  );
-  box-shadow:
-    inset 0 0 18px rgba(0, 0, 0, 0.95),
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 0 18px color-mix(in srgb, var(--crt-signal) 34%, transparent);
-}
-
-/* Combined glass reflection, fine scanlines, radial corner vignette, and deep
-   tube-edge inset shadow so each screen reads as curved physical glass. */
-.crt__screen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      115deg,
-      rgba(255, 255, 255, 0.17) 0%,
-      rgba(255, 255, 255, 0.04) 22%,
-      transparent 30%,
-      transparent 72%,
-      rgba(255, 255, 255, 0.07) 100%
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(0, 0, 0, 0.26) 0 1px,
-      transparent 1px 3px
-    ),
-    radial-gradient(
-      ellipse at center,
-      transparent 52%,
-      rgba(0, 0, 0, 0.78) 100%
-    );
-  box-shadow:
-    inset 0 0 22px 7px rgba(0, 0, 0, 0.84),
-    inset 0 1px 2px rgba(255, 255, 255, 0.14);
-}
-
-.crt__media {
-  position: absolute;
-  inset: 0;
+.scene-unfazed__picture {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  filter: contrast(1.22) saturate(0.82) brightness(0.92);
-  transform: scale(1.03);
 }
 
-.crt__tint,
-.crt__scanlines,
-.crt__glass {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.crt__tint {
-  z-index: 1;
-  background: radial-gradient(
-    ellipse at 50% 45%,
-    color-mix(in srgb, var(--crt-signal) 14%, transparent) 0%,
-    color-mix(in srgb, var(--crt-signal) 26%, transparent) 100%
-  );
-  mix-blend-mode: soft-light;
-}
-
-.crt__scanlines {
-  z-index: 2;
-  opacity: 0.35;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.04) 0px,
-    rgba(255, 255, 255, 0.04) 1px,
-    transparent 1px,
-    transparent 4px
-  );
-}
-
-.crt__glass {
-  z-index: 3;
-  background: radial-gradient(
-    ellipse 85% 42% at 32% 12%,
-    rgba(255, 255, 255, 0.12) 0%,
-    transparent 65%
-  );
-}
-
-.crt__controls {
-  flex: 0 0 14%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12%;
-  padding-top: 6%;
-}
-
-.crt__knob {
-  display: block;
-  width: 58%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 30%,
-    color-mix(in srgb, var(--bone) 55%, var(--void)),
-    var(--void) 78%
-  );
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.18),
-    0 1px 3px rgba(0, 0, 0, 0.9);
-}
-
-.crt__speaker {
-  width: 78%;
-  flex: 1;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.8) 0 2px,
-    transparent 2px 5px
-  );
-}
-
-/* Seamless floor ambient glow & reflection — fades completely into #030405
-   with zero rectangular box edges at any viewport. */
-.scene-unfazed__floor-reflection {
-  position: absolute;
-  z-index: 2;
-  left: -12%;
-  top: 74%;
-  width: 124%;
-  height: 26%;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      ellipse 44% 52% at 50% 24%,
-      color-mix(in srgb, var(--crt-glow) 13%, transparent) 0%,
-      color-mix(in srgb, var(--crt-glow-warm) 7%, transparent) 38%,
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 54% 38% at 50% 18%,
-      rgba(255, 255, 255, 0.045) 0%,
-      transparent 68%
-    );
-}
-
-.scene-unfazed__floor {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  top: 78.2%;
-  width: 100%;
-  height: 21.8%;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 12%,
-    black 88%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 12%,
-    black 88%,
-    transparent 100%
-  );
-}
-
-.scene-unfazed__cables {
-  fill: none;
-  stroke: #141618;
-  stroke-width: 7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.78;
-}
-
-/* Soft contact shadow strictly on the floor under the stool legs and boot
-   (separate element below the figure; never applied to .scene-unfazed__figure). */
-.scene-unfazed__stool-shadow {
-  position: absolute;
-  z-index: 3;
-  left: 34%;
-  top: 83.2%;
-  width: 38%;
-  height: 6.4%;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse 50% 48% at 50% 50%,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.45) 48%,
-    transparent 76%
-  );
-}
-
-/* Live geometric extended bold sans italic wordmark — same lockup bounds,
-   transparent background, overflow visible, zero clipping on all viewports. */
-.scene-unfazed__lockup {
-  position: absolute;
-  z-index: 4;
-  left: 6.73%;
-  top: 84.65%;
-  width: 86.6%;
-  container-type: inline-size;
-  background: transparent;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.scene-unfazed__title {
-  margin: 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  background: transparent;
-  overflow: visible;
-}
-
-.scene-unfazed__wordmark {
-  display: inline-block;
-  font-family: var(--unfazed-font-display);
-  font-weight: 900;
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125, "wght" 900;
-  font-size: 14.2cqi;
-  line-height: 0.9;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  padding-inline: 0.08em;
-  padding-bottom: 0.14em;
-  transform: skewX(-10deg);
-  overflow: visible;
-  color: #f4f3ef;
-  background: linear-gradient(180deg, #ffffff 0%, #d8d8d8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.scene-unfazed__figure {
-  position: absolute;
-  z-index: 5;
-  left: 35.67%;
-  top: 39.3%;
-  width: 39.73%;
-  height: 49.45%;
-  /* No filters, glow, shadow or blending: the figure renders exactly as the photo. */
-  filter: none;
-  opacity: 1;
-  mix-blend-mode: normal;
-}
-
-.scene-unfazed__figure img,
-.scene-unfazed__standin {
+.scene-unfazed__photo {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-}
-
-.scene-unfazed__figure img[hidden] {
-  display: none;
-}
-
-.scene-unfazed__stool ellipse {
-  fill: color-mix(in srgb, var(--void) 65%, var(--crt-glow-warm));
-}
-
-.scene-unfazed__stool path {
-  fill: none;
-  stroke: color-mix(in srgb, var(--void) 62%, var(--crt-glow-warm));
-  stroke-width: 13;
-  stroke-linecap: round;
-}
-
-.scene-unfazed__body {
-  fill: color-mix(in srgb, var(--void) 79%, var(--bone));
-}
-
-.scene-unfazed__crossed-leg {
-  stroke: color-mix(in srgb, var(--void) 88%, var(--crt-glow));
-  stroke-width: 6;
-  stroke-linejoin: round;
-  paint-order: stroke;
+  /* Unaltered photograph: no filters, tint, glow, blur, or recolor. */
+  filter: none;
+  opacity: 1;
 }
 
 @media (orientation: landscape) {
   .scene-unfazed__frame {
-    left: 50%;
     width: min(
       100%,
       calc((100vh - var(--unfazed-header-height)) * 3 / 4)
     );
     height: calc(100vh - var(--unfazed-header-height));
-    transform: translateX(-50%);
   }
 }
 
-/* Tall portrait screens: enlarge the reference frame to the height below the
-   header and crop both sides equally. Never shrink below the width-fitted
-   size, which keeps tablets such as 820x1180 unchanged.
-   The cap keeps the figure and the center of the tower on screen. */
 @media (orientation: portrait) {
   .scene-unfazed__frame {
+    /* UNFAZED spans ~86.6% of the 3:4 photo width (x: 6.73%..93.33%), so capping
+       portrait width at 112vw fills tall phones while keeping every letter of
+       UNFAZED 100% visible with side margin. */
     --portrait-frame-width: max(
       100vw,
-      min(150vw, calc((100vh - var(--unfazed-header-height)) * 3 / 4))
+      min(112vw, calc((100vh - var(--unfazed-header-height)) * 3 / 4))
     );
-    left: 50%;
     width: var(--portrait-frame-width);
     height: calc(var(--portrait-frame-width) * 4 / 3);
-    transform: translateX(-50%);
+    flex: none;
   }
+}
 
-  /* Keep the whole wordmark visible on 360px–390px phones without clipping. */
-  .scene-unfazed__lockup {
-    left: calc(50% - min(43.3%, 46.67vw));
-    width: min(86.6%, 93.34vw);
-  }
-
-  .crt {
-    padding: 3px 2px 3px 3px;
+@media (prefers-reduced-motion: reduce) {
+  .scene-unfazed__frame {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }
