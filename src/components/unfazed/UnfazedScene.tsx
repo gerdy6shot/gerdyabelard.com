@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import crtLayout from "./crt-layout.json";
 import crtMedia from "./crt-media.json";
 import "./UnfazedScene.css";
@@ -17,6 +20,8 @@ import "./UnfazedScene.css";
  * lockup (4) < seated figure (5). In the reference the extended boot overlaps
  * the top of the wordmark, so the figure sits in front of the lockup.
  */
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const PORTRAIT_QUERY = "(orientation: portrait)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -252,6 +257,98 @@ export default function UnfazedScene() {
     };
   }, []);
 
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          motion: "(prefers-reduced-motion: no-preference)",
+          reduce: REDUCED_MOTION_QUERY,
+        },
+        (context) => {
+          const scene = sceneRef.current;
+          if (!scene || context.conditions?.reduce) return;
+
+          const tower = scene.querySelector<HTMLElement>(".crt-tower");
+          const crts = Array.from(scene.querySelectorAll<HTMLElement>(".crt"));
+          const floor = scene.querySelector<HTMLElement>(".scene-unfazed__floor");
+          const figure = scene.querySelector<HTMLElement>(".scene-unfazed__figure");
+          const wordmark = scene.querySelector<HTMLElement>(".scene-unfazed__wordmark");
+          if (!tower || !figure || !wordmark) return;
+
+          // Sort CRTs bottom-to-top by their normalized vertical position so rows rise in sequence
+          const sortedCrts = [...crts].sort(
+            (a, b) => parseFloat(b.style.top || "0") - parseFloat(a.style.top || "0"),
+          );
+
+          const tl = gsap.timeline({
+            defaults: { ease: "power2.out", force3D: true },
+            scrollTrigger: {
+              trigger: scene,
+              start: "top 85%",
+              end: "bottom bottom",
+              scrub: 0.35,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          // 1. CRT tower rises into place with row-ordered stagger
+          tl.fromTo(
+            tower,
+            { yPercent: 20, opacity: 0.15 },
+            { yPercent: 0, opacity: 1, duration: 0.45 },
+            0,
+          );
+          tl.fromTo(
+            sortedCrts,
+            { y: 26, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.32, stagger: 0.018 },
+            0.02,
+          );
+
+          // 2. Floor and cables settle in
+          if (floor) {
+            tl.fromTo(floor, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.18);
+          }
+
+          // 3. Seated figure rises into place
+          tl.fromTo(
+            figure,
+            { yPercent: 12, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.36 },
+            0.22,
+          );
+
+          // 4. UNFAZED wordmark tracks tight into its exact final geometry
+          tl.fromTo(
+            wordmark,
+            { scaleX: 1.24, yPercent: 22, opacity: 0, transformOrigin: "50% 50%" },
+            { scaleX: 1, yPercent: 0, opacity: 1, duration: 0.34 },
+            0.34,
+          );
+
+          // 5. Hold the exact reference-matched composition before releasing to #work-handoff
+          tl.to({}, { duration: 0.32 });
+        },
+      );
+
+      return () => mm.revert();
+    },
+    { scope: sceneRef, dependencies: [portrait] },
+  );
+
+  useEffect(() => {
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 400);
+    return () => {
+      window.removeEventListener("load", onLoad);
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   const layout = portrait ? layouts.mobile : layouts.desktop;
   const shouldPlay = nearViewport && tabVisible && !reduced;
 
@@ -275,7 +372,7 @@ export default function UnfazedScene() {
                 top: `${crt.y * 100}%`,
                 width: `${crt.w * 100}%`,
                 height: `${crt.h * 100}%`,
-                transform: `rotate(${crt.rotation}deg)`,
+                rotate: `${crt.rotation}deg`,
                 zIndex: crt.z,
               } satisfies CSSProperties;
 
@@ -356,6 +453,7 @@ export default function UnfazedScene() {
               width={596}
               height={989}
               hidden={figureMissing}
+              onLoad={() => ScrollTrigger.refresh()}
               onError={() => setFigureMissing(true)}
             />
             {figureMissing && <SeatedStandIn />}

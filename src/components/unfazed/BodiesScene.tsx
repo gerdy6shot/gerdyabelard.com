@@ -43,10 +43,11 @@ export default function BodiesScene() {
 
           gsap.fromTo(
             media,
-            { yPercent: 0, scale: 1 },
+            { yPercent: 0, scale: 1, opacity: 1 },
             {
-              yPercent: -18,
+              yPercent: -24,
               scale: 1.08,
+              opacity: 0,
               ease: "none",
               force3D: true,
               scrollTrigger: {
