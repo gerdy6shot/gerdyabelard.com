@@ -1,0 +1,279 @@
+.unfazed .scene-unfazed__stage {
+  --crt-cabinet: color-mix(in srgb, var(--bone) 72%, var(--crt-glow-warm));
+  --crt-cabinet-dark: color-mix(in srgb, var(--void) 78%, var(--crt-glow-warm));
+  --crt-tower-width: min(
+    88vw,
+    calc((100vh - var(--unfazed-header-height) - 4px) * 4 / 3)
+  );
+
+  isolation: isolate;
+  background: var(--void);
+}
+
+.scene-unfazed__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 48% 48% at 34% 48%,
+      color-mix(in srgb, var(--crt-glow) 16%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 42% 45% at 68% 50%,
+      color-mix(in srgb, var(--crt-glow-warm) 13%, transparent),
+      transparent 72%
+    );
+}
+
+/* Fixed aspect ratio preserves the pyramid and each CRT's proportions.
+   Normalized coordinates in crt-layout.json refer to this box. */
+.crt-tower {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: -3vh;
+  width: var(--crt-tower-width);
+  aspect-ratio: 4 / 3;
+  transform: translateX(-50%);
+}
+
+.crt {
+  --crt-signal: var(--crt-glow);
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  gap: 4%;
+  padding: 7px 6px 8px 7px;
+  border: 1px solid color-mix(in srgb, var(--bone) 28%, var(--void));
+  border-radius: 10% 9% 8% 9% / 12% 11% 10% 11%;
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--crt-cabinet) 78%, var(--void)) 0%,
+      color-mix(in srgb, var(--crt-cabinet) 43%, var(--void)) 38%,
+      var(--crt-cabinet-dark) 100%
+    );
+  box-shadow:
+    inset 2px 2px 3px color-mix(in srgb, var(--bone) 35%, transparent),
+    inset -4px -5px 8px color-mix(in srgb, var(--void) 65%, transparent),
+    0 12px 22px color-mix(in srgb, var(--void) 85%, transparent),
+    0 0 22px color-mix(in srgb, var(--crt-signal) 17%, transparent);
+}
+
+.crt:nth-child(3n) {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--crt-cabinet-dark) 62%, var(--crt-cabinet)),
+    var(--crt-cabinet-dark) 55%,
+    var(--void)
+  );
+}
+
+.crt--warm {
+  --crt-signal: var(--crt-glow-warm);
+}
+
+.crt__screen {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 13% / 16%;
+  border: 2px solid color-mix(in srgb, var(--void) 80%, var(--crt-cabinet));
+  background: radial-gradient(
+    ellipse at 45% 40%,
+    color-mix(in srgb, var(--crt-signal) 82%, var(--bone)) 0%,
+    var(--crt-signal) 48%,
+    color-mix(in srgb, var(--crt-signal) 58%, var(--void)) 100%
+  );
+  box-shadow: 0 0 14px color-mix(in srgb, var(--crt-signal) 38%, transparent);
+}
+
+.crt__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 12px 5px color-mix(in srgb, var(--void) 48%, transparent),
+    inset 0 0 2px 2px color-mix(in srgb, var(--void) 55%, transparent);
+  pointer-events: none;
+}
+
+.crt__scanlines,
+.crt__glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.crt__scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--void) 24%, transparent) 0px,
+    color-mix(in srgb, var(--void) 24%, transparent) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.crt__glass {
+  background:
+    linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--bone) 42%, transparent) 0%,
+      color-mix(in srgb, var(--bone) 13%, transparent) 24%,
+      transparent 25%,
+      transparent 100%
+    );
+}
+
+.crt__controls {
+  flex: 0 0 13%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12%;
+  padding-top: 5%;
+}
+
+.crt__knob {
+  display: block;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--bone) 65%, var(--void)),
+    var(--void) 78%
+  );
+  box-shadow: 0 1px 2px var(--void);
+}
+
+.crt__speaker {
+  width: 85%;
+  flex: 1;
+  background: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--void) 70%, transparent) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.scene-unfazed__figure {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 7vh;
+  height: calc(var(--crt-tower-width) * 3 / 4 * 0.65);
+  aspect-ratio: 5 / 8;
+  transform: translateX(-50%);
+  filter:
+    drop-shadow(-3px -1px 3px color-mix(in srgb, var(--crt-glow) 85%, transparent))
+    drop-shadow(3px 0 5px color-mix(in srgb, var(--crt-glow-warm) 75%, transparent))
+    drop-shadow(0 8px 18px color-mix(in srgb, var(--void) 90%, transparent));
+}
+
+.scene-unfazed__figure img,
+.scene-unfazed__standin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.scene-unfazed__figure img[hidden] {
+  display: none;
+}
+
+.scene-unfazed__stool ellipse {
+  fill: color-mix(in srgb, var(--void) 65%, var(--crt-glow-warm));
+}
+
+.scene-unfazed__stool path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--void) 62%, var(--crt-glow-warm));
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.scene-unfazed__body {
+  fill: color-mix(in srgb, var(--void) 88%, var(--crt-glow));
+  stroke: color-mix(in srgb, var(--void) 55%, var(--crt-glow));
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.scene-unfazed__body-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--void) 70%, var(--crt-glow));
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.scene-unfazed__lockup {
+  position: absolute;
+  z-index: 3;
+  inset: var(--unfazed-header-height) 0 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 2vw;
+  box-sizing: border-box;
+  background: linear-gradient(
+    to bottom,
+    transparent 65%,
+    color-mix(in srgb, var(--void) 72%, transparent) 100%
+  );
+}
+
+.scene-unfazed__lockup h1 {
+  margin: 0 0 0.005em;
+  padding: 0;
+  color: var(--bone);
+  font-family: var(--unfazed-font-display);
+  font-size: clamp(2.8rem, min(21vw, 28vh), 28rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  transform: skewX(-10deg);
+  transform-origin: center bottom;
+  text-shadow:
+    0 4px 0 color-mix(in srgb, var(--void) 65%, transparent),
+    0 8px 32px color-mix(in srgb, var(--void) 80%, transparent);
+}
+
+/* Portrait screens use the taller mobile arrangement from crt-layout.json. */
+@media (orientation: portrait) {
+  .unfazed .scene-unfazed__stage {
+    --crt-tower-width: min(
+      100vw,
+      calc((100vh - var(--unfazed-header-height) - 8px) * 0.68)
+    );
+  }
+
+  .crt-tower {
+    aspect-ratio: 0.68 / 1;
+    bottom: 0;
+  }
+
+  .crt {
+    padding: 4px 3px 4px 4px;
+  }
+
+  .scene-unfazed__figure {
+    bottom: 6vh;
+    height: calc(var(--crt-tower-width) / 0.68 * 0.65);
+  }
+
+  .scene-unfazed__lockup h1 {
+    font-size: clamp(2.4rem, 21vw, 12rem);
+  }
+}
