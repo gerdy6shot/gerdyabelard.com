@@ -53,3 +53,62 @@ It is a stand-in until a high-resolution cutout is supplied.
 | crt-13 | video | clip-02-06f160.mp4 | crt-13.{mp4,webm} + poster (480×400, 7.42s) | Crumbuckle street cyclist |
 | crt-14 | still | still-06-ring-light.jpg | crt-14.webp (520×402) | Man with ring light over eyes (behind figure) |
 | crt-15 | video | clip-05-acc95f.mp4 | crt-15.{mp4,webm} + poster (480×376, 7.42s) | Crumbuckle curtain reveal |
+
+## Act II — standing figure
+
+public/images/gerdy-standing.png and gerdy-standing.webp are the standing
+photograph of Gerdy with only the black background removed. The figure pixels
+are otherwise unchanged: no crop, filter, recolor, glow, or shadow on him.
+
+## Act II — CRT screen media (placeholders)
+
+All 15 screens are glowing placeholders for now. Each screen can take its own
+image or muted looping video through src/components/unfazed/crt-media.json,
+keyed by CRT id (crt-01 through crt-15).
+
+null keeps the glowing placeholder.
+
+    {
+      "crt-01": null,
+      "crt-03": { "kind": "image", "src": "/media/crt/crt-01.webp" },
+      "crt-04": {
+        "kind": "video",
+        "src": "/media/crt/crt-04.mp4",
+        "webm": "/media/crt/crt-04.webm",
+        "poster": "/media/crt/crt-04-poster.webp"
+      }
+    }
+
+- kind "image" shows src.
+- kind "video" plays muted, looping, and inline. webm is optional and is preferred when the browser can play it. poster is optional.
+- Media is lazy: sources attach when the screen is near the viewport, and playback pauses when the screen leaves the viewport or the tab is hidden.
+- With reduced motion, a video shows its poster if one is set, otherwise the glowing placeholder.
+- If a file fails to load, that screen falls back to the glowing placeholder.
+
+Earlier CRT files remain under public/media/crt/ and can be reused. The table above describes that earlier set.
+
+## Act II — backdrop video
+
+src/components/unfazed/backdrop-video.json controls the full-bleed video behind the TV tower:
+
+    {
+      "backdropVideo": {
+        "src": "/media/backdrop-loop.mp4",
+        "webm": "/media/backdrop-loop.webm",
+        "poster": "/media/backdrop-poster.webp"
+      }
+    }
+
+Set "backdropVideo": null to hide the layer and restore the previous look.
+
+The current files are a muted seamless loop made from Video-4.mp4 (886x720, native resolution, no upscaling):
+
+| File | Settings | Size |
+| --- | --- | --- |
+| backdrop-loop.mp4 | H.264 High, CRF 24, no audio, faststart | 2,647,013 bytes |
+| backdrop-loop.webm | VP9, CRF 34, no audio | 2,020,780 bytes |
+| backdrop-poster.webp | first frame, quality 82 | 15,234 bytes |
+
+The loop is 13.97 s. The last 0.8 s crossfades into the first 0.8 s so the end meets the start.
+
+The layer sits above the star/void and below the cabinets. It covers the 100vh stage edge to edge, fades into #030405 toward the floor, loads only when Act II is near, and pauses off-screen and when the tab is hidden. On scroll it drifts more slowly than the tower. Reduced motion shows the poster only, with no parallax.

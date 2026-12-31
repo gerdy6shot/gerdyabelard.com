@@ -1,0 +1,7 @@
+{
+  "backdropVideo": {
+    "src": "/media/backdrop-loop.mp4",
+    "webm": "/media/backdrop-loop.webm",
+    "poster": "/media/backdrop-poster.webp"
+  }
+}

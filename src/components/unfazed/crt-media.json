@@ -1,140 +1,17 @@
 {
-  "crt-01": {
-    "kind": "still",
-    "src": "/media/crt/crt-01.webp",
-    "width": 520,
-    "height": 484,
-    "label": "B&W surreal figure on curly hair",
-    "source": "still-02-bw-hair-gown.png"
-  },
-  "crt-02": {
-    "kind": "still",
-    "src": "/media/crt/crt-02.webp",
-    "width": 520,
-    "height": 480,
-    "label": "Man in cream suit leaning on red vintage car",
-    "source": "still-01-red-car.png"
-  },
-  "crt-03": {
-    "kind": "video",
-    "mp4": "/media/crt/crt-03.mp4",
-    "webm": "/media/crt/crt-03.webm",
-    "poster": "/media/crt/crt-03-poster.webp",
-    "width": 480,
-    "height": 374,
-    "duration": 5.58,
-    "label": "Crumbuckle gate handoff",
-    "source": "clip-01-ede23d.mp4"
-  },
-  "crt-04": {
-    "kind": "video",
-    "mp4": "/media/crt/crt-04.mp4",
-    "webm": "/media/crt/crt-04.webm",
-    "poster": "/media/crt/crt-04-poster.webp",
-    "width": 480,
-    "height": 366,
-    "duration": 5.58,
-    "label": "Subway cowboy with cookie and milk",
-    "source": "clip-04-6aedc0.mp4"
-  },
-  "crt-05": {
-    "kind": "still",
-    "src": "/media/crt/crt-05.webp",
-    "width": 520,
-    "height": 364,
-    "label": "Crumbuckle cookies product packshot",
-    "source": "still-05-crumbuckle.png"
-  },
-  "crt-06": {
-    "kind": "video",
-    "mp4": "/media/crt/crt-06.mp4",
-    "webm": "/media/crt/crt-06.webm",
-    "poster": "/media/crt/crt-06-poster.webp",
-    "width": 480,
-    "height": 434,
-    "duration": 4.38,
-    "label": "Man on park bench with dog",
-    "source": "clip-06-5e3ab2.mov"
-  },
-  "crt-07": {
-    "kind": "video",
-    "mp4": "/media/crt/crt-07.mp4",
-    "webm": "/media/crt/crt-07.webm",
-    "poster": "/media/crt/crt-07-poster.webp",
-    "width": 480,
-    "height": 356,
-    "duration": 4.08,
-    "label": "Kitchen cookie and milk",
-    "source": "clip-03-cde742.mov"
-  },
-  "crt-08": {
-    "kind": "still",
-    "src": "/media/crt/crt-08.webp",
-    "width": 520,
-    "height": 320,
-    "label": "Fighter with wrapped hands in gym",
-    "source": "still-09-gym-fighter.jpg"
-  },
-  "crt-09": {
-    "kind": "still",
-    "src": "/media/crt/crt-09.webp",
-    "width": 520,
-    "height": 428,
-    "label": "Woman on Huffy bike with Haitian flag scarf",
-    "source": "still-03-huffy-bike.png"
-  },
-  "crt-10": {
-    "kind": "still",
-    "src": "/media/crt/crt-10.webp",
-    "width": 520,
-    "height": 434,
-    "label": "B&W boxer HERNANDEZ",
-    "source": "still-04-bw-hernandez.png"
-  },
-  "crt-11": {
-    "kind": "still",
-    "src": "/media/crt/crt-11.webp",
-    "width": 520,
-    "height": 492,
-    "label": "Barber styling hair in smoke",
-    "source": "still-07-barber-smoke.jpg"
-  },
-  "crt-12": {
-    "kind": "still",
-    "src": "/media/crt/crt-12.webp",
-    "width": 520,
-    "height": 412,
-    "label": "Man in orange velour on white throne",
-    "source": "still-08-orange-throne.jpg"
-  },
-  "crt-13": {
-    "kind": "video",
-    "mp4": "/media/crt/crt-13.mp4",
-    "webm": "/media/crt/crt-13.webm",
-    "poster": "/media/crt/crt-13-poster.webp",
-    "width": 480,
-    "height": 400,
-    "duration": 7.42,
-    "label": "Crumbuckle street cyclist",
-    "source": "clip-02-06f160.mp4"
-  },
-  "crt-14": {
-    "kind": "still",
-    "src": "/media/crt/crt-14.webp",
-    "width": 520,
-    "height": 402,
-    "label": "Man with ring light over eyes",
-    "source": "still-06-ring-light.jpg"
-  },
-  "crt-15": {
-    "kind": "video",
-    "mp4": "/media/crt/crt-15.mp4",
-    "webm": "/media/crt/crt-15.webm",
-    "poster": "/media/crt/crt-15-poster.webp",
-    "width": 480,
-    "height": 376,
-    "duration": 7.42,
-    "label": "Crumbuckle curtain reveal",
-    "source": "clip-05-acc95f.mp4"
-  }
+  "crt-01": null,
+  "crt-02": null,
+  "crt-03": null,
+  "crt-04": null,
+  "crt-05": null,
+  "crt-06": null,
+  "crt-07": null,
+  "crt-08": null,
+  "crt-09": null,
+  "crt-10": null,
+  "crt-11": null,
+  "crt-12": null,
+  "crt-13": null,
+  "crt-14": null,
+  "crt-15": null
 }
