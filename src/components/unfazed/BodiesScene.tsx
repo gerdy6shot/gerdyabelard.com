@@ -6,9 +6,10 @@ import "./BodiesScene.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Placeholder media: abstract drifting shapes, not the final dancer footage.
-// Replace the files at these paths with the real footage (see public/media/README.md).
+// Muted 7.5s loop of Gerdy's footage of dancers falling and floating in a black
+// void. The poster is the loop's first frame (see public/media/README.md).
 const BODIES_VIDEO = "/media/bodies-void.mp4";
+const BODIES_VIDEO_WEBM = "/media/bodies-void.webm";
 const BODIES_POSTER = "/images/bodies-poster.webp";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -121,7 +122,6 @@ export default function BodiesScene() {
           key={reduced ? "poster" : "video"}
           ref={videoRef}
           className="scene-bodies__video"
-          src={reduced ? undefined : BODIES_VIDEO}
           poster={BODIES_POSTER}
           muted
           loop
@@ -132,8 +132,25 @@ export default function BodiesScene() {
           tabIndex={-1}
           disablePictureInPicture
           style={failed ? { visibility: "hidden" } : undefined}
-          onError={() => setFailed(true)}
-        />
+          onError={(event) => {
+            // Ignore errors from individual sources here; the browser tries the
+            // next source, and the final MP4 source handles total failure.
+            if (event.target === event.currentTarget) setFailed(true);
+          }}
+        >
+          {!reduced && (
+            <>
+              <source src={BODIES_VIDEO_WEBM} type="video/webm" />
+              {/* With <source> children, errors fire on each source; fail over to
+                  the poster only after the last fallback has failed. */}
+              <source
+                src={BODIES_VIDEO}
+                type="video/mp4"
+                onError={() => setFailed(true)}
+              />
+            </>
+          )}
+        </video>
       </div>
       <div className="scene-bodies__vignette" aria-hidden="true" />
       <div className="scene-bodies__grain" aria-hidden="true" />
