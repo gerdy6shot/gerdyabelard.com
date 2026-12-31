@@ -1,0 +1,20 @@
+{
+  "comment": "Standing-figure Act II. Positions are fractions of the 100vh sticky stage. Parallax is the total travel in vh across the 250vh runway, centered on the rest position. floorLine is where his boot soles rest; the reflective floor starts there.",
+  "figure": {
+    "src": "/images/gerdy-standing.png",
+    "webp": "/images/gerdy-standing.webp",
+    "soleInImage": 0.9627,
+    "topInImage": 0.0233,
+    "desktop": { "height": 0.7, "floorLine": 0.75 },
+    "mobile": { "height": 0.6, "floorLine": 0.75 },
+    "parallaxVh": 10
+  },
+  "backdrop": {
+    "parallaxVh": 4,
+    "scaleFrom": 1.06,
+    "scaleTo": 1.02
+  },
+  "reflection": {
+    "darken": 0.32
+  }
+}
