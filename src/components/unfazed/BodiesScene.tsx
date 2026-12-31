@@ -6,8 +6,8 @@ import "./BodiesScene.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Muted 7.5s loop of Gerdy's footage of dancers falling and floating in a black
-// void. The poster is the loop's first frame (see public/media/README.md).
+// Muted 8.0s loop of Gerdy's footage of dancers falling and floating in a black
+// void (native 1100x720 from Video-3.mp4; see public/media/README.md).
 const BODIES_VIDEO = "/media/bodies-void.mp4";
 const BODIES_VIDEO_WEBM = "/media/bodies-void.webm";
 const BODIES_POSTER = "/images/bodies-poster.webp";
@@ -45,8 +45,8 @@ export default function BodiesScene() {
             media,
             { yPercent: 0, scale: 1, opacity: 1 },
             {
-              yPercent: -24,
-              scale: 1.08,
+              yPercent: -12,
+              scale: 1.02,
               opacity: 0,
               ease: "none",
               force3D: true,
@@ -134,16 +134,12 @@ export default function BodiesScene() {
           disablePictureInPicture
           style={failed ? { visibility: "hidden" } : undefined}
           onError={(event) => {
-            // Ignore errors from individual sources here; the browser tries the
-            // next source, and the final MP4 source handles total failure.
             if (event.target === event.currentTarget) setFailed(true);
           }}
         >
           {!reduced && (
             <>
               <source src={BODIES_VIDEO_WEBM} type="video/webm" />
-              {/* With <source> children, errors fire on each source; fail over to
-                  the poster only after the last fallback has failed. */}
               <source
                 src={BODIES_VIDEO}
                 type="video/mp4"

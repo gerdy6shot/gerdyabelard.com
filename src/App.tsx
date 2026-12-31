@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import UnfazedHome from "./components/unfazed/UnfazedHome";
 
 interface ProjectItem {
@@ -534,38 +535,57 @@ function ArchivePage() {
   );
 }
 
-const INTRO_SESSION_KEY = "ga_intro_entered";
-
 export default function App() {
   const location = useLocation();
-  const isHome = location.pathname === "/";
-  const [dismissed, setDismissed] = useState(() => {
-    if (typeof window === "undefined") return false;
-    try {
-      return window.sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
-    } catch {
-      return false;
-    }
-  });
-  const entered = isHome || dismissed;
+  const [entered, setEntered] = useState(false);
 
   // Reset scroll position on every real page navigation
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname]);
 
-  const enterSite = () => {
-    setDismissed(true);
-    try {
-      window.sessionStorage.setItem(INTRO_SESSION_KEY, "1");
-    } catch {
-      // Ignore storage failures in restricted browsing modes.
+  // Lock page scroll until the intro gate is triggered, then refresh ScrollTrigger.
+  useEffect(() => {
+    if (!entered) {
+      const prevBodyOverflow = document.body.style.overflow;
+      const prevHtmlOverflow = document.documentElement.style.overflow;
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prevBodyOverflow;
+        document.documentElement.style.overflow = prevHtmlOverflow;
+      };
     }
+
+    const raf = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 450);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [entered]);
+
+  const enterSite = () => {
+    setEntered(true);
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
+  // Allow Enter or Space anywhere to dismiss the intro gate.
+  useEffect(() => {
+    if (entered) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        setEntered(true);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [entered]);
+
   return (
-    <div className="min-h-screen bg-[#000000] text-[#f0f0f0] font-['Plus_Jakarta_Sans',sans-serif] selection:bg-[#8b1e1e] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#000000] text-[#f0f0f0] font-['Plus_Jakarta_Sans',sans-serif] selection:bg-[#8b1e1e] selection:text-white relative overflow-x-clip">
       {/* 35mm Subtle Film Grain */}
       <div
         className="fixed inset-0 pointer-events-none z-50 opacity-[0.035]"
@@ -575,30 +595,28 @@ export default function App() {
         }}
       />
 
-      {/* Pure Black Editorial Intro Screen (non-homepage routes only) */}
-      {!isHome && (
+      {/* Pure Black Editorial Intro Screen — runs first on every fresh visit */}
       <button
         type="button"
         onClick={enterSite}
         aria-label="Enter Gerdy Abelard portfolio"
         aria-hidden={entered}
         tabIndex={entered ? -1 : 0}
-        className={`fixed inset-0 z-[60] w-full h-full bg-[#000000] flex justify-center items-center focus:outline-none transition-all duration-1000 ease-out ${
+        className={`fixed inset-0 z-[1100] w-full h-full bg-[#000000] flex justify-center items-center focus:outline-none transition-all duration-1000 ease-out motion-reduce:transition-none motion-reduce:duration-0 ${
           entered
             ? "opacity-0 scale-110 pointer-events-none"
             : "opacity-100 scale-100 cursor-pointer"
         }`}
       >
-        <span className="wordmark-wrapper hover:opacity-75 transition-opacity duration-700">
+        <span className="wordmark-wrapper hover:opacity-75 transition-opacity duration-700 motion-reduce:transition-none">
           <span className="word-gerdy">GERDY</span>
           <span className="word-abelard">ABELARD</span>
         </span>
       </button>
-      )}
 
       {/* Main Exhibition Experience — header persists across every route */}
       <div
-        className={`transition-opacity duration-1000 ${
+        className={`transition-opacity duration-1000 motion-reduce:transition-none motion-reduce:duration-0 ${
           entered ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >

@@ -1,27 +1,36 @@
+/* Self-hosted editorial & display fonts */
+@font-face {
+  font-family: "Bodoni Moda";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/bodoni-moda-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Archivo Expanded";
+  font-style: normal;
+  font-weight: 800 900;
+  font-stretch: 125%;
+  font-display: swap;
+  src: url("/fonts/archivo-expanded-latin.woff2") format("woff2");
+}
+
+/* UNFAZED homepage tokens and shell, scoped so other routes are unaffected. */
 .unfazed {
   --void: #030405;
-  --bone: #F2F0EB;
-  --crt-glow: #8FA8A0;
-  --crt-glow-warm: #C8A37E;
-
-  --unfazed-font-display: "Helvetica Neue", "Arial Black", Arial, sans-serif;
-  --unfazed-font-body: Inter, "Helvetica Neue", Arial, sans-serif;
-  --unfazed-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-  --unfazed-header-height: 72px;
+  --bone: #f2efe9;
+  --crt-glow: #8fa8a0;
+  --crt-glow-warm: #c8a37e;
+  --unfazed-header-height: 64px;
   --unfazed-gutter: clamp(16px, 3vw, 40px);
+  --unfazed-font-serif: "Bodoni Moda", "Instrument Serif", Georgia, serif;
+  --unfazed-font-display: "Archivo Expanded", "Helvetica Neue", Arial, sans-serif;
+  --unfazed-font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
-  width: 100%;
   min-height: 100vh;
   background: var(--void);
   color: var(--bone);
-  font-family: var(--unfazed-font-body);
-}
-
-/* The app root clips horizontally with overflow-x: hidden, which turns it into
-   a scroll container and breaks sticky positioning. Use clip on this page only. */
-body:has(.unfazed) > #root > div {
-  overflow-x: clip;
 }
 
 .unfazed a {
@@ -30,37 +39,45 @@ body:has(.unfazed) > #root > div {
 }
 
 .unfazed a:focus-visible {
-  outline: 1px solid var(--crt-glow);
-  outline-offset: 3px;
+  outline: 2px solid var(--bone);
+  outline-offset: 4px;
 }
 
 .unfazed-header {
   position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 55;
+  top: 0;
+  left: 0;
+  z-index: 1000;
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
   width: 100%;
   height: var(--unfazed-header-height);
   padding-inline: var(--unfazed-gutter);
-  background: var(--void);
-  border-bottom: 1px solid color-mix(in srgb, var(--bone) 12%, transparent);
-  font-family: var(--unfazed-font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  background: #000000;
+  border-bottom: 1px solid color-mix(in srgb, var(--bone) 10%, transparent);
+  font-family: var(--unfazed-font-serif);
   text-transform: uppercase;
 }
 
 .unfazed .unfazed-header__brand {
   flex: none;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.unfazed-header__divider {
-  color: color-mix(in srgb, var(--bone) 35%, transparent);
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--unfazed-font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 96, "wght" 700;
+  font-weight: 700;
+  font-size: clamp(13px, 1.3vw, 17px);
+  line-height: 0.92;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: pre-line;
+  color: #ffffff;
+  transition: color 0.2s ease;
 }
 
 .unfazed-header__nav {
@@ -71,10 +88,16 @@ body:has(.unfazed) > #root > div {
 .unfazed-header__list {
   display: flex;
   align-items: center;
-  gap: 8px clamp(16px, 2vw, 32px);
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
+  font-family: var(--unfazed-font-serif);
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 96, "wght" 700;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .unfazed-header__list a {
@@ -83,11 +106,18 @@ body:has(.unfazed) > #root > div {
   min-height: 44px;
   gap: 4px;
   white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.unfazed-header__divider {
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 300;
+  user-select: none;
 }
 
 .unfazed-header__list a:hover,
 .unfazed .unfazed-header__brand:hover {
-  color: var(--crt-glow);
+  color: #ffffff;
 }
 
 /* Full-bleed stages stay 100vh; inner content in later phases should inset by
@@ -151,18 +181,24 @@ body:has(.unfazed) > #root > div {
 
   .unfazed-header {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
     justify-content: center;
-    gap: 0;
+    gap: 2px;
     padding-block: 10px 4px;
   }
 
-  .unfazed-header__divider,
+  .unfazed .unfazed-header__brand {
+    font-size: 15px;
+    line-height: 0.92;
+    letter-spacing: 0.04em;
+  }
+
   .unfazed-footer__divider {
     display: none;
   }
 
   .unfazed-header__nav {
+    width: 100%;
     margin-left: 0;
     overflow-x: auto;
     scrollbar-width: none;
@@ -174,8 +210,24 @@ body:has(.unfazed) > #root > div {
 
   .unfazed-header__list {
     justify-content: space-between;
-    gap: 10px;
+    gap: 6px;
     font-size: 10px;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.1em;
+  }
+
+  .unfazed-header__list a {
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 420px) {
+  .unfazed-header__divider {
+    display: none;
+  }
+
+  .unfazed-header__list {
+    gap: 4px;
+    font-size: 9.5px;
+    letter-spacing: 0.07em;
   }
 }

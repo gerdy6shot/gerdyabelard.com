@@ -10,23 +10,18 @@ The following files contain Gerdy's final dancer footage:
 
 ### Source
 
-- Clip: `Video.mp4` (19.40 s, 978×720, 30 fps, HEVC)
-- Segment: 3.50 s to 11.80 s
-- Loop: 7.50 s. Playback starts at the source's 4.30 s point; the final 0.80 s
-  crossfades the end of the segment (11.00–11.80 s) into its beginning
-  (3.50–4.30 s) with ffmpeg `xfade`, returning to the starting frame.
-- Framing: cropped to `978:550:0:20` (16:9), which removes the burned-in player
-  controls at the bottom of the source, then scaled to 1280×720 with Lanczos
-  filtering. Full-range input was converted to standard limited-range video
-  without lifting the blacks. No color grading was applied during encoding.
+- Clip: `Video-3.mp4` (42.41 s, 1100×720, 30 fps, HEVC, 951 kbps) — highest-resolution source available (no 1080p/1440p master exists in attachments or `source-media/`; clean full frame with no burned-in player controls).
+- Segment: 1.00 s to 9.80 s
+- Loop: 8.00 s. Playback starts at 1.80 s; the final 0.80 s crossfades 9.00–9.80 s into 1.00–1.80 s with ffmpeg `xfade`, returning seamlessly to the starting frame.
+- Framing: native 1100×720 (no upscaling).
 
 ### Encoding
 
 | File | Settings | Output | Size |
 | --- | --- | --- | --- |
-| `bodies-void.mp4` | H.264 (libx264), preset slow, CRF 24, High profile, yuv420p, 30 fps, no audio, `-movflags +faststart` | 1280×720, 7.50 s | 1,435,847 bytes (1.44 MB) |
-| `bodies-void.webm` | VP9 (libvpx-vp9), CRF 32, `-b:v 0`, row-mt, good deadline, cpu-used 2, yuv420p, 30 fps, no audio | 1280×720, 7.50 s | 1,327,366 bytes (1.33 MB) |
-| `bodies-poster.webp` | WebP, quality 86, method 6, first frame of the MP4 | 1280×720 | 28,502 bytes (28.5 KB) |
+| `bodies-void.mp4` | H.264 (libx264), High profile, preset slow, CRF 16, yuv420p, 30 fps, no audio, `-movflags +faststart` | 1100×720, 8.00 s, 3.92 Mbps | 3,916,890 bytes (3.8 MB) |
+| `bodies-void.webm` | VP9 (libvpx-vp9), CRF 20, `-b:v 0`, row-mt, good deadline, cpu-used 2, yuv420p, 30 fps, no audio | 1100×720, 8.00 s, 3.34 Mbps | 3,338,645 bytes (3.2 MB) |
+| `bodies-poster.webp` | WebP, quality 92, method 6, first frame of the MP4 | 1100×720 | 52 KB |
 
 ## Act II — seated figure (interim)
 

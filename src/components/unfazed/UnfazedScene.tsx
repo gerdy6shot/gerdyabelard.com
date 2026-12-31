@@ -16,9 +16,10 @@ import "./UnfazedScene.css";
  * portrait, and height-fitted and centered in landscape.
  * rotation is in degrees; z is an integer stacking order.
  *
- * Stacking: void + stars < CRT tower (1) < floor and cables (2) < UNFAZED
- * lockup (4) < seated figure (5). In the reference the extended boot overlaps
- * the top of the wordmark, so the figure sits in front of the lockup.
+ * Stacking: void + stars < CRT tower (1) < floor cables & ambient reflection (2)
+ * < stool contact shadow (3) < UNFAZED lockup (4) < seated figure (5).
+ * In the reference the extended boot overlaps the top of the wordmark, so the
+ * figure sits in front of the lockup and stays completely solid and unaltered.
  */
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -106,23 +107,6 @@ function SeatedStandIn() {
   );
 }
 
-function UnfazedWordmark() {
-  return (
-    <svg
-      className="scene-unfazed__wordmark"
-      viewBox="0 0 1340 206"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        fill="currentColor"
-        fillRule="evenodd"
-        d="M208.0 21.0 L245.0 22.0 L111.0 117.0 L101.0 128.0 L101.0 134.0 L105.0 139.0 L45.0 181.0 L37.0 181.0 L29.0 178.0 L22.0 172.0 L21.0 158.0 L24.0 152.0 L47.0 128.0 Z M299.0 21.0 L334.0 22.0 L263.0 86.0 L209.0 131.0 L178.0 150.0 L131.0 171.0 L107.0 178.0 L69.0 183.0 L129.0 139.0 L153.0 132.0 L178.0 118.0 L243.0 64.0 Z M358.0 21.0 L396.0 22.0 L393.0 63.0 L393.0 99.0 L396.0 98.0 L453.0 21.0 L488.0 21.0 L388.0 179.0 L331.0 178.0 L340.0 127.0 L340.0 117.0 L344.0 103.0 L345.0 87.0 Z M512.0 21.0 L619.0 21.0 L613.0 43.0 L518.0 44.0 L500.0 43.0 Z M662.0 21.0 L703.0 21.0 L705.0 23.0 L790.0 179.0 L736.0 179.0 L718.0 139.0 L664.0 139.0 L677.0 105.0 L703.0 103.0 L683.0 55.0 L679.0 57.0 L674.0 67.0 L624.0 179.0 L569.0 179.0 Z M976.0 21.0 L1009.0 21.0 L1030.0 44.0 L960.0 42.0 L964.0 40.0 L960.0 37.0 L962.0 35.0 L957.0 32.0 L956.0 25.0 L953.0 23.0 Z M1029.0 21.0 L1110.0 22.0 L1145.0 29.0 L1181.0 43.0 L1216.0 62.0 L1253.0 89.0 L1257.0 90.0 L1260.0 94.0 L1264.0 95.0 L1299.0 123.0 L1315.0 142.0 L1320.0 153.0 L1320.0 163.0 L1315.0 171.0 L1306.0 176.0 L1292.0 179.0 L1272.0 179.0 L1224.0 138.0 L1239.0 137.0 L1248.0 130.0 L1246.0 118.0 L1228.0 101.0 L1184.0 68.0 L1152.0 51.0 L1125.0 44.0 L1095.0 43.0 L1094.0 45.0 L1111.0 61.0 L1117.0 64.0 L1152.0 95.0 L1154.0 99.0 L1162.0 104.0 L1244.0 177.0 L1245.0 179.0 L1193.0 179.0 Z M337.0 41.0 L325.0 92.0 L245.0 178.0 L193.0 179.0 L205.0 165.0 L283.0 90.0 Z M505.0 53.0 L533.0 53.0 L527.0 68.0 L528.0 71.0 L593.0 71.0 L593.0 78.0 L589.0 87.0 L587.0 100.0 L512.0 101.0 L474.0 179.0 L422.0 179.0 L491.0 57.0 L493.0 54.0 Z M965.0 60.0 L975.0 71.0 L1046.0 71.0 L1073.0 100.0 L1000.0 101.0 L1000.0 105.0 L1024.0 137.0 L1125.0 137.0 L1164.0 179.0 L1000.0 178.0 L957.0 108.0 L957.0 104.0 L961.0 103.0 L967.0 94.0 L969.0 85.0 L967.0 79.0 L967.0 73.0 L968.0 74.0 L969.0 71.0 L965.0 71.0 L969.0 66.0 L967.0 64.0 L965.0 65.0 L963.0 61.0 Z M830.0 75.0 L835.0 79.0 L834.0 81.0 L836.0 83.0 L839.0 83.0 L847.0 89.0 L868.0 94.0 L862.0 115.0 L852.0 135.0 L854.0 138.0 L946.0 137.0 L952.0 142.0 L972.0 179.0 L804.0 179.0 L793.0 140.0 Z"
-      />
-    </svg>
-  );
-}
-
 function CrtScreenMedia({
   media,
   reduced,
@@ -144,7 +128,7 @@ function CrtScreenMedia({
       const playing = video.play();
       if (playing) {
         playing.catch(() => {
-          // Autoplay may be blocked; the poster remains visible.
+          // Autoplay may be blocked; poster stays visible underneath.
         });
       }
     } else {
@@ -195,71 +179,76 @@ function CrtScreenMedia({
       loop
       playsInline
       preload="none"
-      aria-hidden="true"
       tabIndex={-1}
       disablePictureInPicture
+      aria-hidden="true"
       onError={(event) => {
         if (event.target === event.currentTarget) setFailed(true);
       }}
     >
       <source src={media.webm} type="video/webm" />
-      <source
-        src={media.mp4}
-        type="video/mp4"
-        onError={() => setFailed(true)}
-      />
+      <source src={media.mp4} type="video/mp4" onError={() => setFailed(true)} />
     </video>
   );
 }
 
 export default function UnfazedScene() {
   const sceneRef = useRef<HTMLElement>(null);
-  const [figureMissing, setFigureMissing] = useState(false);
-  const [nearViewport, setNearViewport] = useState(false);
-  const [tabVisible, setTabVisible] = useState(
-    () => typeof document === "undefined" || !document.hidden,
-  );
   const [portrait, setPortrait] = useState(
     () => typeof window !== "undefined" && window.matchMedia(PORTRAIT_QUERY).matches,
   );
   const [reduced, setReduced] = useState(
-    () => typeof window !== "undefined" && window.matchMedia(REDUCED_MOTION_QUERY).matches,
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia(REDUCED_MOTION_QUERY).matches,
   );
+  const [sceneNearViewport, setSceneNearViewport] = useState(false);
+  const [tabVisible, setTabVisible] = useState(
+    () => typeof document === "undefined" || !document.hidden,
+  );
+  const [figureMissing, setFigureMissing] = useState(false);
 
   useEffect(() => {
-    const pq = window.matchMedia(PORTRAIT_QUERY);
-    const rq = window.matchMedia(REDUCED_MOTION_QUERY);
-    const onPortrait = () => setPortrait(pq.matches);
-    const onReduced = () => setReduced(rq.matches);
-    pq.addEventListener("change", onPortrait);
-    rq.addEventListener("change", onReduced);
+    const portraitQuery = window.matchMedia(PORTRAIT_QUERY);
+    const onPortraitChange = () => setPortrait(portraitQuery.matches);
+    portraitQuery.addEventListener("change", onPortraitChange);
+
+    const reducedQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+    const onReducedChange = () => setReduced(reducedQuery.matches);
+    reducedQuery.addEventListener("change", onReducedChange);
+
+    const onVisibility = () => setTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+
     return () => {
-      pq.removeEventListener("change", onPortrait);
-      rq.removeEventListener("change", onReduced);
+      portraitQuery.removeEventListener("change", onPortraitChange);
+      reducedQuery.removeEventListener("change", onReducedChange);
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);
 
   useEffect(() => {
     const scene = sceneRef.current;
     if (!scene) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setNearViewport(entry.isIntersecting);
+        setSceneNearViewport(entry.isIntersecting);
       },
       { rootMargin: "200px 0px", threshold: 0 },
     );
     observer.observe(scene);
-    const onVisibility = () => setTabVisible(!document.hidden);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
+    return () => observer.disconnect();
   }, []);
 
-
+  // Scrubbed GSAP scroll sequence across the 250vh runway.
+  // The end state matches the static reference composition exactly.
+  // The seated figure is NEVER animated or filtered.
   useGSAP(
     () => {
+      const scene = sceneRef.current;
+      if (!scene) return;
+
       const mm = gsap.matchMedia();
 
       mm.add(
@@ -268,16 +257,19 @@ export default function UnfazedScene() {
           reduce: REDUCED_MOTION_QUERY,
         },
         (context) => {
-          const scene = sceneRef.current;
-          if (!scene || context.conditions?.reduce) return;
+          if (context.conditions?.reduce) return;
 
           const tower = scene.querySelector<HTMLElement>(".crt-tower");
           const crts = Array.from(scene.querySelectorAll<HTMLElement>(".crt"));
-          const floor = scene.querySelector<HTMLElement>(".scene-unfazed__floor");
-                    const wordmark = scene.querySelector<HTMLElement>(".scene-unfazed__wordmark");
-          if (!tower || !wordmark) return;
+          const floor = scene.querySelector<SVGElement>(".scene-unfazed__floor");
+          const reflection = scene.querySelector<HTMLElement>(
+            ".scene-unfazed__floor-reflection",
+          );
+          const title = scene.querySelector<HTMLElement>(".scene-unfazed__title");
 
-          // Sort CRTs bottom-to-top by their normalized vertical position so rows rise in sequence
+          if (!tower || !title) return;
+
+          // Stagger CRT rows from bottom to top using each CRT's normalized top %
           const sortedCrts = [...crts].sort(
             (a, b) => parseFloat(b.style.top || "0") - parseFloat(a.style.top || "0"),
           );
@@ -293,13 +285,14 @@ export default function UnfazedScene() {
             },
           });
 
-          // 1. CRT tower rises into place with row-ordered stagger
+          // 1. CRT tower rises into place with subtle row stagger
           tl.fromTo(
             tower,
             { yPercent: 20, opacity: 0.15 },
             { yPercent: 0, opacity: 1, duration: 0.45 },
             0,
           );
+
           tl.fromTo(
             sortedCrts,
             { y: 26, opacity: 0 },
@@ -307,23 +300,35 @@ export default function UnfazedScene() {
             0.02,
           );
 
-          // 2. Floor and cables settle in
+          // 2. Floor cables and subtle ambient reflection settle in
           if (floor) {
-            tl.fromTo(floor, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.18);
+            tl.fromTo(
+              floor,
+              { opacity: 0 },
+              { opacity: 1, duration: 0.3 },
+              0.18,
+            );
           }
 
-          // 3. The seated figure is never animated or altered; it stays exactly as in the photo.
+          if (reflection) {
+            tl.fromTo(
+              reflection,
+              { opacity: 0 },
+              { opacity: 1, duration: 0.34 },
+              0.2,
+            );
+          }
 
-          // 4. UNFAZED wordmark tracks tight into its exact final geometry
+          // 3. UNFAZED title tracks tight to its crisp final state
           tl.fromTo(
-            wordmark,
-            { scaleX: 1.24, yPercent: 22, opacity: 0, transformOrigin: "50% 50%" },
+            title,
+            { scaleX: 1.18, yPercent: 18, opacity: 0, transformOrigin: "50% 50%" },
             { scaleX: 1, yPercent: 0, opacity: 1, duration: 0.34 },
-            0.34,
+            0.32,
           );
 
-          // 5. Hold the exact reference-matched composition before releasing to #work-handoff
-          tl.to({}, { duration: 0.32 });
+          // 4. Hold the exact final reference-matched composition before handoff
+          tl.to({}, { duration: 0.34 });
         },
       );
 
@@ -332,9 +337,13 @@ export default function UnfazedScene() {
     { scope: sceneRef, dependencies: [portrait] },
   );
 
+  // Refresh ScrollTrigger once media/fonts settle so pin & scrub offsets stay exact.
   useEffect(() => {
     const onLoad = () => ScrollTrigger.refresh();
     window.addEventListener("load", onLoad);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
     const timer = window.setTimeout(() => ScrollTrigger.refresh(), 400);
     return () => {
       window.removeEventListener("load", onLoad);
@@ -342,8 +351,8 @@ export default function UnfazedScene() {
     };
   }, []);
 
-  const layout = portrait ? layouts.mobile : layouts.desktop;
-  const shouldPlay = nearViewport && tabVisible && !reduced;
+  const crts = portrait ? layouts.mobile : layouts.desktop;
+  const shouldPlayVideos = sceneNearViewport && tabVisible && !reduced;
 
   return (
     <section
@@ -351,7 +360,7 @@ export default function UnfazedScene() {
       id="scene-unfazed"
       className="scene-unfazed"
       data-scene="unfazed"
-      aria-label="Unfazed"
+      aria-label="UNFAZED"
     >
       <div className="scene-unfazed__stage">
         <div className="scene-unfazed__glow" aria-hidden="true" />
@@ -359,41 +368,44 @@ export default function UnfazedScene() {
 
         <div className="scene-unfazed__frame">
           <div className="crt-tower" aria-hidden="true">
-            {layout.map((crt, index) => {
-              const style = {
+            {crts.map((crt, index) => {
+              const style: CSSProperties = {
                 left: `${crt.x * 100}%`,
                 top: `${crt.y * 100}%`,
                 width: `${crt.w * 100}%`,
                 height: `${crt.h * 100}%`,
                 rotate: `${crt.rotation}deg`,
                 zIndex: crt.z,
-              } satisfies CSSProperties;
-
+              };
+              const tone = index % 3 === 1 ? "crt--warm" : "crt--cool";
+              const cabinet = `crt--${crt.cabinet ?? "black"}`;
+              const media = mediaById[crt.id];
               return (
                 <div
                   key={crt.id}
-                  className={`crt crt--${crt.cabinet ?? "black"} ${index % 2 === 0 ? "crt--cool" : "crt--warm"}`}
-                  data-crt-id={crt.id}
+                  className={`crt ${tone} ${cabinet}`}
+                  data-crt={crt.id}
                   style={style}
                 >
                   {crt.antenna && (
                     <svg
                       className="crt__antenna"
-                      viewBox="0 0 100 60"
+                      viewBox="0 0 120 70"
                       aria-hidden="true"
                       focusable="false"
                     >
-                      <path d="M50 54 L16 4 M50 54 L86 2" />
-                      <circle cx="16" cy="4" r="2.5" />
-                      <circle cx="86" cy="2" r="2.5" />
-                      <path className="crt__antenna-base" d="M35 60 Q37 47 50 47 Q63 47 65 60 Z" />
+                      <path d="M54 66 L10 6" />
+                      <path d="M66 66 L112 4" />
+                      <circle cx="10" cy="6" r="2.2" />
+                      <circle cx="112" cy="4" r="2.2" />
+                      <rect className="crt__antenna-base" x="46" y="62" width="28" height="8" rx="3" />
                     </svg>
                   )}
                   <div className="crt__screen">
                     <CrtScreenMedia
-                      media={mediaById[crt.id]}
+                      media={media}
                       reduced={reduced}
-                      shouldPlay={shouldPlay}
+                      shouldPlay={shouldPlayVideos}
                     />
                     <div className="crt__tint" />
                     <div className="crt__scanlines" />
@@ -409,6 +421,8 @@ export default function UnfazedScene() {
             })}
           </div>
 
+          <div className="scene-unfazed__floor-reflection" aria-hidden="true" />
+
           <svg
             className="scene-unfazed__floor"
             viewBox="0 0 1440 440"
@@ -416,14 +430,6 @@ export default function UnfazedScene() {
             aria-hidden="true"
             focusable="false"
           >
-            <defs>
-              <linearGradient id="unfazed-floor-fade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#1a1c1e" stopOpacity="0.15" />
-                <stop offset="0.35" stopColor="#121416" stopOpacity="0.72" />
-                <stop offset="1" stopColor="#070809" stopOpacity="0.95" />
-              </linearGradient>
-            </defs>
-            <rect className="scene-unfazed__floor-plane" x="0" y="0" width="1440" height="440" fill="url(#unfazed-floor-fade)" />
             <g className="scene-unfazed__cables">
               <path d="M250 18 C230 70 150 48 120 96 C86 148 210 168 280 132 C340 102 250 78 190 118 C120 164 70 190 20 210" />
               <path d="M430 8 C460 62 360 88 420 128 C480 168 620 140 700 176" />
@@ -433,9 +439,11 @@ export default function UnfazedScene() {
             </g>
           </svg>
 
+          <div className="scene-unfazed__stool-shadow" aria-hidden="true" />
+
           <div className="scene-unfazed__lockup">
-            <h1 aria-label="UNFAZED">
-              <UnfazedWordmark />
+            <h1 className="scene-unfazed__title">
+              <span className="scene-unfazed__wordmark">UNFAZED</span>
             </h1>
           </div>
 
