@@ -360,7 +360,29 @@
   }
 }
 
+/* Tall portrait screens: enlarge the reference frame to the height below the
+   header and crop both sides equally. Never shrink below the width-fitted
+   size, which keeps tablets such as 820x1180 unchanged.
+   The cap keeps the figure and the center of the tower on screen. */
 @media (orientation: portrait) {
+  .scene-unfazed__frame {
+    --portrait-frame-width: max(
+      100vw,
+      min(150vw, calc((100vh - var(--unfazed-header-height)) * 3 / 4))
+    );
+    left: 50%;
+    width: var(--portrait-frame-width);
+    height: calc(var(--portrait-frame-width) * 4 / 3);
+    transform: translateX(-50%);
+  }
+
+  /* Keep the whole wordmark visible; preserving the SVG aspect ratio keeps
+     the letters undistorted when the lockup is narrower than the frame. */
+  .scene-unfazed__lockup {
+    left: calc(50% - min(43.3%, 46.67vw));
+    width: min(86.6%, 93.34vw);
+  }
+
   .crt {
     padding: 3px 2px 3px 3px;
   }
