@@ -10,23 +10,18 @@ The following files contain Gerdy's final dancer footage:
 
 ### Source
 
-- Clip: `Video.mp4` (19.40 s, 978×720, 30 fps, HEVC)
-- Segment: 3.50 s to 11.80 s
-- Loop: 7.50 s. Playback starts at the source's 4.30 s point; the final 0.80 s
-  crossfades the end of the segment (11.00–11.80 s) into its beginning
-  (3.50–4.30 s) with ffmpeg `xfade`, returning to the starting frame.
-- Framing: cropped to `978:550:0:20` (16:9), which removes the burned-in player
-  controls at the bottom of the source, then scaled to 1280×720 with Lanczos
-  filtering. Full-range input was converted to standard limited-range video
-  without lifting the blacks. No color grading was applied during encoding.
+- Clip: `Video-3.mp4` (42.41 s, 1100×720, 30 fps, HEVC, 951 kbps) — highest-resolution source available (no 1080p/1440p master exists in attachments or `source-media/`; clean full frame with no burned-in player controls).
+- Segment: 1.00 s to 9.80 s
+- Loop: 8.00 s. Playback starts at 1.80 s; the final 0.80 s crossfades 9.00–9.80 s into 1.00–1.80 s with ffmpeg `xfade`, returning seamlessly to the starting frame.
+- Framing: native 1100×720 (no upscaling).
 
 ### Encoding
 
 | File | Settings | Output | Size |
 | --- | --- | --- | --- |
-| `bodies-void.mp4` | H.264 (libx264), preset slow, CRF 24, High profile, yuv420p, 30 fps, no audio, `-movflags +faststart` | 1280×720, 7.50 s | 1,435,847 bytes (1.44 MB) |
-| `bodies-void.webm` | VP9 (libvpx-vp9), CRF 32, `-b:v 0`, row-mt, good deadline, cpu-used 2, yuv420p, 30 fps, no audio | 1280×720, 7.50 s | 1,327,366 bytes (1.33 MB) |
-| `bodies-poster.webp` | WebP, quality 86, method 6, first frame of the MP4 | 1280×720 | 28,502 bytes (28.5 KB) |
+| `bodies-void.mp4` | H.264 (libx264), High profile, preset slow, CRF 16, yuv420p, 30 fps, no audio, `-movflags +faststart` | 1100×720, 8.00 s, 3.92 Mbps | 3,916,890 bytes (3.8 MB) |
+| `bodies-void.webm` | VP9 (libvpx-vp9), CRF 20, `-b:v 0`, row-mt, good deadline, cpu-used 2, yuv420p, 30 fps, no audio | 1100×720, 8.00 s, 3.34 Mbps | 3,338,645 bytes (3.2 MB) |
+| `bodies-poster.webp` | WebP, quality 92, method 6, first frame of the MP4 | 1100×720 | 52 KB |
 
 ## Act II — seated figure (interim)
 
@@ -58,3 +53,31 @@ It is a stand-in until a high-resolution cutout is supplied.
 | crt-13 | video | clip-02-06f160.mp4 | crt-13.{mp4,webm} + poster (480×400, 7.42s) | Crumbuckle street cyclist |
 | crt-14 | still | still-06-ring-light.jpg | crt-14.webp (520×402) | Man with ring light over eyes (behind figure) |
 | crt-15 | video | clip-05-acc95f.mp4 | crt-15.{mp4,webm} + poster (480×376, 7.42s) | Crumbuckle curtain reveal |
+
+## Act II — backdrop video
+
+src/components/unfazed/backdrop-video.json controls the full-bleed video behind the UNFAZED photograph:
+
+    {
+      "backdropVideo": {
+        "src": "/media/backdrop-loop.mp4",
+        "webm": "/media/backdrop-loop.webm",
+        "poster": "/media/backdrop-poster.webp"
+      }
+    }
+
+Set "backdropVideo": null to hide the layer. The page then uses the full photograph plus the blurred edge-to-edge bleed, unchanged.
+
+When the backdrop is set, the photograph is replaced by public/images/unfazed-photo-cutout-wide.webp / .png. Only the upper sky around the tower is transparent, so the video shows through there. The TVs, antennas, cables, Gerdy, floor and UNFAZED stay pixel-exact. The wide file adds 450px of floor continuation on each side of the 1500x2000 cutout (unfazed-photo-cutout.png / .webp) so the floor dissolves into the video instead of ending on a vertical edge. Those side extensions are outside the original photograph.
+
+The current files are a muted seamless loop made from Video-4.mp4 (886x720, native resolution, no upscaling):
+
+| File | Settings | Size |
+| --- | --- | --- |
+| backdrop-loop.mp4 | H.264 High, CRF 24, no audio, faststart | 2,647,013 bytes |
+| backdrop-loop.webm | VP9, CRF 34, no audio | 2,020,780 bytes |
+| backdrop-poster.webp | first frame, quality 82 | 15,234 bytes |
+
+The loop is 13.97 s. The last 0.8 s crossfades into the first 0.8 s.
+
+The video covers the 100vh stage edge to edge, fades into #030405 toward the floor, loads only when Act II is near, and pauses off-screen and when the tab is hidden. On scroll it drifts more slowly than the tower. Reduced motion shows the poster only, with no parallax.
