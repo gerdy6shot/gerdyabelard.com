@@ -198,11 +198,31 @@
   pointer-events: none;
 }
 
+.crt__media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) saturate(0.92);
+}
+
+.crt__tint,
 .crt__scanlines,
 .crt__glass {
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+
+.crt__tint {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    color-mix(in srgb, var(--crt-signal) 18%, transparent) 0%,
+    color-mix(in srgb, var(--crt-signal) 30%, transparent) 100%
+  );
+  mix-blend-mode: soft-light;
 }
 
 .crt__scanlines {

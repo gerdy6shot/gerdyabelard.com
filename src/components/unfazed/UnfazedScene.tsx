@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import crtLayout from "./crt-layout.json";
+import crtMedia from "./crt-media.json";
 import "./UnfazedScene.css";
 
 /**
@@ -18,6 +19,7 @@ import "./UnfazedScene.css";
  */
 
 const PORTRAIT_QUERY = "(orientation: portrait)";
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 interface CrtLayoutEntry {
   id: string;
@@ -30,6 +32,29 @@ interface CrtLayoutEntry {
   cabinet?: "wood" | "black" | "silver";
   antenna?: boolean;
 }
+
+type CrtMediaEntry =
+  | {
+      kind: "still";
+      src: string;
+      width: number;
+      height: number;
+      label: string;
+      source: string;
+    }
+  | {
+      kind: "video";
+      mp4: string;
+      webm: string;
+      poster: string;
+      width: number;
+      height: number;
+      duration: number;
+      label: string;
+      source: string;
+    };
+
+const mediaById = crtMedia as Record<string, CrtMediaEntry>;
 
 function cabinetOf(value: string | undefined): "wood" | "black" | "silver" {
   if (value === "wood" || value === "silver") return value;
@@ -93,23 +118,146 @@ function UnfazedWordmark() {
   );
 }
 
+function CrtScreenMedia({
+  media,
+  reduced,
+  shouldPlay,
+}: {
+  media: CrtMediaEntry | undefined;
+  reduced: boolean;
+  shouldPlay: boolean;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !media || media.kind !== "video" || reduced || failed) return;
+
+    video.muted = true;
+    if (shouldPlay && !document.hidden) {
+      const playing = video.play();
+      if (playing) {
+        playing.catch(() => {
+          // Autoplay may be blocked; the poster remains visible.
+        });
+      }
+    } else {
+      video.pause();
+    }
+  }, [media, reduced, shouldPlay, failed]);
+
+  if (!media || failed) return null;
+
+  if (media.kind === "still") {
+    return (
+      <img
+        className="crt__media"
+        src={media.src}
+        alt=""
+        width={media.width}
+        height={media.height}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  if (reduced) {
+    return (
+      <img
+        className="crt__media"
+        src={media.poster}
+        alt=""
+        width={media.width}
+        height={media.height}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
+
+  return (
+    <video
+      ref={videoRef}
+      className="crt__media"
+      poster={media.poster}
+      width={media.width}
+      height={media.height}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden="true"
+      tabIndex={-1}
+      disablePictureInPicture
+      onError={(event) => {
+        if (event.target === event.currentTarget) setFailed(true);
+      }}
+    >
+      <source src={media.webm} type="video/webm" />
+      <source
+        src={media.mp4}
+        type="video/mp4"
+        onError={() => setFailed(true)}
+      />
+    </video>
+  );
+}
+
 export default function UnfazedScene() {
+  const sceneRef = useRef<HTMLElement>(null);
   const [figureMissing, setFigureMissing] = useState(false);
+  const [nearViewport, setNearViewport] = useState(false);
+  const [tabVisible, setTabVisible] = useState(
+    () => typeof document === "undefined" || !document.hidden,
+  );
   const [portrait, setPortrait] = useState(
     () => typeof window !== "undefined" && window.matchMedia(PORTRAIT_QUERY).matches,
   );
+  const [reduced, setReduced] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(REDUCED_MOTION_QUERY).matches,
+  );
 
   useEffect(() => {
-    const query = window.matchMedia(PORTRAIT_QUERY);
-    const onChange = () => setPortrait(query.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
+    const pq = window.matchMedia(PORTRAIT_QUERY);
+    const rq = window.matchMedia(REDUCED_MOTION_QUERY);
+    const onPortrait = () => setPortrait(pq.matches);
+    const onReduced = () => setReduced(rq.matches);
+    pq.addEventListener("change", onPortrait);
+    rq.addEventListener("change", onReduced);
+    return () => {
+      pq.removeEventListener("change", onPortrait);
+      rq.removeEventListener("change", onReduced);
+    };
+  }, []);
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setNearViewport(entry.isIntersecting);
+      },
+      { rootMargin: "200px 0px", threshold: 0 },
+    );
+    observer.observe(scene);
+    const onVisibility = () => setTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, []);
 
   const layout = portrait ? layouts.mobile : layouts.desktop;
+  const shouldPlay = nearViewport && tabVisible && !reduced;
 
   return (
     <section
+      ref={sceneRef}
       id="scene-unfazed"
       className="scene-unfazed"
       data-scene="unfazed"
@@ -152,6 +300,12 @@ export default function UnfazedScene() {
                     </svg>
                   )}
                   <div className="crt__screen">
+                    <CrtScreenMedia
+                      media={mediaById[crt.id]}
+                      reduced={reduced}
+                      shouldPlay={shouldPlay}
+                    />
+                    <div className="crt__tint" />
                     <div className="crt__scanlines" />
                     <div className="crt__glass" />
                   </div>
