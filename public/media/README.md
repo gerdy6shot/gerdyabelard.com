@@ -53,3 +53,31 @@ It is a stand-in until a high-resolution cutout is supplied.
 | crt-13 | video | clip-02-06f160.mp4 | crt-13.{mp4,webm} + poster (480×400, 7.42s) | Crumbuckle street cyclist |
 | crt-14 | still | still-06-ring-light.jpg | crt-14.webp (520×402) | Man with ring light over eyes (behind figure) |
 | crt-15 | video | clip-05-acc95f.mp4 | crt-15.{mp4,webm} + poster (480×376, 7.42s) | Crumbuckle curtain reveal |
+
+## Act II — backdrop video
+
+src/components/unfazed/backdrop-video.json controls the full-bleed video behind the UNFAZED photograph:
+
+    {
+      "backdropVideo": {
+        "src": "/media/backdrop-loop.mp4",
+        "webm": "/media/backdrop-loop.webm",
+        "poster": "/media/backdrop-poster.webp"
+      }
+    }
+
+Set "backdropVideo": null to hide the layer. The page then uses the full photograph plus the blurred edge-to-edge bleed, unchanged.
+
+When the backdrop is set, the photograph is replaced by public/images/unfazed-photo-cutout-wide.webp / .png. Only the upper sky around the tower is transparent, so the video shows through there. The TVs, antennas, cables, Gerdy, floor and UNFAZED stay pixel-exact. The wide file adds 450px of floor continuation on each side of the 1500x2000 cutout (unfazed-photo-cutout.png / .webp) so the floor dissolves into the video instead of ending on a vertical edge. Those side extensions are outside the original photograph.
+
+The current files are a muted seamless loop made from Video-4.mp4 (886x720, native resolution, no upscaling):
+
+| File | Settings | Size |
+| --- | --- | --- |
+| backdrop-loop.mp4 | H.264 High, CRF 24, no audio, faststart | 2,647,013 bytes |
+| backdrop-loop.webm | VP9, CRF 34, no audio | 2,020,780 bytes |
+| backdrop-poster.webp | first frame, quality 82 | 15,234 bytes |
+
+The loop is 13.97 s. The last 0.8 s crossfades into the first 0.8 s.
+
+The video covers the 100vh stage edge to edge, fades into #030405 toward the floor, loads only when Act II is near, and pauses off-screen and when the tab is hidden. On scroll it drifts more slowly than the tower. Reduced motion shows the poster only, with no parallax.

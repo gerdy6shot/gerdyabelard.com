@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import BackdropVideo, { backdropVideo } from "./BackdropVideo";
 import "./UnfazedScene.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -10,6 +11,7 @@ const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 export default function UnfazedScene() {
   const sceneRef = useRef<HTMLElement>(null);
+  const hasBackdrop = backdropVideo !== null;
 
   // Subtle scrubbed entrance of the unaltered photograph across the 250vh runway.
   // Starts visible (opacity >= 0.85) so Act II can never be left blank/invisible
@@ -74,25 +76,56 @@ export default function UnfazedScene() {
     <section
       ref={sceneRef}
       id="scene-unfazed"
-      className="scene-unfazed"
+      className={`scene-unfazed${hasBackdrop ? " scene-unfazed--backdrop" : ""}`}
       data-scene="unfazed"
       aria-label="UNFAZED"
     >
       <div className="scene-unfazed__stage">
+        {backdropVideo ? (
+          <BackdropVideo sceneRef={sceneRef} config={backdropVideo} />
+        ) : (
+          /* Edge-to-edge bleed: the same photograph, covering the stage,
+             enlarged, heavily blurred and darkened, so the starfield and
+             floor continue past the 3:4 frame to every stage edge. */
+          <div className="scene-unfazed__bleed" aria-hidden="true">
+            <img src="/images/unfazed-photo.webp" alt="" decoding="async" />
+          </div>
+        )}
         <div className="scene-unfazed__frame">
           <picture className="scene-unfazed__picture">
-            <source srcSet="/images/unfazed-photo.webp" type="image/webp" />
-            <img
-              className="scene-unfazed__photo"
-              src="/images/unfazed-photo.jpg"
-              alt="UNFAZED — Gerdy Abelard seated before a pyramid of vintage CRT televisions"
-              width={1500}
-              height={2000}
-              decoding="async"
-              onLoad={() => ScrollTrigger.refresh()}
-            />
+            {hasBackdrop ? (
+              <>
+                {/* Sky/starfield around the tower is transparent so the
+                    backdrop video shows through; TVs, antennas, cables,
+                    Gerdy, floor and UNFAZED stay pixel-exact and opaque. */}
+                <source srcSet="/images/unfazed-photo-cutout-wide.webp" type="image/webp" />
+                <img
+                  className="scene-unfazed__photo"
+                  src="/images/unfazed-photo-cutout-wide.png"
+                  alt="UNFAZED — Gerdy Abelard seated before a pyramid of vintage CRT televisions"
+                  width={hasBackdrop ? 2400 : 1500}
+                  height={2000}
+                  decoding="async"
+                  onLoad={() => ScrollTrigger.refresh()}
+                />
+              </>
+            ) : (
+              <>
+                <source srcSet="/images/unfazed-photo.webp" type="image/webp" />
+                <img
+                  className="scene-unfazed__photo"
+                  src="/images/unfazed-photo.jpg"
+                  alt="UNFAZED — Gerdy Abelard seated before a pyramid of vintage CRT televisions"
+                  width={1500}
+                  height={2000}
+                  decoding="async"
+                  onLoad={() => ScrollTrigger.refresh()}
+                />
+              </>
+            )}
           </picture>
         </div>
+        <div className="scene-unfazed__vignette" aria-hidden="true" />
       </div>
     </section>
   );
