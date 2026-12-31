@@ -274,9 +274,8 @@ export default function UnfazedScene() {
           const tower = scene.querySelector<HTMLElement>(".crt-tower");
           const crts = Array.from(scene.querySelectorAll<HTMLElement>(".crt"));
           const floor = scene.querySelector<HTMLElement>(".scene-unfazed__floor");
-          const figure = scene.querySelector<HTMLElement>(".scene-unfazed__figure");
-          const wordmark = scene.querySelector<HTMLElement>(".scene-unfazed__wordmark");
-          if (!tower || !figure || !wordmark) return;
+                    const wordmark = scene.querySelector<HTMLElement>(".scene-unfazed__wordmark");
+          if (!tower || !wordmark) return;
 
           // Sort CRTs bottom-to-top by their normalized vertical position so rows rise in sequence
           const sortedCrts = [...crts].sort(
@@ -313,13 +312,7 @@ export default function UnfazedScene() {
             tl.fromTo(floor, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.18);
           }
 
-          // 3. Seated figure rises into place
-          tl.fromTo(
-            figure,
-            { yPercent: 12, opacity: 0 },
-            { yPercent: 0, opacity: 1, duration: 0.36 },
-            0.22,
-          );
+          // 3. The seated figure is never animated or altered; it stays exactly as in the photo.
 
           // 4. UNFAZED wordmark tracks tight into its exact final geometry
           tl.fromTo(
