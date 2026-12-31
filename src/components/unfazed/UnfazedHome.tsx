@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import BodiesScene from "./BodiesScene";
 import "./unfazed.css";
 
 export default function UnfazedHome() {
@@ -40,12 +41,7 @@ export default function UnfazedHome() {
       </header>
 
       <main className="unfazed-main">
-        <section
-          id="scene-bodies"
-          className="scene-bodies"
-          data-scene="bodies"
-          aria-label="Floating bodies"
-        />
+        <BodiesScene />
         <section
           id="scene-unfazed"
           className="scene-unfazed"
