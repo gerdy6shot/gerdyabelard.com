@@ -1,0 +1,36 @@
+{
+  "desktop": [
+    {"id":"crt-01","x":0.3199,"y":0.0014,"w":0.1680,"h":0.1360,"rotation":0,"z":1,"cabinet":"silver","antenna":true},
+    {"id":"crt-02","x":0.4902,"y":0.0085,"w":0.1519,"h":0.1218,"rotation":-1,"z":2,"cabinet":"silver","antenna":true},
+    {"id":"crt-03","x":0.2440,"y":0.1388,"w":0.2601,"h":0.1756,"rotation":-1,"z":3,"cabinet":"black"},
+    {"id":"crt-04","x":0.5098,"y":0.1289,"w":0.2762,"h":0.1827,"rotation":1,"z":4,"cabinet":"wood"},
+    {"id":"crt-05","x":0.1795,"y":0.3074,"w":0.1956,"h":0.1190,"rotation":0,"z":5,"cabinet":"black"},
+    {"id":"crt-06","x":0.3751,"y":0.3074,"w":0.2762,"h":0.2167,"rotation":0,"z":6,"cabinet":"silver"},
+    {"id":"crt-07","x":0.6525,"y":0.3159,"w":0.2405,"h":0.1544,"rotation":0,"z":7,"cabinet":"black"},
+    {"id":"crt-08","x":0.0944,"y":0.4178,"w":0.2969,"h":0.1586,"rotation":0,"z":8,"cabinet":"black"},
+    {"id":"crt-09","x":0.6824,"y":0.4603,"w":0.2555,"h":0.1827,"rotation":0,"z":9,"cabinet":"wood"},
+    {"id":"crt-10","x":0.0529,"y":0.5680,"w":0.2693,"h":0.1955,"rotation":0,"z":10,"cabinet":"black"},
+    {"id":"crt-11","x":0.3429,"y":0.5184,"w":0.3452,"h":0.2833,"rotation":0,"z":11,"cabinet":"black"},
+    {"id":"crt-12","x":0.6858,"y":0.6331,"w":0.2532,"h":0.1742,"rotation":0,"z":12,"cabinet":"black"},
+    {"id":"crt-13","x":0.0000,"y":0.7521,"w":0.3383,"h":0.2450,"rotation":0,"z":13,"cabinet":"black"},
+    {"id":"crt-14","x":0.3878,"y":0.7890,"w":0.2992,"h":0.2011,"rotation":0,"z":14,"cabinet":"black"},
+    {"id":"crt-15","x":0.6858,"y":0.7861,"w":0.3142,"h":0.2139,"rotation":0,"z":15,"cabinet":"wood"}
+  ],
+  "mobile": [
+    {"id":"crt-01","x":0.3199,"y":0.0014,"w":0.1680,"h":0.1360,"rotation":0,"z":1,"cabinet":"silver","antenna":true},
+    {"id":"crt-02","x":0.4902,"y":0.0085,"w":0.1519,"h":0.1218,"rotation":-1,"z":2,"cabinet":"silver","antenna":true},
+    {"id":"crt-03","x":0.2440,"y":0.1388,"w":0.2601,"h":0.1756,"rotation":-1,"z":3,"cabinet":"black"},
+    {"id":"crt-04","x":0.5098,"y":0.1289,"w":0.2762,"h":0.1827,"rotation":1,"z":4,"cabinet":"wood"},
+    {"id":"crt-05","x":0.1795,"y":0.3074,"w":0.1956,"h":0.1190,"rotation":0,"z":5,"cabinet":"black"},
+    {"id":"crt-06","x":0.3751,"y":0.3074,"w":0.2762,"h":0.2167,"rotation":0,"z":6,"cabinet":"silver"},
+    {"id":"crt-07","x":0.6525,"y":0.3159,"w":0.2405,"h":0.1544,"rotation":0,"z":7,"cabinet":"black"},
+    {"id":"crt-08","x":0.0944,"y":0.4178,"w":0.2969,"h":0.1586,"rotation":0,"z":8,"cabinet":"black"},
+    {"id":"crt-09","x":0.6824,"y":0.4603,"w":0.2555,"h":0.1827,"rotation":0,"z":9,"cabinet":"wood"},
+    {"id":"crt-10","x":0.0529,"y":0.5680,"w":0.2693,"h":0.1955,"rotation":0,"z":10,"cabinet":"black"},
+    {"id":"crt-11","x":0.3429,"y":0.5184,"w":0.3452,"h":0.2833,"rotation":0,"z":11,"cabinet":"black"},
+    {"id":"crt-12","x":0.6858,"y":0.6331,"w":0.2532,"h":0.1742,"rotation":0,"z":12,"cabinet":"black"},
+    {"id":"crt-13","x":0.0000,"y":0.7521,"w":0.3383,"h":0.2450,"rotation":0,"z":13,"cabinet":"black"},
+    {"id":"crt-14","x":0.3878,"y":0.7890,"w":0.2992,"h":0.2011,"rotation":0,"z":14,"cabinet":"black"},
+    {"id":"crt-15","x":0.6858,"y":0.7861,"w":0.3142,"h":0.2139,"rotation":0,"z":15,"cabinet":"wood"}
+  ]
+}

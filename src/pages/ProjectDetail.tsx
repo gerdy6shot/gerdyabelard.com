@@ -47,6 +47,30 @@ export const ProjectDetail: React.FC = () => {
   useEffect(() => {
     const fetchProjectDetails = async () => {
       setLoading(true);
+
+      if (slug === "shawty") {
+        setProject({
+          id: "local-shawty",
+          title: "SHAWTY",
+          slug: "shawty",
+          category: "Music Video",
+          year: 0,
+          client: null,
+          short_description: "Music video.",
+          featured: false,
+          cover_image: "/images/projects/shawty/shawty-48s.jpg",
+          hero_image: "/images/projects/shawty/shawty-48s.jpg",
+          status: "published",
+          created_at: "",
+          updated_at: "",
+        });
+        setRoles([]);
+        setMedia([]);
+        setDocuments([]);
+        setLoading(false);
+        return;
+      }
+
       try {
         if (supabase && slug) {
           const { data: projData, error: projErr } = await supabase
@@ -129,6 +153,38 @@ export const ProjectDetail: React.FC = () => {
         <div className="w-8 h-8 border-2 border-[#c5a059] border-t-transparent rounded-full animate-spin" />
         <div>OPENING CINEMATIC ARCHIVE ENTRY...</div>
       </div>
+    );
+  }
+
+  if (slug === "shawty") {
+    const stills = [
+      { src: "/images/projects/shawty/shawty-48s.jpg", time: "00:48" },
+      { src: "/images/projects/shawty/shawty-96s.jpg", time: "01:36" },
+      { src: "/images/projects/shawty/shawty-138s.jpg", time: "02:18" },
+      { src: "/images/projects/shawty/shawty-173s.jpg", time: "02:53" },
+    ];
+    return (
+      <main className="min-h-screen bg-[#08080a] text-[#f5f5f5] pt-28 pb-32">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-10 border-b border-[#22222c] pb-6">
+            <Link to="/work" className="inline-flex items-center gap-2 mb-10 text-xs font-mono uppercase tracking-[0.2em] text-[#8a8a8a] hover:text-[#c5a059] transition-colors">
+              <ArrowLeft className="w-4 h-4" /> Back to Work
+            </Link>
+            <div className="text-[10px] font-mono tracking-[0.35em] text-[#c5a059] uppercase mb-4">MUSIC VIDEO</div>
+            <h1 className="font-serif-display text-5xl sm:text-7xl lg:text-8xl uppercase tracking-[0.08em] leading-none">SHAWTY</h1>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {stills.map((still) => (
+              <figure key={still.time} className="space-y-2">
+                <div className="aspect-video bg-[#121218] overflow-hidden">
+                  <img src={still.src} alt={`SHAWTY film frame at ${still.time}`} className="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <figcaption className="text-[10px] font-mono tracking-widest text-[#8a8a8a]">{still.time}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </main>
     );
   }
 

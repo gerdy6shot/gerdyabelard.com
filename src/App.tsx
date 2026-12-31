@@ -1,5 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
+import UnfazedHome from "./components/unfazed/UnfazedHome";
 
 interface ProjectItem {
   id: string;
@@ -13,8 +14,6 @@ interface ProjectItem {
   isBlackAndWhite?: boolean;
   wordmark?: string;
 }
-
-type InquiryKind = "mello" | "ophionoir";
 
 const portfolioData: ProjectItem[] = [
   {
@@ -163,296 +162,6 @@ function Header() {
         </Link>
       </nav>
     </header>
-  );
-}
-
-/* Home — the project grid, footer, and the project detail modal */
-function HomePage() {
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-  const [activeInquiry, setActiveInquiry] = useState<InquiryKind | null>(null);
-  const [inquiryEmail, setInquiryEmail] = useState("");
-  const [inquiryMessage, setInquiryMessage] = useState("");
-  const [activeTiles, setActiveTiles] = useState<Set<string>>(new Set());
-  const lastFocusedElement = useRef<HTMLElement | null>(null);
-
-  const openProject = (
-    project: ProjectItem,
-    event: React.MouseEvent<HTMLButtonElement>
-  ) => {
-    lastFocusedElement.current = event.currentTarget;
-    setActiveProject(project);
-  };
-
-  const lockActiveTile = (id: string) => {
-    setActiveTiles((prev) => {
-      if (prev.has(id)) return prev;
-      const next = new Set(prev);
-      next.add(id);
-      return next;
-    });
-  };
-
-  const closeProject = () => {
-    setActiveProject(null);
-    setActiveInquiry(null);
-    setInquiryEmail("");
-    setInquiryMessage("");
-
-    window.setTimeout(() => {
-      lastFocusedElement.current?.focus();
-    }, 0);
-  };
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-
-      if (activeProject || activeInquiry) {
-        closeProject();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeProject, activeInquiry]);
-
-  useEffect(() => {
-    document.body.style.overflow =
-      activeProject !== null || activeInquiry !== null ? "hidden" : "";
-
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [activeProject, activeInquiry]);
-
-  return (
-    <>
-      <section className="hero-stage relative isolate grid min-h-[calc(100vh-5rem)] grid-cols-1 items-center gap-8 overflow-hidden bg-[#070707] px-6 pb-12 pt-28 sm:px-10 md:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] md:gap-12 md:px-16 md:pb-16 md:pt-32 lg:px-24">
-        <div className="hero-stage__glow pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="hero-stage__vignette pointer-events-none absolute inset-0" aria-hidden="true" />
-
-        <div className="hero-stage__wordmark pointer-events-none absolute inset-x-0 top-16 z-0 flex select-none justify-center md:top-20" aria-hidden="true">
-          <span className="hero-stage__wordmark-text font-title-signature">Portfolio</span>
-        </div>
-
-        <div className="hero-meta absolute inset-x-6 top-24 z-30 flex items-center justify-between sm:inset-x-10 md:top-28 md:inset-x-16 lg:inset-x-24">
-          <span>
-            Portfolio <span className="text-white/35">[2026]</span>
-          </span>
-          <span className="inline-flex items-center gap-2">
-            Available for freelance
-            <span className="hero-status-dot" aria-hidden="true" />
-          </span>
-        </div>
-
-        <div className="relative z-10 flex h-full min-h-[28rem] items-center justify-center md:min-h-[38rem]">
-          <div className="hero-portrait__frame relative w-full max-w-[32rem]">
-            <img
-              src="/images/gerdy-home-portrait.png"
-              alt="Gerdy Abelard seated in a white cardigan"
-              className="hero-portrait__img max-h-[70vh] w-full object-contain object-center"
-              fetchPriority="high"
-            />
-            <div className="hero-portrait__tint pointer-events-none absolute inset-0" aria-hidden="true" />
-          </div>
-        </div>
-
-        <div className="relative z-10 border-t border-white/20 pt-5 md:border-l md:border-t-0 md:pl-10 md:pt-0">
-          <h1 className="font-title-signature text-[clamp(2rem,5vw,4.5rem)] uppercase leading-none tracking-[0.12em] text-white">
-            Gerdy Abelard
-          </h1>
-          <p className="mt-5 font-['GFS_Didot',serif] text-base italic tracking-[0.08em] text-white/65 sm:text-lg">
-            Director · Photographer · Founder
-          </p>
-
-          <div className="mt-6 grid grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-4">
-            {[
-              { value: "3+", label: "Years Experience" },
-              { value: "40+", label: "Projects Completed" },
-              { value: "20+", label: "Happy Clients" },
-            ].map((stat) => (
-              <div key={stat.label} className="px-3 first:pl-0 last:pr-0">
-                <div className="font-title-signature text-2xl leading-none text-white md:text-3xl">
-                  {stat.value}
-                </div>
-                <div className="hero-stat-label mt-2">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-7 flex flex-col items-start gap-1 font-title-signature text-[10px] uppercase tracking-[0.15em] text-white/70 sm:flex-row sm:items-center sm:gap-8 sm:text-xs">
-            <a
-              href="https://comviewmedia.com/motion"
-              className="inline-flex min-h-11 items-center hover:text-white transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-white"
-            >
-              WATCH LATEST FILM
-            </a>
-            <a
-              href="https://comviewmedia.com/stills"
-              className="inline-flex min-h-11 items-center hover:text-white transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-white"
-            >
-              SELECTED WORK
-            </a>
-          </div>
-        </div>
-      </section>
-      {/* Homepage intentionally keeps venture/project imagery off this route. */}
-
-      {/* Footer */}
-      <footer className="px-6 md:px-12 py-12 flex justify-between items-center text-[10px] uppercase tracking-[0.25em] font-light text-white/30 border-t border-white/5">
-        <span>© Gerdy Abelard</span>
-        <span>I build things for the real world</span>
-      </footer>
-
-      {/* Cinematic Modal Window */}
-      {activeProject && (
-        <div
-          className="fixed inset-0 z-1100 bg-black/90 backdrop-blur-md flex flex-col justify-center items-center p-4 sm:p-8 md:p-14"
-          onClick={closeProject}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-title"
-        >
-          <button
-            type="button"
-            onClick={closeProject}
-            aria-label="Close project details"
-            className="absolute top-6 right-6 sm:top-10 sm:right-10 text-white/70 hover:text-white font-['GFS_Didot',serif] text-2xl sm:text-3xl font-light leading-none transition-colors z-20 cursor-pointer focus:outline-none"
-          >
-            ×
-          </button>
-
-          <div
-            className="relative w-full max-w-5xl bg-[#080809] border border-white/10 shadow-2xl overflow-hidden"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="w-full aspect-[16/9] bg-black relative overflow-hidden">
-              <img
-                src={activeProject.image}
-                alt={`${activeProject.title} project`}
-                className="w-full h-full object-cover grayscale contrast-115 brightness-95"
-              />
-              <div
-                className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(0,0,0,0.55)_100%)]"
-                aria-hidden="true"
-              />
-            </div>
-
-            <div className="p-6 sm:p-10 flex flex-col md:flex-row md:items-end justify-between gap-6 bg-[#080809]">
-              <div className="max-w-2xl">
-                <p className="text-[10px] uppercase tracking-[0.25em] text-[#8b1e1e] font-light mb-2">
-                  {activeProject.role}
-                </p>
-
-                <h3
-                  id="project-title"
-                  className="font-['GFS_Didot',serif] text-2xl sm:text-3xl uppercase text-white tracking-wide mb-3"
-                >
-                  {activeProject.title}
-                </h3>
-
-                <p className="text-white/60 font-light text-xs sm:text-sm leading-relaxed">
-                  {activeProject.description}
-                </p>
-              </div>
-
-              {activeProject.link && activeProject.link !== "#" ? (
-                <div className="flex-shrink-0">
-                  <a
-                    href={activeProject.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block text-[11px] uppercase tracking-[0.25em] text-white hover:text-[#8b1e1e] font-light border-b border-white/20 hover:border-[#8b1e1e] pb-1 transition-all"
-                  >
-                    {activeProject.linkText}
-                  </a>
-                </div>
-              ) : (
-                <p className="flex-shrink-0 text-[10px] uppercase tracking-[0.25em] text-white/35">
-                  {activeProject.linkText}
-                </p>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-      {activeInquiry && (
-        <div
-          className="fixed inset-0 z-1100 bg-black/95 flex items-center justify-center p-5 sm:p-8"
-          onClick={closeProject}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="inquiry-title"
-        >
-          <button
-            type="button"
-            onClick={closeProject}
-            aria-label="Close inquiry"
-            className="absolute top-6 right-6 sm:top-10 sm:right-10 text-white/70 hover:text-white font-['GFS_Didot',serif] text-2xl sm:text-3xl font-light leading-none transition-colors focus:outline-none"
-          >
-            ×
-          </button>
-          <div
-            className="w-full max-w-xl border border-white/20 bg-black p-7 sm:p-12"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <p className="mb-4 text-[10px] uppercase tracking-[0.28em] text-white/45">
-              Venture inquiry
-            </p>
-            <h2
-              id="inquiry-title"
-              className="font-['GFS_Didot',serif] text-3xl sm:text-4xl uppercase tracking-wide text-white"
-            >
-              {activeInquiry === "mello" ? "Mello Minis" : "Ophionoir"}
-            </h2>
-            <p className="mt-5 text-sm leading-relaxed text-white/65">
-              {activeInquiry === "mello"
-                ? "In development."
-                : "Private development / early access."}
-            </p>
-            <p className="mt-1 text-sm leading-relaxed text-white/65">
-              Enter your email for updates or inquiries.
-            </p>
-            <form
-              className="mt-8"
-              onSubmit={(event) => {
-                event.preventDefault();
-                setInquiryMessage(
-                  "Online submission is not configured. Please email contact@gerdyabelard.com."
-                );
-              }}
-            >
-              <label htmlFor="inquiry-email" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="inquiry-email"
-                type="email"
-                required
-                value={inquiryEmail}
-                onChange={(event) => setInquiryEmail(event.target.value)}
-                placeholder="EMAIL ADDRESS"
-                className="w-full border-b border-white/35 bg-transparent px-0 py-3 text-sm tracking-[0.12em] text-white placeholder:text-white/35 focus:border-white focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="mt-7 border border-white/35 px-5 py-3 text-[10px] uppercase tracking-[0.25em] text-white transition-colors hover:border-white focus:outline-none"
-              >
-                Submit
-              </button>
-              {inquiryMessage && (
-                <p className="mt-5 text-xs leading-relaxed text-white/60">
-                  {inquiryMessage}
-                </p>
-              )}
-            </form>
-          </div>
-        </div>
-      )}
-    </>
   );
 }
 
@@ -825,9 +534,20 @@ function ArchivePage() {
   );
 }
 
+const INTRO_SESSION_KEY = "ga_intro_entered";
+
 export default function App() {
-  const [entered, setEntered] = useState(false);
   const location = useLocation();
+  const isHome = location.pathname === "/";
+  const [dismissed, setDismissed] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return window.sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const entered = isHome || dismissed;
 
   // Reset scroll position on every real page navigation
   useEffect(() => {
@@ -835,7 +555,12 @@ export default function App() {
   }, [location.pathname]);
 
   const enterSite = () => {
-    setEntered(true);
+    setDismissed(true);
+    try {
+      window.sessionStorage.setItem(INTRO_SESSION_KEY, "1");
+    } catch {
+      // Ignore storage failures in restricted browsing modes.
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
@@ -850,7 +575,8 @@ export default function App() {
         }}
       />
 
-      {/* Pure Black Editorial Intro Screen */}
+      {/* Pure Black Editorial Intro Screen (non-homepage routes only) */}
+      {!isHome && (
       <button
         type="button"
         onClick={enterSite}
@@ -868,6 +594,7 @@ export default function App() {
           <span className="word-abelard">ABELARD</span>
         </span>
       </button>
+      )}
 
       {/* Main Exhibition Experience — header persists across every route */}
       <div
@@ -875,10 +602,10 @@ export default function App() {
           entered ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       >
-        <Header />
+        {location.pathname !== "/" && <Header />}
 
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<UnfazedHome />} />
           <Route path="/work" element={<WorkPage />} />
           <Route path="/film" element={<FilmPage />} />
           <Route path="/ventures" element={<VenturesPage />} />

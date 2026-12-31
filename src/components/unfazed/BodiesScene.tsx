@@ -1,0 +1,162 @@
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import "./BodiesScene.css";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+// Muted 7.5s loop of Gerdy's footage of dancers falling and floating in a black
+// void. The poster is the loop's first frame (see public/media/README.md).
+const BODIES_VIDEO = "/media/bodies-void.mp4";
+const BODIES_VIDEO_WEBM = "/media/bodies-void.webm";
+const BODIES_POSTER = "/images/bodies-poster.webp";
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+export default function BodiesScene() {
+  const sceneRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [reduced, setReduced] = useState(
+    () => typeof window !== "undefined" && window.matchMedia(REDUCED_MOTION).matches,
+  );
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia(REDUCED_MOTION);
+    const onChange = () => setReduced(query.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          motion: "(prefers-reduced-motion: no-preference)",
+          reduce: REDUCED_MOTION,
+        },
+        (context) => {
+          const media = sceneRef.current?.querySelector<HTMLElement>(".scene-bodies__media");
+          if (!media || context.conditions?.reduce) return;
+
+          gsap.fromTo(
+            media,
+            { yPercent: 0, scale: 1, opacity: 1 },
+            {
+              yPercent: -24,
+              scale: 1.08,
+              opacity: 0,
+              ease: "none",
+              force3D: true,
+              scrollTrigger: {
+                trigger: sceneRef.current,
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+                invalidateOnRefresh: true,
+              },
+            },
+          );
+        },
+      );
+
+      return () => mm.revert();
+    },
+    { scope: sceneRef },
+  );
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    const video = videoRef.current;
+    if (!scene || !video || reduced || failed) return;
+
+    let visible = false;
+    let active = true;
+    video.muted = true;
+
+    const sync = () => {
+      if (!active) return;
+      if (visible && !document.hidden) {
+        const playing = video.play();
+        if (playing) {
+          playing.catch(() => {
+            // Autoplay can be interrupted by pausing or blocked by the browser;
+            // the poster underneath remains visible in that case.
+          });
+        }
+      } else {
+        video.pause();
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting && entry.intersectionRatio > 0;
+        sync();
+      },
+      { threshold: 0 },
+    );
+    observer.observe(scene);
+    document.addEventListener("visibilitychange", sync);
+    if (video.error) setFailed(true);
+
+    return () => {
+      active = false;
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      video.pause();
+    };
+  }, [reduced, failed]);
+
+  return (
+    <section
+      ref={sceneRef}
+      id="scene-bodies"
+      className="scene-bodies"
+      data-scene="bodies"
+      aria-label="Floating bodies"
+    >
+      <div className="scene-bodies__media" aria-hidden="true">
+        <video
+          key={reduced ? "poster" : "video"}
+          ref={videoRef}
+          className="scene-bodies__video"
+          poster={BODIES_POSTER}
+          muted
+          loop
+          playsInline
+          autoPlay={!reduced && !failed}
+          preload="metadata"
+          aria-hidden="true"
+          tabIndex={-1}
+          disablePictureInPicture
+          style={failed ? { visibility: "hidden" } : undefined}
+          onError={(event) => {
+            // Ignore errors from individual sources here; the browser tries the
+            // next source, and the final MP4 source handles total failure.
+            if (event.target === event.currentTarget) setFailed(true);
+          }}
+        >
+          {!reduced && (
+            <>
+              <source src={BODIES_VIDEO_WEBM} type="video/webm" />
+              {/* With <source> children, errors fire on each source; fail over to
+                  the poster only after the last fallback has failed. */}
+              <source
+                src={BODIES_VIDEO}
+                type="video/mp4"
+                onError={() => setFailed(true)}
+              />
+            </>
+          )}
+        </video>
+      </div>
+      <div className="scene-bodies__vignette" aria-hidden="true" />
+      <div className="scene-bodies__grain" aria-hidden="true" />
+      <div className="scene-bodies__fade" aria-hidden="true" />
+      <div className="scene-bodies__content" />
+    </section>
+  );
+}
