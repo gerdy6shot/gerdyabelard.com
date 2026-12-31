@@ -5,23 +5,49 @@ import "./UnfazedScene.css";
 
 /**
  * crt-layout.json coordinates: x and y are the TOP-LEFT corner, and x, y, w, h
- * are normalized 0–1 values relative to the inner .crt-tower box (not the
- * whole stage). The box is centered and anchored to the bottom of the stage.
- * Landscape uses the 4:3 box and a 5-4-3-2-1 pyramid (desktop). Portrait uses
- * a narrower 0.68:1 box and a taller 4-3-3-2-2-1 pyramid (mobile), so the
- * tower still rises above the figure without stretching individual CRTs.
- * rotation is in degrees; z is an integer stacking order. Both arrays run
- * from the bottom row to the top.
+ * are normalized 0–1 values relative to the inner .crt-tower box.
+ * The tower box is the reference tower region (image x 0.090–0.959,
+ * y 0.080–0.786), aspect 0.923. Desktop and mobile share these coordinates.
+ * The stage contains a 3:4 reference frame: full width and bottom-aligned in
+ * portrait, and height-fitted and centered in landscape.
+ * rotation is in degrees; z is an integer stacking order.
  *
- * Stacking: void background < CRT tower (1) < seated figure (2) < UNFAZED
- * lockup (3). The lockup passes in front of the lower part of the stool but
- * leaves the seated figure fully recognizable, keeping the title legible.
+ * Stacking: void + stars < CRT tower (1) < floor and cables (2) < UNFAZED
+ * lockup (4) < seated figure (5). In the reference the extended boot overlaps
+ * the top of the wordmark, so the figure sits in front of the lockup.
  */
 
 const PORTRAIT_QUERY = "(orientation: portrait)";
 
+interface CrtLayoutEntry {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  rotation: number;
+  z: number;
+  cabinet?: "wood" | "black" | "silver";
+  antenna?: boolean;
+}
+
+function cabinetOf(value: string | undefined): "wood" | "black" | "silver" {
+  if (value === "wood" || value === "silver") return value;
+  return "black";
+}
+
+const layouts: { desktop: CrtLayoutEntry[]; mobile: CrtLayoutEntry[] } = {
+  desktop: crtLayout.desktop.map((crt) => ({
+    ...crt,
+    cabinet: cabinetOf(crt.cabinet),
+  })),
+  mobile: crtLayout.mobile.map((crt) => ({
+    ...crt,
+    cabinet: cabinetOf(crt.cabinet),
+  })),
+};
+
 // Neutral stand-in used only when /images/gerdy-seated.png fails to load.
-// It is a generic figure on a stool, not a depiction of Gerdy.
 function SeatedStandIn() {
   return (
     <svg
@@ -31,17 +57,37 @@ function SeatedStandIn() {
       focusable="false"
     >
       <g className="scene-unfazed__stool">
-        <ellipse cx="174" cy="390" rx="91" ry="15" />
-        <path d="M104 394 L78 626 M139 400 L128 628 M213 400 L226 628 M247 394 L274 626" />
-        <path d="M91 535 Q176 551 261 535" />
+        <ellipse cx="196" cy="414" rx="78" ry="11" />
+        <path d="M139 418 L116 626 M165 423 L157 628 M230 423 L238 628 M253 418 L277 626" />
+        <path d="M127 540 Q196 552 266 540" />
       </g>
       <g className="scene-unfazed__body">
-        <path d="M158 69 C151 34 172 12 201 14 C232 16 246 40 239 76 C235 104 224 121 213 128 L218 151 C250 159 274 176 282 207 L302 287 C307 313 294 334 270 341 L242 348 C246 365 256 374 285 381 C319 390 333 408 330 443 L317 568 L344 596 C351 608 340 620 322 621 L282 616 C272 612 270 601 272 583 L278 450 C249 449 223 443 201 435 L197 565 L219 598 C222 613 211 622 190 621 L151 614 C143 609 143 594 145 578 L139 443 C119 423 111 391 116 354 L124 285 L105 309 C91 324 73 313 72 294 C70 270 86 219 102 192 C114 171 139 157 171 149 L176 124 C166 111 160 91 158 69 Z" />
-        <path d="M243 273 C267 287 271 316 251 337 L179 356 C158 362 145 346 151 331 C154 321 165 316 179 313 Z" />
+        <ellipse cx="200" cy="65" rx="37" ry="51" />
+        <path d="M183 103 L218 103 L222 137 L179 137 Z" />
+        <path d="M180 130 C153 134 132 143 122 161 L105 216 C99 242 105 274 119 301 L151 354 C160 365 178 360 180 347 L158 282 L160 355 C158 383 151 404 153 425 L248 427 C253 400 244 375 242 349 L244 284 L224 351 C228 367 246 369 253 356 L285 294 C298 265 297 235 287 205 L274 160 C263 142 242 134 220 130 L200 145 Z" />
+        <path d="M151 365 C126 371 115 391 119 419 L140 474 L145 584 L137 610 C132 625 141 633 159 633 L190 631 C202 628 202 617 191 608 L181 584 L183 462 L199 410 L190 365 Z" />
+        <path
+          className="scene-unfazed__crossed-leg"
+          d="M238 362 C265 369 278 388 269 412 C258 435 226 442 190 442 L151 446 L177 490 L238 535 L281 558 C296 566 302 580 290 590 C279 599 263 589 250 578 L218 565 L151 526 C124 510 111 485 116 456 C119 429 139 414 166 407 L208 393 L215 365 Z"
+        />
+        <path d="M116 270 C104 291 112 315 130 333 L164 372 C174 384 191 384 203 375 L211 365 C237 348 265 327 279 306 C290 288 276 269 259 278 L218 326 L190 341 L151 281 C140 263 126 259 116 270 Z" />
       </g>
+    </svg>
+  );
+}
+
+function UnfazedWordmark() {
+  return (
+    <svg
+      className="scene-unfazed__wordmark"
+      viewBox="0 0 1340 206"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path
-        className="scene-unfazed__body-line"
-        d="M128 279 C133 242 139 215 145 198 M239 190 C253 222 262 250 260 278 M145 390 C170 399 198 400 224 395"
+        fill="currentColor"
+        fillRule="evenodd"
+        d="M208.0 21.0 L245.0 22.0 L111.0 117.0 L101.0 128.0 L101.0 134.0 L105.0 139.0 L45.0 181.0 L37.0 181.0 L29.0 178.0 L22.0 172.0 L21.0 158.0 L24.0 152.0 L47.0 128.0 Z M299.0 21.0 L334.0 22.0 L263.0 86.0 L209.0 131.0 L178.0 150.0 L131.0 171.0 L107.0 178.0 L69.0 183.0 L129.0 139.0 L153.0 132.0 L178.0 118.0 L243.0 64.0 Z M358.0 21.0 L396.0 22.0 L393.0 63.0 L393.0 99.0 L396.0 98.0 L453.0 21.0 L488.0 21.0 L388.0 179.0 L331.0 178.0 L340.0 127.0 L340.0 117.0 L344.0 103.0 L345.0 87.0 Z M512.0 21.0 L619.0 21.0 L613.0 43.0 L518.0 44.0 L500.0 43.0 Z M662.0 21.0 L703.0 21.0 L705.0 23.0 L790.0 179.0 L736.0 179.0 L718.0 139.0 L664.0 139.0 L677.0 105.0 L703.0 103.0 L683.0 55.0 L679.0 57.0 L674.0 67.0 L624.0 179.0 L569.0 179.0 Z M976.0 21.0 L1009.0 21.0 L1030.0 44.0 L960.0 42.0 L964.0 40.0 L960.0 37.0 L962.0 35.0 L957.0 32.0 L956.0 25.0 L953.0 23.0 Z M1029.0 21.0 L1110.0 22.0 L1145.0 29.0 L1181.0 43.0 L1216.0 62.0 L1253.0 89.0 L1257.0 90.0 L1260.0 94.0 L1264.0 95.0 L1299.0 123.0 L1315.0 142.0 L1320.0 153.0 L1320.0 163.0 L1315.0 171.0 L1306.0 176.0 L1292.0 179.0 L1272.0 179.0 L1224.0 138.0 L1239.0 137.0 L1248.0 130.0 L1246.0 118.0 L1228.0 101.0 L1184.0 68.0 L1152.0 51.0 L1125.0 44.0 L1095.0 43.0 L1094.0 45.0 L1111.0 61.0 L1117.0 64.0 L1152.0 95.0 L1154.0 99.0 L1162.0 104.0 L1244.0 177.0 L1245.0 179.0 L1193.0 179.0 Z M337.0 41.0 L325.0 92.0 L245.0 178.0 L193.0 179.0 L205.0 165.0 L283.0 90.0 Z M505.0 53.0 L533.0 53.0 L527.0 68.0 L528.0 71.0 L593.0 71.0 L593.0 78.0 L589.0 87.0 L587.0 100.0 L512.0 101.0 L474.0 179.0 L422.0 179.0 L491.0 57.0 L493.0 54.0 Z M965.0 60.0 L975.0 71.0 L1046.0 71.0 L1073.0 100.0 L1000.0 101.0 L1000.0 105.0 L1024.0 137.0 L1125.0 137.0 L1164.0 179.0 L1000.0 178.0 L957.0 108.0 L957.0 104.0 L961.0 103.0 L967.0 94.0 L969.0 85.0 L967.0 79.0 L967.0 73.0 L968.0 74.0 L969.0 71.0 L965.0 71.0 L969.0 66.0 L967.0 64.0 L965.0 65.0 L963.0 61.0 Z M830.0 75.0 L835.0 79.0 L834.0 81.0 L836.0 83.0 L839.0 83.0 L847.0 89.0 L868.0 94.0 L862.0 115.0 L852.0 135.0 L854.0 138.0 L946.0 137.0 L952.0 142.0 L972.0 179.0 L804.0 179.0 L793.0 140.0 Z"
       />
     </svg>
   );
@@ -60,7 +106,7 @@ export default function UnfazedScene() {
     return () => query.removeEventListener("change", onChange);
   }, []);
 
-  const layout = portrait ? crtLayout.mobile : crtLayout.desktop;
+  const layout = portrait ? layouts.mobile : layouts.desktop;
 
   return (
     <section
@@ -71,53 +117,95 @@ export default function UnfazedScene() {
     >
       <div className="scene-unfazed__stage">
         <div className="scene-unfazed__glow" aria-hidden="true" />
+        <div className="scene-unfazed__stars" aria-hidden="true" />
 
-        <div className="crt-tower" aria-hidden="true">
-          {layout.map((crt, index) => {
-            const style = {
-              left: `${crt.x * 100}%`,
-              top: `${crt.y * 100}%`,
-              width: `${crt.w * 100}%`,
-              height: `${crt.h * 100}%`,
-              transform: `rotate(${crt.rotation}deg)`,
-              zIndex: crt.z,
-            } satisfies CSSProperties;
+        <div className="scene-unfazed__frame">
+          <div className="crt-tower" aria-hidden="true">
+            {layout.map((crt, index) => {
+              const style = {
+                left: `${crt.x * 100}%`,
+                top: `${crt.y * 100}%`,
+                width: `${crt.w * 100}%`,
+                height: `${crt.h * 100}%`,
+                transform: `rotate(${crt.rotation}deg)`,
+                zIndex: crt.z,
+              } satisfies CSSProperties;
 
-            return (
-              <div
-                key={crt.id}
-                className={`crt ${index % 2 === 0 ? "crt--cool" : "crt--warm"}`}
-                data-crt-id={crt.id}
-                style={style}
-              >
-                <div className="crt__screen">
-                  <div className="crt__scanlines" />
-                  <div className="crt__glass" />
+              return (
+                <div
+                  key={crt.id}
+                  className={`crt crt--${crt.cabinet ?? "black"} ${index % 2 === 0 ? "crt--cool" : "crt--warm"}`}
+                  data-crt-id={crt.id}
+                  style={style}
+                >
+                  {crt.antenna && (
+                    <svg
+                      className="crt__antenna"
+                      viewBox="0 0 100 60"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M50 54 L16 4 M50 54 L86 2" />
+                      <circle cx="16" cy="4" r="2.5" />
+                      <circle cx="86" cy="2" r="2.5" />
+                      <path className="crt__antenna-base" d="M35 60 Q37 47 50 47 Q63 47 65 60 Z" />
+                    </svg>
+                  )}
+                  <div className="crt__screen">
+                    <div className="crt__scanlines" />
+                    <div className="crt__glass" />
+                  </div>
+                  <div className="crt__controls">
+                    <span className="crt__knob" />
+                    <span className="crt__knob" />
+                    <span className="crt__speaker" />
+                  </div>
                 </div>
-                <div className="crt__controls">
-                  <span className="crt__knob" />
-                  <span className="crt__knob" />
-                  <span className="crt__speaker" />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
 
-        <div className="scene-unfazed__figure">
-          <img
-            src="/images/gerdy-seated.png"
-            alt="Gerdy Abelard seated on a stool"
-            width={1000}
-            height={1600}
-            hidden={figureMissing}
-            onError={() => setFigureMissing(true)}
-          />
-          {figureMissing && <SeatedStandIn />}
-        </div>
+          <svg
+            className="scene-unfazed__floor"
+            viewBox="0 0 1440 440"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient id="unfazed-floor-fade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#1a1c1e" stopOpacity="0.15" />
+                <stop offset="0.35" stopColor="#121416" stopOpacity="0.72" />
+                <stop offset="1" stopColor="#070809" stopOpacity="0.95" />
+              </linearGradient>
+            </defs>
+            <rect className="scene-unfazed__floor-plane" x="0" y="0" width="1440" height="440" fill="url(#unfazed-floor-fade)" />
+            <g className="scene-unfazed__cables">
+              <path d="M250 18 C230 70 150 48 120 96 C86 148 210 168 280 132 C340 102 250 78 190 118 C120 164 70 190 20 210" />
+              <path d="M430 8 C460 62 360 88 420 128 C480 168 620 140 700 176" />
+              <path d="M1080 12 C1110 64 1220 42 1250 92 C1284 146 1160 176 1110 136 C1068 102 1180 78 1270 124 C1330 156 1390 150 1430 188" />
+              <path d="M980 16 C950 70 1020 96 980 140 C950 172 880 176 840 204" />
+              <path d="M560 10 C540 58 500 62 530 92 C580 132 820 78 910 112 C980 138 1040 118 1088 92" />
+            </g>
+          </svg>
 
-        <div className="scene-unfazed__lockup">
-          <h1 aria-label="UNFAZED">UNFAZED</h1>
+          <div className="scene-unfazed__lockup">
+            <h1 aria-label="UNFAZED">
+              <UnfazedWordmark />
+            </h1>
+          </div>
+
+          <div className="scene-unfazed__figure">
+            <img
+              src="/images/gerdy-seated.png"
+              alt="Gerdy Abelard seated on a stool"
+              width={596}
+              height={989}
+              hidden={figureMissing}
+              onError={() => setFigureMissing(true)}
+            />
+            {figureMissing && <SeatedStandIn />}
+          </div>
         </div>
       </div>
     </section>

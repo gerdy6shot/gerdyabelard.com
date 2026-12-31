@@ -27,3 +27,12 @@ The following files contain Gerdy's final dancer footage:
 | `bodies-void.mp4` | H.264 (libx264), preset slow, CRF 24, High profile, yuv420p, 30 fps, no audio, `-movflags +faststart` | 1280×720, 7.50 s | 1,435,847 bytes (1.44 MB) |
 | `bodies-void.webm` | VP9 (libvpx-vp9), CRF 32, `-b:v 0`, row-mt, good deadline, cpu-used 2, yuv420p, 30 fps, no audio | 1280×720, 7.50 s | 1,327,366 bytes (1.33 MB) |
 | `bodies-poster.webp` | WebP, quality 86, method 6, first frame of the MP4 | 1280×720 | 28,502 bytes (28.5 KB) |
+
+## Act II — seated figure (interim)
+
+public/images/gerdy-seated.png is a low-resolution INTERIM cutout of Gerdy
+seated on a stool, extracted from the UNFAZED reference photograph
+(1500x2000) with rembg (isnet-general-use) and a small manual cleanup that
+removed a fragment of the UNFAZED wordmark beside the extended boot.
+Trimmed size: 596x989, transparent PNG.
+It is a stand-in until a high-resolution cutout is supplied.

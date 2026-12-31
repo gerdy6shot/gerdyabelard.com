@@ -1,10 +1,14 @@
 .unfazed .scene-unfazed__stage {
   --crt-cabinet: color-mix(in srgb, var(--bone) 72%, var(--crt-glow-warm));
   --crt-cabinet-dark: color-mix(in srgb, var(--void) 78%, var(--crt-glow-warm));
-  --crt-tower-width: min(
-    88vw,
-    calc((100vh - var(--unfazed-header-height) - 4px) * 4 / 3)
-  );
+  --crt-wood: #6b4630;
+  --crt-wood-dark: #2c1b12;
+  --crt-wood-light: #9a6a45;
+  --crt-black: #1a1c1e;
+  --crt-black-dark: #0b0c0d;
+  --crt-silver: #b7b3aa;
+  --crt-silver-dark: #5c5a55;
+  --crt-tower-ratio: 0.9232;
 
   isolation: isolate;
   background: var(--void);
@@ -13,30 +17,68 @@
 .scene-unfazed__glow {
   position: absolute;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse 48% 48% at 34% 48%,
-      color-mix(in srgb, var(--crt-glow) 16%, transparent),
+      ellipse 42% 38% at 38% 46%,
+      color-mix(in srgb, var(--crt-glow) 18%, transparent),
       transparent 72%
     ),
     radial-gradient(
-      ellipse 42% 45% at 68% 50%,
-      color-mix(in srgb, var(--crt-glow-warm) 13%, transparent),
+      ellipse 38% 36% at 66% 48%,
+      color-mix(in srgb, var(--crt-glow-warm) 14%, transparent),
       transparent 72%
     );
 }
 
-/* Fixed aspect ratio preserves the pyramid and each CRT's proportions.
-   Normalized coordinates in crt-layout.json refer to this box. */
+.scene-unfazed__stars {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  background-image:
+    radial-gradient(circle at 7% 18%, var(--bone) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 16% 43%, var(--bone) 0 0.7px, transparent 1.4px),
+    radial-gradient(circle at 23% 12%, var(--crt-glow) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 11% 67%, var(--bone) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 29% 29%, var(--bone) 0 0.6px, transparent 1.3px),
+    radial-gradient(circle at 38% 16%, var(--bone) 0 0.9px, transparent 1.7px),
+    radial-gradient(circle at 63% 13%, var(--bone) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 72% 27%, var(--crt-glow-warm) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 81% 16%, var(--bone) 0 0.7px, transparent 1.4px),
+    radial-gradient(circle at 91% 34%, var(--bone) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 77% 48%, var(--bone) 0 0.7px, transparent 1.4px),
+    radial-gradient(circle at 95% 61%, var(--crt-glow) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 85% 73%, var(--bone) 0 0.7px, transparent 1.4px),
+    radial-gradient(circle at 3% 39%, var(--bone) 0 0.6px, transparent 1.3px),
+    radial-gradient(circle at 20% 78%, var(--bone) 0 0.8px, transparent 1.5px),
+    radial-gradient(circle at 52% 9%, var(--bone) 0 0.6px, transparent 1.3px),
+    radial-gradient(circle at 46% 6%, var(--bone) 0 0.7px, transparent 1.4px),
+    radial-gradient(circle at 58% 22%, var(--bone) 0 0.6px, transparent 1.2px);
+}
+
+/* 3:4 reference frame. Portrait is width-fitted and bottom-aligned.
+   Landscape is height-fitted below the header and centered, so the
+   tower silhouette is not stretched. */
+.scene-unfazed__frame {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: min(100%, calc(100vw * 4 / 3));
+  pointer-events: none;
+}
+
 .crt-tower {
   position: absolute;
   z-index: 1;
-  left: 50%;
-  bottom: -3vh;
-  width: var(--crt-tower-width);
-  aspect-ratio: 4 / 3;
-  transform: translateX(-50%);
+  left: 9%;
+  top: 8%;
+  width: 86.9%;
+  aspect-ratio: var(--crt-tower-ratio);
 }
 
 .crt {
@@ -45,30 +87,84 @@
   box-sizing: border-box;
   display: flex;
   gap: 4%;
-  padding: 7px 6px 8px 7px;
-  border: 1px solid color-mix(in srgb, var(--bone) 28%, var(--void));
-  border-radius: 10% 9% 8% 9% / 12% 11% 10% 11%;
+  padding: 6px 5px 7px 6px;
+  border: 1px solid color-mix(in srgb, var(--bone) 22%, var(--void));
+  border-radius: 8% 7% 6% 7% / 10% 9% 8% 9%;
   background:
     linear-gradient(
       145deg,
-      color-mix(in srgb, var(--crt-cabinet) 78%, var(--void)) 0%,
-      color-mix(in srgb, var(--crt-cabinet) 43%, var(--void)) 38%,
-      var(--crt-cabinet-dark) 100%
+      color-mix(in srgb, var(--crt-black) 88%, var(--bone)) 0%,
+      var(--crt-black) 42%,
+      var(--crt-black-dark) 100%
     );
   box-shadow:
-    inset 2px 2px 3px color-mix(in srgb, var(--bone) 35%, transparent),
+    inset 2px 2px 3px color-mix(in srgb, var(--bone) 22%, transparent),
     inset -4px -5px 8px color-mix(in srgb, var(--void) 65%, transparent),
-    0 12px 22px color-mix(in srgb, var(--void) 85%, transparent),
-    0 0 22px color-mix(in srgb, var(--crt-signal) 17%, transparent);
+    0 10px 18px color-mix(in srgb, var(--void) 80%, transparent),
+    0 0 18px color-mix(in srgb, var(--crt-signal) 16%, transparent);
 }
 
-.crt:nth-child(3n) {
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--crt-cabinet-dark) 62%, var(--crt-cabinet)),
-    var(--crt-cabinet-dark) 55%,
-    var(--void)
-  );
+.crt--wood {
+  border-color: color-mix(in srgb, var(--crt-wood-light) 55%, var(--void));
+  background:
+    repeating-linear-gradient(
+      92deg,
+      color-mix(in srgb, var(--crt-wood-dark) 55%, transparent) 0 2px,
+      transparent 2px 7px
+    ),
+    linear-gradient(
+      145deg,
+      var(--crt-wood-light) 0%,
+      var(--crt-wood) 46%,
+      var(--crt-wood-dark) 100%
+    );
+}
+
+.crt--silver {
+  border-color: color-mix(in srgb, var(--bone) 45%, var(--void));
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--crt-silver) 82%, var(--bone)) 0%,
+      var(--crt-silver) 40%,
+      var(--crt-silver-dark) 100%
+    );
+}
+
+.crt--black {
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--crt-black) 70%, #3a3d40) 0%,
+      var(--crt-black) 48%,
+      var(--crt-black-dark) 100%
+    );
+}
+
+.crt__antenna {
+  position: absolute;
+  left: 18%;
+  bottom: calc(100% - 2px);
+  width: 64%;
+  height: 62%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.crt__antenna path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--bone) 72%, var(--void));
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.crt__antenna circle {
+  fill: color-mix(in srgb, var(--bone) 78%, var(--void));
+}
+
+.crt__antenna .crt__antenna-base {
+  fill: color-mix(in srgb, var(--bone) 36%, var(--void));
 }
 
 .crt--warm {
@@ -80,8 +176,8 @@
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  border-radius: 13% / 16%;
-  border: 2px solid color-mix(in srgb, var(--void) 80%, var(--crt-cabinet));
+  border-radius: 12% / 15%;
+  border: 2px solid color-mix(in srgb, var(--void) 72%, #222);
   background: radial-gradient(
     ellipse at 45% 40%,
     color-mix(in srgb, var(--crt-signal) 82%, var(--bone)) 0%,
@@ -123,37 +219,37 @@
   background:
     linear-gradient(
       125deg,
-      color-mix(in srgb, var(--bone) 42%, transparent) 0%,
-      color-mix(in srgb, var(--bone) 13%, transparent) 24%,
+      color-mix(in srgb, var(--bone) 36%, transparent) 0%,
+      color-mix(in srgb, var(--bone) 10%, transparent) 24%,
       transparent 25%,
       transparent 100%
     );
 }
 
 .crt__controls {
-  flex: 0 0 13%;
+  flex: 0 0 14%;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12%;
-  padding-top: 5%;
+  padding-top: 6%;
 }
 
 .crt__knob {
   display: block;
-  width: 55%;
+  width: 58%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: radial-gradient(
     circle at 35% 30%,
-    color-mix(in srgb, var(--bone) 65%, var(--void)),
+    color-mix(in srgb, var(--bone) 55%, var(--void)),
     var(--void) 78%
   );
   box-shadow: 0 1px 2px var(--void);
 }
 
 .crt__speaker {
-  width: 85%;
+  width: 78%;
   flex: 1;
   background: repeating-linear-gradient(
     to bottom,
@@ -162,18 +258,59 @@
   );
 }
 
-.scene-unfazed__figure {
+.scene-unfazed__floor {
   position: absolute;
   z-index: 2;
-  left: 50%;
-  bottom: 7vh;
-  height: calc(var(--crt-tower-width) * 3 / 4 * 0.65);
-  aspect-ratio: 5 / 8;
-  transform: translateX(-50%);
+  left: 0;
+  top: 78.2%;
+  width: 100%;
+  height: 21.8%;
+  pointer-events: none;
+}
+
+.scene-unfazed__cables {
+  fill: none;
+  stroke: #141618;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+.scene-unfazed__lockup {
+  position: absolute;
+  z-index: 4;
+  left: 6.73%;
+  top: 84.65%;
+  width: 86.6%;
+  height: 8.1%;
+  pointer-events: none;
+}
+
+.scene-unfazed__lockup h1 {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--bone);
+}
+
+.scene-unfazed__wordmark {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-unfazed__figure {
+  position: absolute;
+  z-index: 5;
+  left: 35.67%;
+  top: 39.3%;
+  width: 39.73%;
+  height: 49.45%;
   filter:
     drop-shadow(-3px -1px 3px color-mix(in srgb, var(--crt-glow) 85%, transparent))
     drop-shadow(3px 0 5px color-mix(in srgb, var(--crt-glow-warm) 75%, transparent))
-    drop-shadow(0 8px 18px color-mix(in srgb, var(--void) 90%, transparent));
+    drop-shadow(0 10px 18px color-mix(in srgb, var(--void) 80%, transparent));
 }
 
 .scene-unfazed__figure img,
@@ -201,79 +338,30 @@
 }
 
 .scene-unfazed__body {
-  fill: color-mix(in srgb, var(--void) 88%, var(--crt-glow));
-  stroke: color-mix(in srgb, var(--void) 55%, var(--crt-glow));
-  stroke-width: 3;
+  fill: color-mix(in srgb, var(--void) 79%, var(--bone));
+}
+
+.scene-unfazed__crossed-leg {
+  stroke: color-mix(in srgb, var(--void) 88%, var(--crt-glow));
+  stroke-width: 6;
   stroke-linejoin: round;
+  paint-order: stroke;
 }
 
-.scene-unfazed__body-line {
-  fill: none;
-  stroke: color-mix(in srgb, var(--void) 70%, var(--crt-glow));
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.scene-unfazed__lockup {
-  position: absolute;
-  z-index: 3;
-  inset: var(--unfazed-header-height) 0 0 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  pointer-events: none;
-  padding: 0 2vw;
-  box-sizing: border-box;
-  background: linear-gradient(
-    to bottom,
-    transparent 65%,
-    color-mix(in srgb, var(--void) 72%, transparent) 100%
-  );
-}
-
-.scene-unfazed__lockup h1 {
-  margin: 0 0 0.005em;
-  padding: 0;
-  color: var(--bone);
-  font-family: var(--unfazed-font-display);
-  font-size: clamp(2.8rem, min(21vw, 28vh), 28rem);
-  font-weight: 900;
-  font-style: italic;
-  line-height: 0.82;
-  letter-spacing: -0.055em;
-  white-space: nowrap;
-  text-transform: uppercase;
-  transform: skewX(-10deg);
-  transform-origin: center bottom;
-  text-shadow:
-    0 4px 0 color-mix(in srgb, var(--void) 65%, transparent),
-    0 8px 32px color-mix(in srgb, var(--void) 80%, transparent);
-}
-
-/* Portrait screens use the taller mobile arrangement from crt-layout.json. */
-@media (orientation: portrait) {
-  .unfazed .scene-unfazed__stage {
-    --crt-tower-width: min(
-      100vw,
-      calc((100vh - var(--unfazed-header-height) - 8px) * 0.68)
+@media (orientation: landscape) {
+  .scene-unfazed__frame {
+    left: 50%;
+    width: min(
+      100%,
+      calc((100vh - var(--unfazed-header-height)) * 3 / 4)
     );
+    height: calc(100vh - var(--unfazed-header-height));
+    transform: translateX(-50%);
   }
+}
 
-  .crt-tower {
-    aspect-ratio: 0.68 / 1;
-    bottom: 0;
-  }
-
+@media (orientation: portrait) {
   .crt {
-    padding: 4px 3px 4px 4px;
-  }
-
-  .scene-unfazed__figure {
-    bottom: 6vh;
-    height: calc(var(--crt-tower-width) / 0.68 * 0.65);
-  }
-
-  .scene-unfazed__lockup h1 {
-    font-size: clamp(2.4rem, 21vw, 12rem);
+    padding: 3px 2px 3px 3px;
   }
 }
