@@ -182,11 +182,12 @@
   border-top: 1px solid color-mix(in srgb, var(--bone) 12%, transparent);
 }
 
+.unfazed a.work-handoff__primary,
 .work-handoff__primary {
   background: var(--bone);
   border-color: var(--bone);
   color: var(--void);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .work-handoff__primary:hover,
