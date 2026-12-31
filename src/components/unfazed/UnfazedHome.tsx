@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import BodiesScene from "./BodiesScene";
 import UnfazedScene from "./UnfazedScene";
+import WorkHandoff from "./WorkHandoff";
 import "./unfazed.css";
 
 export default function UnfazedHome() {
@@ -44,12 +45,7 @@ export default function UnfazedHome() {
       <main className="unfazed-main">
         <BodiesScene />
         <UnfazedScene />
-        <section
-          id="work-handoff"
-          className="work-handoff"
-          data-scene="work-handoff"
-          aria-label="Selected work"
-        />
+        <WorkHandoff />
       </main>
 
       <footer className="unfazed-footer">
