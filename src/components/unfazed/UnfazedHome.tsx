@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import BodiesScene from "./BodiesScene";
 import UnfazedScene from "./UnfazedScene";
+import SeatedScene from "./SeatedScene";
 import WorkHandoff from "./WorkHandoff";
 import "./unfazed.css";
 
@@ -64,6 +65,7 @@ export default function UnfazedHome() {
       <main className="unfazed-main">
         <BodiesScene />
         <UnfazedScene />
+        <SeatedScene />
         <WorkHandoff />
       </main>
 
