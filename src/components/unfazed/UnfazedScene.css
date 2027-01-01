@@ -65,20 +65,36 @@
   pointer-events: none;
   -webkit-mask-image: linear-gradient(
     to bottom,
-    transparent calc(var(--line) - 1px),
-    rgba(0, 0, 0, 0.92) calc(var(--line) + 0.8%),
-    rgba(0, 0, 0, 0.62) calc(var(--line) + 7%),
-    rgba(0, 0, 0, 0.34) calc(var(--line) + 14%),
-    rgba(0, 0, 0, 0.12) calc(var(--line) + 21%),
+    transparent var(--line),
+    rgba(0, 0, 0, 0.025) calc(var(--line) + 1%),
+    rgba(0, 0, 0, 0.10) calc(var(--line) + 2%),
+    rgba(0, 0, 0, 0.23) calc(var(--line) + 3%),
+    rgba(0, 0, 0, 0.38) calc(var(--line) + 4%),
+    rgba(0, 0, 0, 0.53) calc(var(--line) + 5%),
+    rgba(0, 0, 0, 0.72) calc(var(--line) + 6%),
+    rgba(0, 0, 0, 0.82) calc(var(--line) + 7%),
+    rgba(0, 0, 0, 0.82) calc(var(--line) + 8%),
+    rgba(0, 0, 0, 0.66) calc(var(--line) + 10%),
+    rgba(0, 0, 0, 0.48) calc(var(--line) + 14%),
+    rgba(0, 0, 0, 0.25) calc(var(--line) + 19%),
+    rgba(0, 0, 0, 0.10) calc(var(--line) + 23%),
     transparent calc(var(--line) + 27%)
   );
   mask-image: linear-gradient(
     to bottom,
-    transparent calc(var(--line) - 1px),
-    rgba(0, 0, 0, 0.92) calc(var(--line) + 0.8%),
-    rgba(0, 0, 0, 0.62) calc(var(--line) + 7%),
-    rgba(0, 0, 0, 0.34) calc(var(--line) + 14%),
-    rgba(0, 0, 0, 0.12) calc(var(--line) + 21%),
+    transparent var(--line),
+    rgba(0, 0, 0, 0.025) calc(var(--line) + 1%),
+    rgba(0, 0, 0, 0.10) calc(var(--line) + 2%),
+    rgba(0, 0, 0, 0.23) calc(var(--line) + 3%),
+    rgba(0, 0, 0, 0.38) calc(var(--line) + 4%),
+    rgba(0, 0, 0, 0.53) calc(var(--line) + 5%),
+    rgba(0, 0, 0, 0.72) calc(var(--line) + 6%),
+    rgba(0, 0, 0, 0.82) calc(var(--line) + 7%),
+    rgba(0, 0, 0, 0.82) calc(var(--line) + 8%),
+    rgba(0, 0, 0, 0.66) calc(var(--line) + 10%),
+    rgba(0, 0, 0, 0.48) calc(var(--line) + 14%),
+    rgba(0, 0, 0, 0.25) calc(var(--line) + 19%),
+    rgba(0, 0, 0, 0.10) calc(var(--line) + 23%),
     transparent calc(var(--line) + 27%)
   );
   -webkit-mask-repeat: no-repeat;
@@ -103,6 +119,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* The reflection mask also fades this darkening in, so both blend together. */
   background: rgba(3, 4, 5, 0.34);
 }
 
