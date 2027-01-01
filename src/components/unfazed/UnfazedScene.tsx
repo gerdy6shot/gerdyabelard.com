@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 /**
  * Act II, standing version.
  * Back to front: Video-4 backdrop < reflective floor (mirrored video) <
- * standing figure < UNFAZED lockup on the floor below his boots.
+ * standing figure.
  * The standing figure is never filtered, tinted, shadowed, blended or faded;
  * the only motion applied to it is a vertical translation of the whole layer.
  */
@@ -65,12 +65,6 @@ export default function UnfazedScene() {
               onLoad={() => ScrollTrigger.refresh()}
             />
           </picture>
-        </div>
-
-        <div className="scene-unfazed__lockup">
-          <h1 className="scene-unfazed__title">
-            <span className="scene-unfazed__wordmark">UNFAZED</span>
-          </h1>
         </div>
       </div>
     </section>

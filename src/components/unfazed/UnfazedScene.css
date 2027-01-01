@@ -132,61 +132,6 @@
   opacity: 1;
 }
 
-/* ---------- UNFAZED lockup, on the reflective floor below his boots ---------- */
-.scene-unfazed__lockup {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  bottom: 3.2%;
-  width: min(78vw, 980px);
-  transform: translateX(-50%);
-  container-type: inline-size;
-  background: transparent;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.scene-unfazed__title {
-  margin: 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  background: transparent;
-  overflow: visible;
-}
-
-.scene-unfazed__wordmark {
-  display: inline-block;
-  font-family: var(--unfazed-font-display);
-  font-weight: 900;
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125, "wght" 900;
-  font-size: 15.5cqi;
-  line-height: 0.9;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  padding-inline: 0.08em;
-  padding-bottom: 0.14em;
-  transform: skewX(-10deg);
-  overflow: visible;
-  color: #f4f3ef;
-  background: linear-gradient(180deg, #ffffff 0%, #d8d8d8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-@media (orientation: portrait) {
-  .scene-unfazed__lockup {
-    width: 92vw;
-    bottom: 3.6%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .scene-unfazed__backdrop-media,
   .scene-unfazed__standing {
