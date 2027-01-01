@@ -34,6 +34,7 @@ export const ProjectDetail: React.FC = () => {
   const [media, setMedia] = useState<DbArchiveProjectMedia[]>([]);
   const [documents, setDocuments] = useState<DbArchiveProjectDocument[]>([]);
   const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
 
   // Determine active sub-tab from path segment
   const pathParts = location.pathname.split('/');
@@ -47,6 +48,7 @@ export const ProjectDetail: React.FC = () => {
   useEffect(() => {
     const fetchProjectDetails = async () => {
       setLoading(true);
+      setNotFound(false);
 
       if (slug === "shawty") {
         setProject({
@@ -79,6 +81,10 @@ export const ProjectDetail: React.FC = () => {
             .eq('slug', slug)
             .single();
 
+          if (projErr && projErr.code !== 'PGRST116') {
+            throw projErr;
+          }
+
           if (!projErr && projData) {
             setProject(projData as DbArchiveProject);
 
@@ -98,8 +104,18 @@ export const ProjectDetail: React.FC = () => {
           }
         }
 
-        // Fallback to MOCK_PROJECTS
-        const mockP = MOCK_PROJECTS.find((p) => p.slug === slug) || MOCK_PROJECTS[0];
+        // Use mock data only when the requested slug actually exists.
+        const mockP = MOCK_PROJECTS.find((p) => p.slug === slug);
+
+        if (!mockP) {
+          setProject(null);
+          setRoles([]);
+          setMedia([]);
+          setDocuments([]);
+          setNotFound(true);
+          return;
+        }
+
         setProject({
           id: mockP.id,
           title: mockP.title,
@@ -139,6 +155,8 @@ export const ProjectDetail: React.FC = () => {
         setMedia(mockMedia);
       } catch (err) {
         console.error('Error fetching project detail:', err);
+        setProject(null);
+        setNotFound(true);
       } finally {
         setLoading(false);
       }
@@ -147,12 +165,30 @@ export const ProjectDetail: React.FC = () => {
     fetchProjectDetails();
   }, [slug]);
 
-  if (loading || !project) {
+  if (loading) {
     return (
       <div className="min-h-screen bg-[#08080a] text-[#f5f5f5] pt-32 pb-32 flex flex-col items-center justify-center font-mono text-xs text-[#8a8a8a] space-y-4">
         <div className="w-8 h-8 border-2 border-[#c5a059] border-t-transparent rounded-full animate-spin" />
         <div>OPENING CINEMATIC ARCHIVE ENTRY...</div>
       </div>
+    );
+  }
+
+  if (!project) {
+    return (
+      <main className="min-h-screen bg-[#08080a] text-[#f5f5f5] pt-32 pb-32 flex items-center justify-center">
+        <div className="text-center px-6 space-y-6">
+          <p className="font-mono text-xs tracking-[0.3em] text-[#c5a059] uppercase">
+            {notFound ? 'PROJECT NOT FOUND' : 'PROJECT UNAVAILABLE'}
+          </p>
+          <h1 className="font-serif-display text-4xl sm:text-6xl uppercase">
+            This archive entry does not exist.
+          </h1>
+          <Link to="/work" className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#8a8a8a] hover:text-[#c5a059] transition-colors">
+            <ArrowLeft className="w-4 h-4" /> Back to Work
+          </Link>
+        </div>
+      </main>
     );
   }
 
@@ -189,9 +225,9 @@ export const ProjectDetail: React.FC = () => {
   }
 
   // Get matching mock project for deep treatment data if available
-  const mockRef = MOCK_PROJECTS.find((p) => p.slug === slug) || MOCK_PROJECTS[0];
+  const mockRef = MOCK_PROJECTS.find((p) => p.slug === slug);
 
-  const treatment = mockRef.treatment || {
+  const treatment = mockRef?.treatment || {
     concept: 'Architectural investigation into physical permanence, urban isolation, and time.',
     emotional_direction: 'High-tension stillness, contemplative restraint, brutalist geometry.',
     visual_language: 'Panavision 35mm anamorphic glass, shadow geometry, Kodak Double-X stock.',
@@ -201,14 +237,14 @@ export const ProjectDetail: React.FC = () => {
     environments: ['Brutalist Vaults', 'Monolith Structures'],
   };
 
-  const production = mockRef.production_details || {
+  const production = mockRef?.production_details || {
     locations: ['Tokyo', 'Mexico City', 'Milan'],
     wardrobe: 'Architectural silhouettes, raw silk, custom tailored minimalist garments',
     cinematography_approach: 'Panavision 35mm Anamorphic with Kodak Double-X stock',
     camera_specs: 'ARRIFLEX 435 35mm Motion Picture Camera with Prime Lenses',
   };
 
-  const notes = mockRef.director_notes || [
+  const notes = mockRef?.director_notes || [
     'We permitted every camera hold to rest 12 seconds longer than conventional narrative editing.',
     'The concrete structure is not a backdrop; it functions as the principal antagonist.',
     'Atmospheric room tone was recorded live on location to preserve subterranean silence.',
