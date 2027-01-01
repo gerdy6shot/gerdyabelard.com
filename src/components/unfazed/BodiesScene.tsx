@@ -8,9 +8,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 // Muted 8.0s loop of Gerdy's footage of dancers falling and floating in a black
 // void (native 1100x720 from Video-3.mp4; see public/media/README.md).
-const BODIES_VIDEO = "/media/bodies-void.mp4";
-const BODIES_VIDEO_WEBM = "/media/bodies-void.webm";
-const BODIES_POSTER = "/images/bodies-poster.webp";
+const BODIES_VIDEO = "/media/bodies-act1.mp4";
+const BODIES_POSTER = "/media/bodies-act1.webp";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 export default function BodiesScene() {
@@ -19,13 +18,22 @@ export default function BodiesScene() {
   const [reduced, setReduced] = useState(
     () => typeof window !== "undefined" && window.matchMedia(REDUCED_MOTION).matches,
   );
+  const [mobile, setMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches,
+  );
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const query = window.matchMedia(REDUCED_MOTION);
-    const onChange = () => setReduced(query.matches);
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
+    const motionQuery = window.matchMedia(REDUCED_MOTION);
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const syncMotion = () => setReduced(motionQuery.matches);
+    const syncMobile = () => setMobile(mobileQuery.matches);
+    motionQuery.addEventListener("change", syncMotion);
+    mobileQuery.addEventListener("change", syncMobile);
+    return () => {
+      motionQuery.removeEventListener("change", syncMotion);
+      mobileQuery.removeEventListener("change", syncMobile);
+    };
   }, []);
 
   useGSAP(
@@ -85,7 +93,7 @@ export default function BodiesScene() {
   useEffect(() => {
     const scene = sceneRef.current;
     const video = videoRef.current;
-    if (!scene || !video || reduced || failed) return;
+    if (!scene || !video || reduced || mobile || failed) return;
 
     let visible = false;
     let active = true;
@@ -123,7 +131,9 @@ export default function BodiesScene() {
       document.removeEventListener("visibilitychange", sync);
       video.pause();
     };
-  }, [reduced, failed]);
+  }, [reduced, mobile, failed]);
+
+  const posterOnly = reduced || mobile || failed;
 
   return (
     <section
@@ -134,35 +144,37 @@ export default function BodiesScene() {
       aria-label="Floating bodies"
     >
       <div className="scene-bodies__media" aria-hidden="true">
-        <video
-          key={reduced ? "poster" : "video"}
-          ref={videoRef}
-          className="scene-bodies__video"
-          poster={BODIES_POSTER}
-          muted
-          loop
-          playsInline
-          autoPlay={!reduced && !failed}
-          preload="metadata"
-          aria-hidden="true"
-          tabIndex={-1}
-          disablePictureInPicture
-          style={failed ? { visibility: "hidden" } : undefined}
-          onError={(event) => {
-            if (event.target === event.currentTarget) setFailed(true);
-          }}
-        >
-          {!reduced && (
-            <>
-              <source src={BODIES_VIDEO_WEBM} type="video/webm" />
-              <source
-                src={BODIES_VIDEO}
-                type="video/mp4"
-                onError={() => setFailed(true)}
-              />
-            </>
-          )}
-        </video>
+        {posterOnly ? (
+          <img
+            className="scene-bodies__video"
+            src={BODIES_POSTER}
+            alt=""
+            decoding="async"
+          />
+        ) : (
+          <video
+            ref={videoRef}
+            className="scene-bodies__video"
+            poster={BODIES_POSTER}
+            muted
+            loop
+            playsInline
+            autoPlay
+            preload="metadata"
+            aria-hidden="true"
+            tabIndex={-1}
+            disablePictureInPicture
+            onError={(event) => {
+              if (event.target === event.currentTarget) setFailed(true);
+            }}
+          >
+            <source
+              src={BODIES_VIDEO}
+              type="video/mp4"
+              onError={() => setFailed(true)}
+            />
+          </video>
+        )}
       </div>
       <div className="scene-bodies__vignette" aria-hidden="true" />
       <div className="scene-bodies__grain" aria-hidden="true" />

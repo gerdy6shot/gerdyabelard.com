@@ -1,0 +1,13 @@
+html { background: #000; }
+html body, html #root { background: transparent; }
+.site-backdrop {
+  position: fixed; top: 0; left: 0; z-index: -1;
+  width: 100%; height: 100lvh; object-fit: cover;
+  opacity: 0.35; pointer-events: none;
+}
+/* Let the video show through the page backgrounds. */
+html .min-h-screen[class*="bg-[#0"],
+html .unfazed,
+html .unfazed .scene-unfazed__stage,
+html .unfazed .scene-bodies,
+html .unfazed .work-handoff { background: transparent; }
