@@ -27,7 +27,6 @@ html .unfazed .scene-bodies__fade { display: none; }
 html .unfazed .scene-bodies,
 html .unfazed .scene-unfazed { background: transparent; }
 html .unfazed .scene-bodies__media,
-html .unfazed .scene-unfazed__stage,
 html .unfazed .bodies--work {
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);
@@ -56,4 +55,10 @@ html .unfazed .work-handoff .orbit__backdrop { display: none; }
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
     mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
   }
+}
+
+html .unfazed .scene-unfazed__backdrop,
+html .unfazed .scene-unfazed__reflect {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 11%, #000 30%, #000 70%, transparent 89%);
+  mask-image: linear-gradient(to bottom, transparent 11%, #000 30%, #000 70%, transparent 89%);
 }
