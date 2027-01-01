@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import UnfazedHome from "./components/unfazed/UnfazedHome";
+import CollageFromConfig from "./components/collage/CollageFromConfig";
 
 interface ProjectItem {
   id: string;
@@ -169,6 +170,8 @@ function Header() {
 /* About — its own page at /about */
 function AboutPage() {
   return (
+    <>
+    <CollageFromConfig page="about" variant="hero" />
     <div className="relative w-full min-h-screen">
       {/* Portrait — large environmental layer emerging from the black background */}
       <div
@@ -229,12 +232,15 @@ function AboutPage() {
         />
       </div>
     </div>
+    </>
   );
 }
 
 /* Contact — its own page at /contact */
 function ContactPage() {
   return (
+    <>
+    <CollageFromConfig page="contact" variant="hero" />
     <div className="w-full min-h-screen flex flex-col justify-center items-center px-6 pt-32 pb-20 md:pt-24 text-center">
       <div className="max-w-2xl w-full flex flex-col items-center gap-8 text-white font-['GFS_Didot',serif]">
         <div>
@@ -283,11 +289,14 @@ function ContactPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }
 
 function WorkPage() {
   return (
+    <>
+    <CollageFromConfig page="work" variant="hero" />
     <main className="min-h-screen bg-black px-5 pb-24 pt-32 sm:px-8 md:px-12 lg:px-20">
       <div className="mx-auto max-w-[1500px]">
         <h1 className="mb-12 font-title-signature text-[clamp(2rem,5vw,4.5rem)] uppercase tracking-[0.12em] text-white sm:mb-16">
@@ -319,6 +328,7 @@ function WorkPage() {
         </div>
       </div>
     </main>
+    </>
   );
 }
 
@@ -373,6 +383,8 @@ function FilmPage() {
 
 function VenturesPage() {
   return (
+    <>
+    <CollageFromConfig page="ventures" variant="hero" />
     <main className="min-h-screen bg-black px-5 pb-24 pt-32 sm:px-8 md:px-12 lg:px-20">
       <div className="mx-auto max-w-[1400px]">
         <header className="mb-14 border-b border-white/12 pb-7 sm:mb-20">
@@ -448,6 +460,7 @@ function VenturesPage() {
         </section>
       </div>
     </main>
+    </>
   );
 }
 

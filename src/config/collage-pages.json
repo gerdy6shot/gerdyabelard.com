@@ -1,0 +1,325 @@
+{
+  "home-work": {
+    "title": [
+      "BUILT",
+      "FOR THE",
+      "REAL",
+      "WORLD"
+    ],
+    "eyebrow": "ACT III / SELECTED WORK",
+    "background": "/images/collage/bg-crimson.webp",
+    "cta": {
+      "label": "ALL WORK",
+      "href": "/work"
+    },
+    "artworks": [
+      {
+        "src": "/images/collage/site-motion.webp",
+        "alt": "Still frame from Gerdy Abelard motion directing reel",
+        "href": "/film"
+      },
+      {
+        "src": "/images/collage/v5-crimson-profile.webp",
+        "alt": "Crimson profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-shawty-48.webp",
+        "alt": "Frame from Shawty short film",
+        "href": "/work"
+      },
+      {
+        "src": "/images/collage/v5-orange-profile.webp",
+        "alt": "Orange profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-stills.webp",
+        "alt": "Editorial portrait photograph by Gerdy Abelard",
+        "href": "/archive"
+      },
+      {
+        "src": "/images/collage/v5-blue-profile.webp",
+        "alt": "Blue profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-comview.webp",
+        "alt": "Comviewmedia venture visual",
+        "href": "/ventures"
+      },
+      {
+        "src": "/images/collage/v5-horned-figure.webp",
+        "alt": "Horned figure collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-yellow-hat.webp",
+        "alt": "Yellow portrait collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-pink-barcode.webp",
+        "alt": "Pink barcode portrait collage from the cover art series"
+      }
+    ]
+  },
+  "work": {
+    "title": [
+      "SELECTED",
+      "WORK"
+    ],
+    "eyebrow": "WORK",
+    "background": "/images/collage/bg-crimson.webp",
+    "artworks": [
+      {
+        "src": "/images/collage/site-motion.webp",
+        "alt": "Masked performer in a cinematic outdoor scene",
+        "href": "https://comviewmedia.com/motion"
+      },
+      {
+        "src": "/images/collage/v5-crimson-profile.webp",
+        "alt": "Crimson profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-stills.webp",
+        "alt": "Editorial portrait of a man seated in a burgundy classic car",
+        "href": "https://comviewmedia.com/stills"
+      },
+      {
+        "src": "/images/collage/v5-orange-profile.webp",
+        "alt": "Orange profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-shawty-48.webp",
+        "alt": "Frame from Shawty short film",
+        "href": "/film"
+      },
+      {
+        "src": "/images/collage/v5-blue-profile.webp",
+        "alt": "Blue profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-shawty-96.webp",
+        "alt": "Frame from Shawty short film"
+      },
+      {
+        "src": "/images/collage/v5-metal-figure.webp",
+        "alt": "Metallic figure collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-shawty-173.webp",
+        "alt": "Frame from Shawty short film"
+      },
+      {
+        "src": "/images/collage/v5-white-figure.webp",
+        "alt": "White figure collage from the cover art series"
+      }
+    ]
+  },
+  "art-world": {
+    "title": [
+      "ART",
+      "WORLD"
+    ],
+    "eyebrow": "ART WORLD",
+    "subtitle": "Opens on comviewmedia.com",
+    "background": "/images/collage/bg-blue.webp",
+    "cta": {
+      "label": "VISIT ART WORLD",
+      "href": "https://comviewmedia.com/art-world"
+    },
+    "artworks": [
+      {
+        "src": "/images/collage/v5-crimson-profile.webp",
+        "alt": "Crimson profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-pink-barcode.webp",
+        "alt": "Pink barcode portrait collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-blue-profile.webp",
+        "alt": "Blue profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-horned-figure.webp",
+        "alt": "Horned figure collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-orange-profile.webp",
+        "alt": "Orange profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-white-figure.webp",
+        "alt": "White figure collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-metal-figure.webp",
+        "alt": "Metallic figure collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-red-seated.webp",
+        "alt": "Red seated figure collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-yellow-hat.webp",
+        "alt": "Yellow portrait collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-dark-group.webp",
+        "alt": "Dark group collage from the cover art series"
+      }
+    ]
+  },
+  "ventures": {
+    "title": [
+      "VENTURES"
+    ],
+    "eyebrow": "BUILDS / SYSTEMS / WORLDS",
+    "background": "/images/collage/bg-comview.webp",
+    "artworks": [
+      {
+        "src": "/images/collage/site-comview.webp",
+        "alt": "Comviewmedia",
+        "href": "https://comviewmedia.com"
+      },
+      {
+        "src": "/images/collage/v5-crimson-profile.webp",
+        "alt": "Crimson profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-roce.webp",
+        "alt": "Roce de Libertad",
+        "href": "https://rocedelibertad.com"
+      },
+      {
+        "src": "/images/collage/v5-orange-profile.webp",
+        "alt": "Orange profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-overhaul.webp",
+        "alt": "Overhaultrain",
+        "href": "https://overhaultrain.com"
+      },
+      {
+        "src": "/images/collage/v5-blue-profile.webp",
+        "alt": "Blue profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-ophionoir.webp",
+        "alt": "Ophionoir"
+      },
+      {
+        "src": "/images/collage/v5-horned-figure.webp",
+        "alt": "Horned figure collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-shawty-138.webp",
+        "alt": "Frame from Shawty short film"
+      },
+      {
+        "src": "/images/collage/v5-yellow-hat.webp",
+        "alt": "Yellow portrait collage from the cover art series"
+      }
+    ]
+  },
+  "about": {
+    "title": [
+      "GERDY",
+      "ABELARD"
+    ],
+    "eyebrow": "ABOUT",
+    "background": "/images/collage/bg-crimson.webp",
+    "artworks": [
+      {
+        "src": "/images/collage/site-about-portrait.webp",
+        "alt": "Gerdy Abelard reclining in a brown suit and turtleneck"
+      },
+      {
+        "src": "/images/collage/v5-crimson-profile.webp",
+        "alt": "Crimson profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-home-portrait.webp",
+        "alt": "Portrait of Gerdy Abelard seated on a stool"
+      },
+      {
+        "src": "/images/collage/v5-blue-profile.webp",
+        "alt": "Blue profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-archive-01.webp",
+        "alt": "Behind the scenes photograph from Gerdy Abelard archive"
+      },
+      {
+        "src": "/images/collage/v5-orange-profile.webp",
+        "alt": "Orange profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-motion.webp",
+        "alt": "Still frame from Gerdy Abelard motion directing reel"
+      },
+      {
+        "src": "/images/collage/v5-white-figure.webp",
+        "alt": "White figure collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-stills.webp",
+        "alt": "Editorial portrait photograph by Gerdy Abelard"
+      },
+      {
+        "src": "/images/collage/v5-pink-barcode.webp",
+        "alt": "Pink barcode portrait collage from the cover art series"
+      }
+    ]
+  },
+  "contact": {
+    "title": [
+      "CONTACT"
+    ],
+    "eyebrow": "DIRECT INQUIRIES",
+    "background": "/images/collage/bg-crimson.webp",
+    "cta": {
+      "label": "EMAIL",
+      "href": "mailto:contact@gerdyabelard.com"
+    },
+    "artworks": [
+      {
+        "src": "/images/collage/v5-crimson-profile.webp",
+        "alt": "Crimson profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-home-portrait.webp",
+        "alt": "Portrait of Gerdy Abelard seated on a stool"
+      },
+      {
+        "src": "/images/collage/v5-orange-profile.webp",
+        "alt": "Orange profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-about-portrait.webp",
+        "alt": "Gerdy Abelard portrait"
+      },
+      {
+        "src": "/images/collage/v5-blue-profile.webp",
+        "alt": "Blue profile collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-comview.webp",
+        "alt": "Comviewmedia venture visual"
+      },
+      {
+        "src": "/images/collage/v5-horned-figure.webp",
+        "alt": "Horned figure collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/site-motion.webp",
+        "alt": "Still frame from Gerdy Abelard motion directing reel"
+      },
+      {
+        "src": "/images/collage/v5-yellow-hat.webp",
+        "alt": "Yellow portrait collage from the cover art series"
+      },
+      {
+        "src": "/images/collage/v5-metal-figure.webp",
+        "alt": "Metallic figure collage from the cover art series"
+      }
+    ]
+  }
+}

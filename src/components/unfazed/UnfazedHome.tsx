@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import BodiesScene from "./BodiesScene";
 import UnfazedScene from "./UnfazedScene";
 import SeatedScene from "./SeatedScene";
-import WorkHandoff from "./WorkHandoff";
+import CollageFromConfig from "../collage/CollageFromConfig";
 import "./unfazed.css";
 
 export default function UnfazedHome() {
@@ -66,7 +66,7 @@ export default function UnfazedHome() {
         <BodiesScene />
         <UnfazedScene />
         <SeatedScene />
-        <WorkHandoff />
+        <CollageFromConfig page="home-work" />
       </main>
 
       <footer className="unfazed-footer">
