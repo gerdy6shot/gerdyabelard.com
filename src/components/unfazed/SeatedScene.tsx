@@ -209,6 +209,7 @@ export default function SeatedScene() {
   const anchorRef = useRef<HTMLDivElement>(null);
   const figureRef = useRef<HTMLDivElement>(null);
   const skyHostRef = useRef<HTMLDivElement>(null);
+  const lockupRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -219,28 +220,82 @@ export default function SeatedScene() {
     const layout = () => {
       const sw = stage.clientWidth;
       const sh = stage.clientHeight;
-      const header = parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue("--unfazed-header-height"),
-      ) || 64;
+      const figure = figureRef.current;
+      const lockup = lockupRef.current;
+      if (!figure || !lockup || sw <= 0 || sh <= 0) return;
+      const header =
+        parseFloat(getComputedStyle(stage).getPropertyValue("--unfazed-header-height")) || 64;
       const portrait = sh >= sw;
-      const srcW = layers.plate.sourceWidth;
-      const srcH = layers.plate.sourceHeight;
-      // Fit the whole source frame (the tower) inside the stage, never crop it.
-      const availH = Math.max(1, sh - header);
-      const scale = portrait ? sw / srcW : Math.min(availH / srcH, sw / srcW);
-      const cx = layers.plate.sourceX + srcW / 2;
-      const cy = layers.plate.sourceY + srcH / 2;
-      const targetX = sw / 2;
-      const targetY = portrait ? sh / 2 : header + availH / 2;
-      world.style.transform = `scale(${scale})`;
-      anchor.style.left = `${targetX - cx * scale}px`;
-      anchor.style.top = `${targetY - cy * scale}px`;
+      const f = layers.figure;
+      const l = layers.lockup;
+      const px = (n: number) => n + "px";
+
+      // The lockup is pinned to the bottom of the stage, below the figure.
+      const lockWidth = portrait
+        ? Math.min(sw * l.mobileWidth, sh * 0.5)
+        : Math.min(sw * l.desktopWidth, sh * l.maxHeightRatio);
+      lockup.style.width = px(lockWidth);
+      let bottom = Math.max(12, sh * l.bottom);
+      lockup.style.bottom = px(bottom);
+      let gap = Math.max(14, sh * l.gap);
+      let feetY = sh - bottom - lockup.offsetHeight - gap;
+
+      // Keep the complete tower above the foreground floor.
+      const top = header + Math.max(8, sh * 0.012);
+      const span = f.feetSourceY - l.towerTop;
+      const fitHeight = (feetY - top) / span;
+      let scale = portrait
+        ? Math.min(sw / f.mobileFrameWidth, fitHeight)
+        : Math.min(fitHeight, sw / layers.plate.sourceWidth);
+
+      // On ultrawide screens, recover a little space below the figure so the
+      // original plate and its sky still cover the full width.
+      const coverScale = (sw + 2) / layers.plate.width;
+      if (!portrait && scale < coverScale) {
+        const needed = (coverScale - scale) * span;
+        const lockHeight = lockup.offsetHeight;
+        const bottomSave = Math.max(0, bottom - Math.max(12, sh * 0.014));
+        const gapSave = Math.max(0, gap - Math.max(14, sh * 0.022));
+        const lockSave = lockHeight * 0.2;
+        const available = bottomSave + gapSave + lockSave;
+        if (needed > 0 && available >= needed + 1) {
+          const ratio = (needed + 1) / available;
+          bottom -= bottomSave * ratio;
+          gap -= gapSave * ratio;
+          lockup.style.width = px(lockWidth * (1 - 0.2 * ratio));
+          lockup.style.bottom = px(bottom);
+          feetY = sh - bottom - lockup.offsetHeight - gap;
+          scale = (feetY - top) / span;
+        }
+      }
+
+      const cx = layers.plate.sourceX + layers.plate.sourceWidth / 2;
+      const feetPlateY = layers.plate.sourceY + f.feetSourceY;
+      world.style.transform = "scale(" + scale + ")";
+      anchor.style.left = px(sw / 2 - cx * scale);
+      anchor.style.top = px(feetY - feetPlateY * scale);
       anchor.dataset.scale = String(scale);
+
+
+      const visibleHeight = f.boundsBottom - f.boundsTop;
+      const figureFraction = portrait ? f.mobileHeight : f.desktopHeight;
+      // 1 world pixel = scale stage pixels; scroll parallax still applies.
+      const figureScale = (sh * figureFraction) / (visibleHeight * scale);
+      // The crossed leg extends to the right. Align the torso with the stack's
+      // center axis, as in the original composite.
+      const center = f.centerX;
+      figure.style.width = px(1500 * figureScale);
+      figure.style.height = px(2000 * figureScale);
+      figure.style.left = px(cx - center * figureScale);
+      figure.style.top = px(feetPlateY - f.boundsBottom * figureScale);
     };
 
     layout();
     const ro = new ResizeObserver(layout);
     ro.observe(stage);
+    document.fonts?.ready.then(() => {
+      if (stage.isConnected) layout();
+    });
     window.addEventListener("resize", layout);
     return () => {
       ro.disconnect();
@@ -371,12 +426,6 @@ export default function SeatedScene() {
           <div
             ref={figureRef}
             className="scene-seated__figure"
-            style={{
-              left: layers.figure.left,
-              top: layers.figure.top,
-              width: layers.figure.width,
-              height: layers.figure.height,
-            }}
           >
             <picture>
               <source srcSet={layers.figure.webp} type="image/webp" />
@@ -389,19 +438,12 @@ export default function SeatedScene() {
               />
             </picture>
           </div>
-          <div
-            className="scene-seated__lockup"
-            style={{
-              left: layers.lockup.left,
-              top: layers.lockup.top,
-              width: layers.lockup.width,
-            }}
-          >
-            <p className="scene-seated__title">
-              <span className="scene-seated__wordmark">UNFAZED</span>
-            </p>
-          </div>
         </div>
+        </div>
+        <div ref={lockupRef} className="scene-seated__lockup">
+          <p className="scene-seated__title">
+            <span className="scene-seated__wordmark">UNFAZED</span>
+          </p>
         </div>
       </div>
     </section>
