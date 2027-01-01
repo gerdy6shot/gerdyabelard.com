@@ -22,15 +22,23 @@
   "figure": {
     "webp": "/images/layers/gerdy-seated.webp",
     "png": "/images/layers/gerdy-seated.png",
-    "left": 2220,
-    "top": 2646.8,
-    "width": 510,
-    "height": 680,
-    "parallaxVh": 5.2
+    "boundsLeft": 269,
+    "boundsTop": 239,
+    "boundsRight": 1356,
+    "boundsBottom": 1880,
+    "feetSourceY": 1920,
+    "desktopHeight": 0.48,
+    "mobileHeight": 0.43,
+    "mobileFrameWidth": 1400,
+    "parallaxVh": 5.2,
+    "centerX": 632
   },
   "lockup": {
-    "left": 2051,
-    "top": 2993,
-    "width": 1299
+    "desktopWidth": 0.36,
+    "mobileWidth": 0.84,
+    "maxHeightRatio": 0.55,
+    "bottom": 0.022,
+    "gap": 0.028,
+    "towerTop": 55
   }
 }

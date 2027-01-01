@@ -30,7 +30,7 @@ The scene-unfazed section is a 250vh runway with a 100vh sticky stage. Layers, b
 4. The seated figure, public/images/layers/gerdy-seated.webp. Only the black background was removed.
 5. The live UNFAZED lockup.
 
-Placement and parallax live in src/config/unfazed-layers.json. Coordinates are plate pixels (plate is 5400x4200; the original 1500x2000 stack sits at sourceX 1950, sourceY 1300).
+Placement and parallax live in src/config/unfazed-layers.json. Coordinates are plate pixels (plate is 5400x4200; the original 1500x2000 stack sits at sourceX 1950, sourceY 1300). The figure torso is aligned to the stack's center axis, and its height is a fraction of the stage height (desktopHeight and mobileHeight). The UNFAZED lockup is pinned below the figure at the bottom of the stage.
 
 ### Filling the CRT screens
 
