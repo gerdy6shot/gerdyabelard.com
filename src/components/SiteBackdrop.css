@@ -28,7 +28,6 @@ html .unfazed .scene-bodies,
 html .unfazed .scene-unfazed { background: transparent; }
 html .unfazed .scene-bodies__media,
 html .unfazed .scene-unfazed__stage,
-html .unfazed .scene-seated__stage,
 html .unfazed .bodies--work {
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);

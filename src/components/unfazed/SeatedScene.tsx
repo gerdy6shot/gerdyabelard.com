@@ -12,6 +12,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
+// Phones and tablets run out of memory on the full scene, so they get a lighter one.
+const LITE = window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
+
 type Quad = [number, number][];
 type Screen = {
   id: string;
@@ -82,7 +85,7 @@ function CrtScreen({ screen }: { screen: Screen }) {
   const filled = screen.kind === "image" || screen.kind === "video";
 
   useEffect(() => {
-    if (!filled || screen.kind !== "video") return;
+    if (LITE || !filled || screen.kind !== "video") return;
     const node = ref.current;
     if (!node) return;
     const io = new IntersectionObserver(
@@ -124,7 +127,9 @@ function CrtScreen({ screen }: { screen: Screen }) {
         transform: quadMatrix(width, height, plateQuad),
       }}
     >
-      {screen.kind === "video" ? (
+      {screen.kind === "video" && LITE ? (
+        <img className="scene-seated__crt-media" src={screen.poster ?? undefined} alt="" decoding="async" />
+      ) : screen.kind === "video" ? (
         <video
           ref={videoRef}
           className="scene-seated__crt-media"
@@ -150,25 +155,36 @@ function CrtScreen({ screen }: { screen: Screen }) {
 function SkyVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [reduced, setReduced] = useState(false);
+  const [mobile, setMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches,
+  );
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia(REDUCED_MOTION_QUERY);
-    const sync = () => setReduced(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
+    const motionQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const syncMotion = () => setReduced(motionQuery.matches);
+    const syncMobile = () => setMobile(mobileQuery.matches);
+    syncMotion();
+    syncMobile();
+    motionQuery.addEventListener("change", syncMotion);
+    mobileQuery.addEventListener("change", syncMobile);
+    return () => {
+      motionQuery.removeEventListener("change", syncMotion);
+      mobileQuery.removeEventListener("change", syncMobile);
+    };
   }, []);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || reduced) return;
+    if (!video || reduced || mobile) return;
     video.muted = true;
     const play = video.play();
     if (play) play.catch(() => {});
-  }, [reduced]);
+    return () => video.pause();
+  }, [reduced, mobile]);
 
-  const posterOnly = reduced || failed;
+  const posterOnly = reduced || mobile || failed;
   const media = posterOnly ? (
     <img className="scene-seated__sky-media" src={layers.skyVideo.poster} alt="" decoding="async" />
   ) : (
@@ -225,8 +241,6 @@ export default function SeatedScene() {
       const figure = figureRef.current;
       const floorText = floorTextRef.current;
       if (!figure || !floorText || sw <= 0 || sh <= 0) return;
-      const header =
-        parseFloat(getComputedStyle(stage).getPropertyValue("--unfazed-header-height")) || 64;
       const portrait = sh >= sw;
       const f = layers.figure;
       const l = layers.lockup;
@@ -242,7 +256,7 @@ export default function SeatedScene() {
       let feetY = sh - bottom - reservedHeight(reservedWidth) - gap;
 
       // Keep the complete tower above the foreground floor.
-      const top = header + Math.max(8, sh * 0.012);
+      const top = Math.max(8, sh * 0.012);
       const span = f.feetSourceY - l.towerTop;
       const fitHeight = (feetY - top) / span;
       let scale = portrait
@@ -294,15 +308,22 @@ export default function SeatedScene() {
 
       const visibleHeight = f.boundsBottom - f.boundsTop;
       const figureFraction = portrait ? f.mobileHeight : f.desktopHeight;
-      // 1 world pixel = scale stage pixels; scroll parallax still applies.
-      const figureScale = (sh * figureFraction) / (visibleHeight * scale);
-      // The crossed leg extends to the right. Align the torso with the stack's
-      // center axis, as in the original composite.
+
+      // Foreground perspective: larger figure, feet closer to the viewer.
+      const foregroundScale = portrait ? 0.98 : 1.02;
+      const foregroundDepth = sh * (portrait ? 0.035 : 0.055);
+      const figureScale =
+        (sh * figureFraction * foregroundScale) / visibleHeight;
+
+      // Keep the torso aligned with the TV stack while bringing the chair
+      // forward onto the studio floor, closer to the UNFAZED floor lockup.
       const center = f.centerX;
+      const foregroundFeetY = feetY + foregroundDepth;
+
       figure.style.width = px(1500 * figureScale);
       figure.style.height = px(2000 * figureScale);
-      figure.style.left = px(cx - center * figureScale);
-      figure.style.top = px(feetPlateY - f.boundsBottom * figureScale);
+      figure.style.left = px(sw / 2 - center * figureScale);
+      figure.style.top = px(foregroundFeetY - f.boundsBottom * figureScale);
     };
 
     layout();
@@ -337,7 +358,7 @@ export default function SeatedScene() {
             trigger: scene,
             start: "top bottom",
             end: "bottom bottom",
-            scrub: 0.35,
+            scrub: true,
             invalidateOnRefresh: true,
           };
           const vh = () => window.innerHeight / 100;
@@ -417,7 +438,7 @@ export default function SeatedScene() {
           style={{ width: layers.plate.width, height: layers.plate.height }}
         >
           <picture>
-            <source srcSet={layers.plate.webp} type="image/webp" />
+            <source srcSet={LITE ? "/images/layers/unfazed-plate-mobile.webp" : layers.plate.webp} type="image/webp" />
             <img
               className="scene-seated__plate"
               src={layers.plate.jpg}
@@ -428,7 +449,7 @@ export default function SeatedScene() {
               onLoad={() => ScrollTrigger.refresh()}
             />
           </picture>
-          {layers.videoInSky ? (
+          {layers.videoInSky && !LITE ? (
             <div ref={skyHostRef} className="scene-seated__sky-host">
               <SkyVideo />
             </div>
@@ -445,22 +466,22 @@ export default function SeatedScene() {
             worldRef={worldRef}
             exit
           />
-          <div
-            ref={figureRef}
-            className="scene-seated__figure"
-          >
-            <picture>
-              <source srcSet={layers.figure.webp} type="image/webp" />
-              <img
-                src={layers.figure.png}
-                alt=""
-                width={1500}
-                height={2000}
-                decoding="async"
-              />
-            </picture>
-          </div>
         </div>
+        </div>
+        <div
+          ref={figureRef}
+          className="scene-seated__figure"
+        >
+          <picture>
+            <source srcSet={layers.figure.webp} type="image/webp" />
+            <img
+              src={layers.figure.png}
+              alt=""
+              width={1500}
+              height={2000}
+              decoding="async"
+            />
+          </picture>
         </div>
       </div>
     </section>

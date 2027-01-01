@@ -4,7 +4,7 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  height: 250vh;
+  height: 160vh;
   margin-top: -42vh;
   z-index: 2;
   background: transparent;
@@ -15,22 +15,12 @@
 
 .scene-seated__stage {
   position: sticky;
-  top: 0;
+  top: var(--unfazed-header-height);
   box-sizing: border-box;
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - var(--unfazed-header-height));
   overflow: clip;
   background: transparent;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    #000 calc(var(--seated-blend, 0) * 38vh)
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0,
-    #000 calc(var(--seated-blend, 0) * 38vh)
-  );
 }
 
 /* Soft handoff from the standing scene. Opaque at the top of this stage
@@ -74,6 +64,16 @@
   top: 0;
   transform-origin: 0 0;
   transform: scale(0.3);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 calc(var(--seated-blend, 0) * 38vh)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 calc(var(--seated-blend, 0) * 38vh)
+  );
 }
 
 .scene-seated__plate {
@@ -161,7 +161,7 @@
    blend mode, or opacity change. Motion is translation of this layer only. */
 .scene-seated__figure {
   position: absolute;
-  z-index: 3;
+  z-index: 5;
   pointer-events: none;
   will-change: transform;
   filter: none;
@@ -264,4 +264,12 @@
   .scene-seated__sky-host {
     transform: none !important;
   }
+}
+
+/* Lighter floor lettering on phones: large blurs and blends cost a lot of memory. */
+@media (max-width: 900px), (pointer: coarse) {
+  .scene-seated__floor-plane { filter: none; }
+  .scene-seated__floor-reflection,
+  .scene-seated__floor-streaks,
+  .scene-seated__floor-texture { display: none; }
 }
