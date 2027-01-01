@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import layers from "../../config/unfazed-layers.json";
 import crtMedia from "../../config/crt-media.json";
+import SceneEdgeFades from "./SceneEdgeFades";
 import "./UnfazedScene.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -402,6 +403,12 @@ export default function UnfazedScene() {
               <CrtScreen key={screen.id} screen={screen} />
             ))}
           </div>
+          <SceneEdgeFades
+            sceneRef={sceneRef}
+            stageRef={stageRef}
+            worldRef={worldRef}
+            entry exit
+          />
           <div
             ref={figureRef}
             className="scene-unfazed__figure"
