@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import layers from "../../config/unfazed-layers.json";
 import crtMedia from "../../config/crt-media.json";
 import SceneEdgeFades from "./SceneEdgeFades";
+import FloorText, { FLOOR_ANGLE, FLOOR_ASPECT } from "./FloorText";
 import "./SeatedScene.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -210,7 +211,7 @@ export default function SeatedScene() {
   const anchorRef = useRef<HTMLDivElement>(null);
   const figureRef = useRef<HTMLDivElement>(null);
   const skyHostRef = useRef<HTMLDivElement>(null);
-  const lockupRef = useRef<HTMLDivElement>(null);
+  const floorTextRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -222,8 +223,8 @@ export default function SeatedScene() {
       const sw = stage.clientWidth;
       const sh = stage.clientHeight;
       const figure = figureRef.current;
-      const lockup = lockupRef.current;
-      if (!figure || !lockup || sw <= 0 || sh <= 0) return;
+      const floorText = floorTextRef.current;
+      if (!figure || !floorText || sw <= 0 || sh <= 0) return;
       const header =
         parseFloat(getComputedStyle(stage).getPropertyValue("--unfazed-header-height")) || 64;
       const portrait = sh >= sw;
@@ -231,15 +232,14 @@ export default function SeatedScene() {
       const l = layers.lockup;
       const px = (n: number) => n + "px";
 
-      // The lockup is pinned to the bottom of the stage, below the figure.
-      const lockWidth = portrait
+      // Preserve the existing foreground floor and figure placement.
+      const reservedWidth = portrait
         ? Math.min(sw * l.mobileWidth, sh * 0.5)
         : Math.min(sw * l.desktopWidth, sh * l.maxHeightRatio);
-      lockup.style.width = px(lockWidth);
+      const reservedHeight = (width: number) => Math.round(width * 0.142 * 1.04);
       let bottom = Math.max(12, sh * l.bottom);
-      lockup.style.bottom = px(bottom);
       let gap = Math.max(14, sh * l.gap);
-      let feetY = sh - bottom - lockup.offsetHeight - gap;
+      let feetY = sh - bottom - reservedHeight(reservedWidth) - gap;
 
       // Keep the complete tower above the foreground floor.
       const top = header + Math.max(8, sh * 0.012);
@@ -254,7 +254,7 @@ export default function SeatedScene() {
       const coverScale = (sw + 2) / layers.plate.width;
       if (!portrait && scale < coverScale) {
         const needed = (coverScale - scale) * span;
-        const lockHeight = lockup.offsetHeight;
+        const lockHeight = reservedHeight(reservedWidth);
         const bottomSave = Math.max(0, bottom - Math.max(12, sh * 0.014));
         const gapSave = Math.max(0, gap - Math.max(14, sh * 0.022));
         const lockSave = lockHeight * 0.2;
@@ -263,9 +263,7 @@ export default function SeatedScene() {
           const ratio = (needed + 1) / available;
           bottom -= bottomSave * ratio;
           gap -= gapSave * ratio;
-          lockup.style.width = px(lockWidth * (1 - 0.2 * ratio));
-          lockup.style.bottom = px(bottom);
-          feetY = sh - bottom - lockup.offsetHeight - gap;
+          feetY = sh - bottom - reservedHeight(reservedWidth * (1 - 0.2 * ratio)) - gap;
           scale = (feetY - top) / span;
         }
       }
@@ -276,6 +274,22 @@ export default function SeatedScene() {
       anchor.style.left = px(sw / 2 - cx * scale);
       anchor.style.top = px(feetY - feetPlateY * scale);
       anchor.dataset.scale = String(scale);
+
+      // Keep the under-glass word attached to the floor, below the figure.
+      const compression = Math.cos((FLOOR_ANGLE * Math.PI) / 180);
+      const floorTop = feetY + Math.max(2, sh * 0.006);
+      const floorBottom = sh - Math.max(10, sh * 0.024);
+      const available = Math.max(20, floorBottom - floorTop);
+      const maxWidth = portrait ? sw * 0.92 : Math.min(sw * 0.5, sh * 0.82);
+      const floorWidth = Math.min(maxWidth, (available / compression) * FLOOR_ASPECT);
+      const floorHeight = floorWidth / FLOOR_ASPECT;
+      const floorCenter = (floorTop + floorBottom) / 2;
+      floorText.style.width = px(floorWidth / scale);
+      floorText.style.height = px(floorHeight / scale);
+      floorText.style.left = px(cx - floorWidth / scale / 2);
+      floorText.style.top = px(feetPlateY + (floorCenter - floorHeight / 2 - feetY) / scale);
+      floorText.style.setProperty("--floor-blur", px(0.45 / scale));
+      floorText.style.setProperty("--floor-perspective", px(Math.max(1200, floorWidth * 1.7) / scale));
 
 
       const visibleHeight = f.boundsBottom - f.boundsTop;
@@ -424,6 +438,7 @@ export default function SeatedScene() {
               <CrtScreen key={screen.id} screen={screen} />
             ))}
           </div>
+          <FloorText floorRef={floorTextRef} />
           <SceneEdgeFades
             sceneRef={sceneRef}
             stageRef={stageRef}
@@ -446,11 +461,6 @@ export default function SeatedScene() {
             </picture>
           </div>
         </div>
-        </div>
-        <div ref={lockupRef} className="scene-seated__lockup">
-          <p className="scene-seated__title">
-            <span className="scene-seated__wordmark">UNFAZED</span>
-          </p>
         </div>
       </div>
     </section>
