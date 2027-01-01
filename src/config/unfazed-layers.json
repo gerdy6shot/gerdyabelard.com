@@ -1,0 +1,36 @@
+{
+  "videoInSky": true,
+  "plate": {
+    "webp": "/images/layers/unfazed-plate.webp",
+    "jpg": "/images/layers/unfazed-plate.jpg",
+    "width": 5400,
+    "height": 4200,
+    "sourceX": 1950,
+    "sourceY": 1300,
+    "sourceWidth": 1500,
+    "sourceHeight": 2000,
+    "parallaxVh": 2
+  },
+  "skyVideo": {
+    "src": "/media/backdrop-loop.mp4",
+    "webm": "/media/backdrop-loop.webm",
+    "poster": "/media/backdrop-poster.webp",
+    "mask": "/images/layers/sky-video-mask.webp",
+    "opacity": 0.14,
+    "parallaxVh": 0.8
+  },
+  "figure": {
+    "webp": "/images/layers/gerdy-seated.webp",
+    "png": "/images/layers/gerdy-seated.png",
+    "left": 2220,
+    "top": 2646.8,
+    "width": 510,
+    "height": 680,
+    "parallaxVh": 5.2
+  },
+  "lockup": {
+    "left": 2051,
+    "top": 2993,
+    "width": 1299
+  }
+}

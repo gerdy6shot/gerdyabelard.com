@@ -1,28 +1,260 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import BackdropVideo, { backdropVideo } from "./BackdropVideo";
+import layers from "../../config/unfazed-layers.json";
+import crtMedia from "../../config/crt-media.json";
 import "./UnfazedScene.css";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
+type Quad = [number, number][];
+type Screen = {
+  id: string;
+  quad: Quad;
+  kind: "image" | "video" | null;
+  src: string | null;
+  webm: string | null;
+  poster: string | null;
+};
+
+/** Homography from the element box (0,0)-(w,h) to a destination quad, as CSS matrix3d. */
+function quadMatrix(w: number, h: number, quad: Quad): string {
+  const src: [number, number][] = [
+    [0, 0],
+    [w, 0],
+    [w, h],
+    [0, h],
+  ];
+  const A: number[][] = [];
+  const b: number[] = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = src[i];
+    const [u, v] = quad[i];
+    A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]);
+    b.push(u);
+    A.push([0, 0, 0, x, y, 1, -v * x, -v * y]);
+    b.push(v);
+  }
+  const n = 8;
+  for (let col = 0; col < n; col++) {
+    let pivot = col;
+    for (let row = col + 1; row < n; row++) {
+      if (Math.abs(A[row][col]) > Math.abs(A[pivot][col])) pivot = row;
+    }
+    [A[col], A[pivot]] = [A[pivot], A[col]];
+    [b[col], b[pivot]] = [b[pivot], b[col]];
+    const div = A[col][col] || 1e-12;
+    for (let k = col; k < n; k++) A[col][k] /= div;
+    b[col] /= div;
+    for (let row = 0; row < n; row++) {
+      if (row === col) continue;
+      const f = A[row][col];
+      for (let k = col; k < n; k++) A[row][k] -= f * A[col][k];
+      b[row] -= f * b[col];
+    }
+  }
+  const [a, c, e, d, f, g, p, q] = b;
+  // Column-major matrix3d. Maps x' = a x + c y + e, y' = d x + f y + g, w' = p x + q y + 1.
+  return `matrix3d(${a}, ${d}, 0, ${p}, ${c}, ${f}, 0, ${q}, 0, 0, 1, 0, ${e}, ${g}, 0, 1)`;
+}
+
+function screenBox(quad: Quad) {
+  const width = Math.max(
+    Math.hypot(quad[1][0] - quad[0][0], quad[1][1] - quad[0][1]),
+    Math.hypot(quad[2][0] - quad[3][0], quad[2][1] - quad[3][1]),
+  );
+  const height = Math.max(
+    Math.hypot(quad[3][0] - quad[0][0], quad[3][1] - quad[0][1]),
+    Math.hypot(quad[2][0] - quad[1][0], quad[2][1] - quad[1][1]),
+  );
+  return { width, height };
+}
+
+function CrtScreen({ screen }: { screen: Screen }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
+  const filled = screen.kind === "image" || screen.kind === "video";
+
+  useEffect(() => {
+    if (!filled || screen.kind !== "video") return;
+    const node = ref.current;
+    if (!node) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [filled, screen.kind]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !near) return;
+    video.muted = true;
+    const play = video.play();
+    if (play) play.catch(() => {});
+  }, [near]);
+
+  if (!filled) return null;
+
+  const { width, height } = screenBox(screen.quad);
+  const ox = layers.plate.sourceX;
+  const oy = layers.plate.sourceY;
+  const plateQuad = screen.quad.map(([x, y]) => [x + ox, y + oy]) as Quad;
+
+  return (
+    <div
+      ref={ref}
+      className="scene-unfazed__crt"
+      data-crt={screen.id}
+      style={{
+        width,
+        height,
+        transform: quadMatrix(width, height, plateQuad),
+      }}
+    >
+      {screen.kind === "video" ? (
+        <video
+          ref={videoRef}
+          className="scene-unfazed__crt-media"
+          poster={screen.poster ?? undefined}
+          muted
+          loop
+          playsInline
+          preload="none"
+          tabIndex={-1}
+          disablePictureInPicture
+        >
+          {near && screen.webm ? <source src={screen.webm} type="video/webm" /> : null}
+          {near && screen.src ? <source src={screen.src} type="video/mp4" /> : null}
+        </video>
+      ) : screen.src ? (
+        <img className="scene-unfazed__crt-media" src={screen.src} alt="" decoding="async" />
+      ) : null}
+      <span className="scene-unfazed__crt-glass" aria-hidden="true" />
+    </div>
+  );
+}
+
+function SkyVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [reduced, setReduced] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || reduced) return;
+    video.muted = true;
+    const play = video.play();
+    if (play) play.catch(() => {});
+  }, [reduced]);
+
+  const posterOnly = reduced || failed;
+  const media = posterOnly ? (
+    <img className="scene-unfazed__sky-media" src={layers.skyVideo.poster} alt="" decoding="async" />
+  ) : (
+    <video
+      ref={videoRef}
+      className="scene-unfazed__sky-media"
+      poster={layers.skyVideo.poster}
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      tabIndex={-1}
+      disablePictureInPicture
+      onError={() => setFailed(true)}
+    >
+      <source src={layers.skyVideo.webm} type="video/webm" />
+      <source src={layers.skyVideo.src} type="video/mp4" />
+    </video>
+  );
+
+  return (
+    <div
+      className="scene-unfazed__sky"
+      aria-hidden="true"
+      style={{
+        opacity: layers.skyVideo.opacity,
+        WebkitMaskImage: `url("${layers.skyVideo.mask}")`,
+        maskImage: `url("${layers.skyVideo.mask}")`,
+      }}
+    >
+      {media}
+    </div>
+  );
+}
+
 export default function UnfazedScene() {
   const sceneRef = useRef<HTMLElement>(null);
-  const hasBackdrop = backdropVideo !== null;
+  const stageRef = useRef<HTMLDivElement>(null);
+  const worldRef = useRef<HTMLDivElement>(null);
+  const anchorRef = useRef<HTMLDivElement>(null);
+  const figureRef = useRef<HTMLDivElement>(null);
+  const skyHostRef = useRef<HTMLDivElement>(null);
 
-  // Subtle scrubbed entrance of the unaltered photograph across the 250vh runway.
-  // Starts visible (opacity >= 0.85) so Act II can never be left blank/invisible
-  // if ScrollTrigger has not run yet, and holds at 100% unaltered state.
+  useEffect(() => {
+    const stage = stageRef.current;
+    const world = worldRef.current;
+    const anchor = anchorRef.current;
+    if (!stage || !world || !anchor) return;
+
+    const layout = () => {
+      const sw = stage.clientWidth;
+      const sh = stage.clientHeight;
+      const header = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--unfazed-header-height"),
+      ) || 64;
+      const portrait = sh >= sw;
+      const srcW = layers.plate.sourceWidth;
+      const srcH = layers.plate.sourceHeight;
+      // Fit the whole source frame (the tower) inside the stage, never crop it.
+      const availH = Math.max(1, sh - header);
+      const scale = portrait ? sw / srcW : Math.min(availH / srcH, sw / srcW);
+      const cx = layers.plate.sourceX + srcW / 2;
+      const cy = layers.plate.sourceY + srcH / 2;
+      const targetX = sw / 2;
+      const targetY = portrait ? sh / 2 : header + availH / 2;
+      world.style.transform = `scale(${scale})`;
+      anchor.style.left = `${targetX - cx * scale}px`;
+      anchor.style.top = `${targetY - cy * scale}px`;
+      anchor.dataset.scale = String(scale);
+    };
+
+    layout();
+    const ro = new ResizeObserver(layout);
+    ro.observe(stage);
+    window.addEventListener("resize", layout);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", layout);
+    };
+  }, []);
+
   useGSAP(
     () => {
       const scene = sceneRef.current;
-      if (!scene) return;
-
+      const world = anchorRef.current;
+      const figure = figureRef.current;
+      if (!scene || !world || !figure) return;
       const mm = gsap.matchMedia();
-
       mm.add(
         {
           motion: "(prefers-reduced-motion: no-preference)",
@@ -30,33 +262,37 @@ export default function UnfazedScene() {
         },
         (context) => {
           if (context.conditions?.reduce) return;
-
-          const frame = scene.querySelector<HTMLElement>(".scene-unfazed__frame");
-          if (!frame) return;
-
-          const tl = gsap.timeline({
-            defaults: { ease: "power2.out", force3D: true },
-            scrollTrigger: {
-              trigger: scene,
-              start: "top 85%",
-              end: "bottom bottom",
-              scrub: 0.35,
-              invalidateOnRefresh: true,
-            },
-          });
-
-          tl.fromTo(
-            frame,
-            { scale: 0.96, opacity: 0.85 },
-            { scale: 1, opacity: 1, duration: 0.55 },
-            0,
+          const sky = skyHostRef.current;
+          const trigger = {
+            trigger: scene,
+            start: "top bottom",
+            end: "bottom bottom",
+            scrub: 0.35,
+            invalidateOnRefresh: true,
+          };
+          const vh = () => window.innerHeight / 100;
+          gsap.fromTo(
+            world,
+            { y: () => layers.plate.parallaxVh * vh() * 0.5 },
+            { y: () => -layers.plate.parallaxVh * vh() * 0.5, ease: "none", scrollTrigger: trigger },
           );
-
-          // Hold full unaltered final frame through the rest of the sticky runway.
-          tl.to({}, { duration: 0.45 });
+          gsap.fromTo(
+            figure,
+            { y: () => layers.figure.parallaxVh * vh() * 0.5 },
+            { y: () => -layers.figure.parallaxVh * vh() * 0.5, ease: "none", scrollTrigger: { ...trigger } },
+          );
+          if (sky) {
+            // Sky video lives inside the plate world, so offset it back toward
+            // the slower drift. Net travel = skyVideo.parallaxVh.
+            const delta = layers.plate.parallaxVh - layers.skyVideo.parallaxVh;
+            gsap.fromTo(
+              sky,
+              { y: () => -delta * vh() * 0.5 },
+              { y: () => delta * vh() * 0.5, ease: "none", scrollTrigger: { ...trigger } },
+            );
+          }
         },
       );
-
       return () => mm.revert();
     },
     { scope: sceneRef },
@@ -72,60 +308,80 @@ export default function UnfazedScene() {
     };
   }, []);
 
+  const screens = crtMedia.screens as Screen[];
+
   return (
     <section
       ref={sceneRef}
       id="scene-unfazed"
-      className={`scene-unfazed${hasBackdrop ? " scene-unfazed--backdrop" : ""}`}
+      className="scene-unfazed scene-unfazed--layered"
       data-scene="unfazed"
       aria-label="UNFAZED"
     >
-      <div className="scene-unfazed__stage">
-        {backdropVideo ? (
-          <BackdropVideo sceneRef={sceneRef} config={backdropVideo} />
-        ) : (
-          /* Edge-to-edge bleed: the same photograph, covering the stage,
-             enlarged, heavily blurred and darkened, so the starfield and
-             floor continue past the 3:4 frame to every stage edge. */
-          <div className="scene-unfazed__bleed" aria-hidden="true">
-            <img src="/images/unfazed-photo.webp" alt="" decoding="async" />
-          </div>
-        )}
-        <div className="scene-unfazed__frame">
-          <picture className="scene-unfazed__picture">
-            {hasBackdrop ? (
-              <>
-                {/* Sky/starfield around the tower is transparent so the
-                    backdrop video shows through; TVs, antennas, cables,
-                    Gerdy, floor and UNFAZED stay pixel-exact and opaque. */}
-                <source srcSet="/images/unfazed-photo-cutout-wide.webp" type="image/webp" />
-                <img
-                  className="scene-unfazed__photo"
-                  src="/images/unfazed-photo-cutout-wide.png"
-                  alt="UNFAZED — Gerdy Abelard seated before a pyramid of vintage CRT televisions"
-                  width={hasBackdrop ? 2400 : 1500}
-                  height={2000}
-                  decoding="async"
-                  onLoad={() => ScrollTrigger.refresh()}
-                />
-              </>
-            ) : (
-              <>
-                <source srcSet="/images/unfazed-photo.webp" type="image/webp" />
-                <img
-                  className="scene-unfazed__photo"
-                  src="/images/unfazed-photo.jpg"
-                  alt="UNFAZED — Gerdy Abelard seated before a pyramid of vintage CRT televisions"
-                  width={1500}
-                  height={2000}
-                  decoding="async"
-                  onLoad={() => ScrollTrigger.refresh()}
-                />
-              </>
-            )}
+      <div ref={stageRef} className="scene-unfazed__stage">
+        <div ref={anchorRef} className="scene-unfazed__anchor">
+        <div
+          ref={worldRef}
+          className="scene-unfazed__world"
+          style={{ width: layers.plate.width, height: layers.plate.height }}
+        >
+          <picture>
+            <source srcSet={layers.plate.webp} type="image/webp" />
+            <img
+              className="scene-unfazed__plate"
+              src={layers.plate.jpg}
+              alt="UNFAZED — Gerdy Abelard seated before a pyramid of vintage CRT televisions"
+              width={layers.plate.width}
+              height={layers.plate.height}
+              decoding="async"
+              onLoad={() => ScrollTrigger.refresh()}
+            />
           </picture>
+          {layers.videoInSky ? (
+            <div ref={skyHostRef} className="scene-unfazed__sky-host">
+              <SkyVideo />
+            </div>
+          ) : null}
+          <div className="scene-unfazed__screens" aria-hidden="true">
+            {screens.map((screen) => (
+              <CrtScreen key={screen.id} screen={screen} />
+            ))}
+          </div>
+          <div
+            ref={figureRef}
+            className="scene-unfazed__figure"
+            style={{
+              left: layers.figure.left,
+              top: layers.figure.top,
+              width: layers.figure.width,
+              height: layers.figure.height,
+            }}
+          >
+            <picture>
+              <source srcSet={layers.figure.webp} type="image/webp" />
+              <img
+                src={layers.figure.png}
+                alt=""
+                width={1500}
+                height={2000}
+                decoding="async"
+              />
+            </picture>
+          </div>
+          <div
+            className="scene-unfazed__lockup"
+            style={{
+              left: layers.lockup.left,
+              top: layers.lockup.top,
+              width: layers.lockup.width,
+            }}
+          >
+            <p className="scene-unfazed__title">
+              <span className="scene-unfazed__wordmark">UNFAZED</span>
+            </p>
+          </div>
         </div>
-        <div className="scene-unfazed__vignette" aria-hidden="true" />
+        </div>
       </div>
     </section>
   );

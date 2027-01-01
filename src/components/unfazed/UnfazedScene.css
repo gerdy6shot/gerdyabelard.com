@@ -1,224 +1,172 @@
 .unfazed .scene-unfazed__stage {
   isolation: isolate;
-  background: var(--void);
+  background: #05070a;
   overflow: hidden;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-/* 3:4 reference frame matching the 1500x2000 uploaded photograph.
-   Landscape: height-fitted below the header and centered.
-   Portrait: width-fitted (with a gentle cap on tall phones that keeps the
-   entire UNFAZED wordmark visible). */
-.scene-unfazed__frame {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: min(100%, calc(100vw * 4 / 3));
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  /* Alpha mask: the surrounding starfield fades over the top 10%.
-     Above the antennas the fade ends at 2.6%; the highest tip is at 3.15%. */
-  -webkit-mask-image: url("/images/unfazed-top-mask.png");
-  mask-image: url("/images/unfazed-top-mask.png");
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  transform-origin: center center;
-}
-
-.scene-unfazed__picture {
   display: block;
-  width: 100%;
-  height: 100%;
-  /* Outer margins only: left 6%, right 3%, and the floor below UNFAZED. */
-  --photo-edge-mask:
-      linear-gradient(
-        to right,
-        transparent 0%,
-        rgba(0, 0, 0, 0.074) 1%,
-        rgba(0, 0, 0, 0.259) 2%,
-        rgba(0, 0, 0, 0.500) 3%,
-        rgba(0, 0, 0, 0.741) 4%,
-        rgba(0, 0, 0, 0.926) 5%,
-        #000 6%,
-        #000 95%,
-        rgba(0, 0, 0, 0.926) 95.8%,
-        rgba(0, 0, 0, 0.741) 96.7%,
-        rgba(0, 0, 0, 0.500) 97.5%,
-        rgba(0, 0, 0, 0.259) 98.3%,
-        rgba(0, 0, 0, 0.074) 99.2%,
-        transparent 100%
-      ),
-      linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 93.4%,
-        rgba(0, 0, 0, 0.926) 94.5%,
-        rgba(0, 0, 0, 0.741) 95.6%,
-        rgba(0, 0, 0, 0.500) 96.7%,
-        rgba(0, 0, 0, 0.259) 97.8%,
-        rgba(0, 0, 0, 0.074) 98.9%,
-        transparent 100%
-      );
-  -webkit-mask-image: var(--photo-edge-mask);
-  mask-image: var(--photo-edge-mask);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
 }
 
-.scene-unfazed__photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  /* Unaltered photograph: no filters, tint, glow, blur, or recolor. */
-  filter: none;
-  opacity: 1;
-}
-
-@media (orientation: landscape) {
-  .scene-unfazed__frame {
-    width: min(
-      100%,
-      calc((100vh - var(--unfazed-header-height)) * 3 / 4)
-    );
-    height: calc(100vh - var(--unfazed-header-height));
-  }
-}
-
-@media (orientation: portrait) {
-  .scene-unfazed__frame {
-    /* UNFAZED spans ~86.6% of the 3:4 photo width (x: 6.73%..93.33%), so capping
-       portrait width at 112vw fills tall phones while keeping every letter of
-       UNFAZED 100% visible with side margin. */
-    --portrait-frame-width: max(
-      100vw,
-      min(112vw, calc((100vh - var(--unfazed-header-height)) * 3 / 4))
-    );
-    width: var(--portrait-frame-width);
-    height: calc(var(--portrait-frame-width) * 4 / 3);
-    flex: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scene-unfazed__frame {
-    transform: none !important;
-    opacity: 1 !important;
-  }
-}
-
-/* ---------- Edge-to-edge bleed (no backdrop video) ---------- */
-.scene-unfazed__bleed {
+.scene-unfazed__anchor {
   position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--void);
-}
-
-.scene-unfazed__bleed img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  transform: scale(1.2);
-  filter: blur(52px) brightness(0.5) saturate(0.8);
-}
-
-.scene-unfazed__bleed::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(3, 4, 5, 0.38);
-}
-
-/* ---------- Backdrop video (behind the photograph) ---------- */
-.scene-unfazed__backdrop {
-  position: absolute;
-  /* Oversized so the parallax drift never reveals an edge. */
-  inset: -14%;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--void);
-}
-
-.scene-unfazed__backdrop-media {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
+  left: 0;
+  top: 0;
   will-change: transform;
 }
 
-/* Fade the video into the void toward the bottom, near the floor line. */
-.scene-unfazed__backdrop::after {
-  content: "";
+.scene-unfazed__world {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(3, 4, 5, 0.25) 0%,
-    rgba(3, 4, 5, 0.12) 30%,
-    rgba(3, 4, 5, 0.42) 58%,
-    rgba(3, 4, 5, 0.78) 72%,
-    rgba(3, 4, 5, 0.92) 82%,
-    #030405 92%
-  );
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  transform: scale(0.3);
 }
 
-/* Gentle vignette into the void at the far stage edges only. */
-.scene-unfazed__vignette {
+.scene-unfazed__plate {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.scene-unfazed__sky-host {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.scene-unfazed__sky {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.scene-unfazed__sky-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  /* Soften Video-4's vertical streaks so the outer sky stays faint. */
+  filter: blur(18px);
+  transform: scale(1.06);
+}
+
+.scene-unfazed__screens {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse 78% 82% at 50% 50%,
-    transparent 62%,
-    rgba(3, 4, 5, 0.45) 86%,
-    #030405 100%
-  );
+}
+
+.scene-unfazed__crt {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+  border-radius: 7% / 9%;
+  background: #000;
+}
+
+.scene-unfazed__crt-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-unfazed__crt-glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0.16) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      ellipse at center,
+      transparent 52%,
+      rgba(0, 0, 0, 0.38) 100%
+    );
+}
+
+/* Seated figure: background removed only. No filter, shadow, glow, tint,
+   blend mode, or opacity change. Motion is translation of this layer only. */
+.scene-unfazed__figure {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+  filter: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+.scene-unfazed__figure picture,
+.scene-unfazed__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
+
+.scene-unfazed__lockup {
+  position: absolute;
+  z-index: 4;
+  container-type: inline-size;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.scene-unfazed__title {
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  background: transparent;
+}
+
+.scene-unfazed__wordmark {
+  display: inline-block;
+  font-family: var(--unfazed-font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125, "wght" 900;
+  font-size: 14.2cqi;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-inline: 0.08em;
+  padding-bottom: 0.14em;
+  transform: skewX(-10deg);
+  overflow: visible;
+  color: #f4f3ef;
+  background: linear-gradient(180deg, #ffffff 0%, #d8d8d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene-unfazed__backdrop-media {
+  .scene-unfazed__anchor,
+  .scene-unfazed__figure,
+  .scene-unfazed__sky-host {
     transform: none !important;
-  }
-}
-
-/* Backdrop mode: the cutout carries 450px of floor continuation on each
-   side (2400x2000 instead of 1500x2000), so the opaque floor dissolves
-   into the video outside the original photo edges instead of ending on a
-   vertical line. The frame widens by 2400/1500 and the photograph keeps
-   exactly the same rendered size and position. */
-.scene-unfazed--backdrop .scene-unfazed__frame {
-  width: 160%;
-}
-@media (orientation: landscape) {
-  .scene-unfazed--backdrop .scene-unfazed__frame {
-    width: min(
-      160%,
-      calc((100vh - var(--unfazed-header-height)) * 3 / 4 * 1.6)
-    );
-  }
-}
-@media (orientation: portrait) {
-  .scene-unfazed--backdrop .scene-unfazed__frame {
-    width: calc(var(--portrait-frame-width) * 1.6);
-    height: calc(var(--portrait-frame-width) * 4 / 3);
   }
 }

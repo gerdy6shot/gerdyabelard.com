@@ -1,0 +1,457 @@
+{
+  "note": "Quads are source-image pixels of the 1500x2000 TV stack, corners TL, TR, BR, BL. kind null keeps the original screen. The stack image contains 18 CRT screens.",
+  "sourceWidth": 1500,
+  "sourceHeight": 2000,
+  "screens": [
+    {
+      "id": "crt-01",
+      "quad": [
+        [
+          574,
+          186
+        ],
+        [
+          748,
+          182
+        ],
+        [
+          750,
+          302
+        ],
+        [
+          576,
+          306
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-02",
+      "quad": [
+        [
+          792,
+          198
+        ],
+        [
+          946,
+          194
+        ],
+        [
+          948,
+          310
+        ],
+        [
+          794,
+          314
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-03",
+      "quad": [
+        [
+          478,
+          382
+        ],
+        [
+          670,
+          376
+        ],
+        [
+          674,
+          526
+        ],
+        [
+          476,
+          530
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-04",
+      "quad": [
+        [
+          904,
+          376
+        ],
+        [
+          1066,
+          382
+        ],
+        [
+          1068,
+          528
+        ],
+        [
+          902,
+          524
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-05",
+      "quad": [
+        [
+          396,
+          652
+        ],
+        [
+          524,
+          650
+        ],
+        [
+          526,
+          722
+        ],
+        [
+          394,
+          724
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-06",
+      "quad": [
+        [
+          628,
+          644
+        ],
+        [
+          856,
+          638
+        ],
+        [
+          860,
+          838
+        ],
+        [
+          624,
+          844
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-07",
+      "quad": [
+        [
+          1016,
+          648
+        ],
+        [
+          1202,
+          652
+        ],
+        [
+          1200,
+          778
+        ],
+        [
+          1014,
+          776
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-08",
+      "quad": [
+        [
+          250,
+          800
+        ],
+        [
+          424,
+          794
+        ],
+        [
+          426,
+          910
+        ],
+        [
+          248,
+          916
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-09",
+      "quad": [
+        [
+          1064,
+          844
+        ],
+        [
+          1286,
+          836
+        ],
+        [
+          1288,
+          1004
+        ],
+        [
+          1062,
+          1012
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-10",
+      "quad": [
+        [
+          222,
+          1048
+        ],
+        [
+          432,
+          1040
+        ],
+        [
+          436,
+          1164
+        ],
+        [
+          218,
+          1172
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-11",
+      "quad": [
+        [
+          608,
+          964
+        ],
+        [
+          900,
+          956
+        ],
+        [
+          904,
+          1166
+        ],
+        [
+          604,
+          1172
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-12",
+      "quad": [
+        [
+          1094,
+          1078
+        ],
+        [
+          1300,
+          1070
+        ],
+        [
+          1304,
+          1198
+        ],
+        [
+          1090,
+          1204
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-13",
+      "quad": [
+        [
+          176,
+          1294
+        ],
+        [
+          438,
+          1288
+        ],
+        [
+          440,
+          1468
+        ],
+        [
+          174,
+          1474
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-14",
+      "quad": [
+        [
+          624,
+          1264
+        ],
+        [
+          928,
+          1258
+        ],
+        [
+          930,
+          1502
+        ],
+        [
+          622,
+          1506
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-15",
+      "quad": [
+        [
+          1076,
+          1292
+        ],
+        [
+          1304,
+          1288
+        ],
+        [
+          1306,
+          1484
+        ],
+        [
+          1074,
+          1488
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-16",
+      "quad": [
+        [
+          168,
+          1578
+        ],
+        [
+          392,
+          1572
+        ],
+        [
+          396,
+          1748
+        ],
+        [
+          164,
+          1756
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-17",
+      "quad": [
+        [
+          604,
+          1586
+        ],
+        [
+          868,
+          1584
+        ],
+        [
+          872,
+          1790
+        ],
+        [
+          600,
+          1794
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    },
+    {
+      "id": "crt-18",
+      "quad": [
+        [
+          1086,
+          1594
+        ],
+        [
+          1296,
+          1590
+        ],
+        [
+          1300,
+          1772
+        ],
+        [
+          1084,
+          1778
+        ]
+      ],
+      "kind": null,
+      "src": null,
+      "webm": null,
+      "poster": null
+    }
+  ]
+}
