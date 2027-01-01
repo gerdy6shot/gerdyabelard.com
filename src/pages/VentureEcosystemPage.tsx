@@ -30,6 +30,18 @@ export const VentureEcosystemPage: React.FC = () => {
       heroImage: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1600&auto=format&fit=crop',
       pillars: ['High-Performance Conditioning', 'Tactile Training Protocols', 'Human Kinetics Research', 'Athletic Mindset Engineering'],
     },
+    {
+      id: 'crumbuckle',
+      name: 'CRUMBUCKLE',
+      role: 'ORIGINAL PROJECT',
+      headline: 'Visual, Sonic & Narrative Worldbuilding',
+      description:
+        'An evolving visual, sonic, and narrative project invented, created, and directed by Gerdy Abelard.',
+      url: 'https://crumbuckle.com',
+      linkText: 'ENTER CRUMBUCKLE',
+      heroImage: '/media/crt/crt-05.webp',
+      pillars: ['Visual', 'Sonic', 'Narrative'],
+    },
   ];
 
   const researchDisciplines = [

@@ -1,175 +1,99 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import "./WorkHandoff.css";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+const C = "/images/comviewmedia/";
+const S = "/images/projects/shawty/shawty-";
 
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-
-interface WorkCard {
-  index: string;
-  title: string;
-  category: string;
-  description: string;
-  image: string;
-  alt: string;
-  to: string;
-  cta: string;
-}
-
-const SELECTED_WORK: WorkCard[] = [
-  {
-    index: "01",
-    title: "Motion & Directing",
-    category: "Film / Commercial",
-    description:
-      "High-contrast cinema optics, commercial campaigns, and visual narrative systems directed by Gerdy Abelard.",
-    image: "/images/work-motion.jpg",
-    alt: "Still frame from Gerdy Abelard motion directing reel",
-    to: "/film",
-    cta: "Watch Film",
-  },
-  {
-    index: "02",
-    title: "Shawty — Short Film",
-    category: "Narrative / Direction",
-    description:
-      "Atmospheric character study shot in nocturnal sodium and CRT-lit interiors.",
-    image: "/images/projects/shawty/shawty-48s.jpg",
-    alt: "Frame from Shawty short film",
-    to: "/work",
-    cta: "View Work",
-  },
-  {
-    index: "03",
-    title: "Editorial Stills",
-    category: "Photography / Archive",
-    description:
-      "Portraits, surreal monochrome studies, and sculptural editorial frames.",
-    image: "/images/work-stills.jpeg",
-    alt: "Editorial portrait photograph by Gerdy Abelard",
-    to: "/archive",
-    cta: "Open Archive",
-  },
-  {
-    index: "04",
-    title: "Venture Systems",
-    category: "Comviewmedia / Ophionoir / Overhaultrain",
-    description:
-      "Independent brands, production architecture, and physical-world products built from the ground up.",
-    image: "/images/ventures/comviewmedia-og.jpg",
-    alt: "Comviewmedia venture visual",
-    to: "/ventures",
-    cta: "Explore Ventures",
-  },
+// Swap these for any images. `work` picks the project a tile belongs to.
+const WORK = [
+  { title: "Motion & Directing", to: "/film" },
+  { title: "Shawty, a short film", to: "/work" },
+  { title: "Editorial Stills", to: "/archive" },
+  { title: "Venture Systems", to: "/ventures" },
+];
+const TILES = [
+  { src: `${C}11C1F314-7D4D-4397-B885-7322031B62A2.JPEG`, work: 0 },
+  { src: `${S}48s.jpg`, work: 1 },
+  { src: `${C}367A1A36-DBEA-4479-A208-4733243D3885.JPEG`, work: 2 },
+  { src: "/images/ventures/comviewmedia-og.jpg", work: 3 },
+  { src: `${C}3F93AE2E-9D14-434B-996D-AA69150AB018.JPEG`, work: 0 },
+  { src: `${S}96s.jpg`, work: 1 },
+  { src: `${C}466E1840-3160-4130-81D8-2A633816D7B0.JPEG`, work: 2 },
+  { src: `${C}4B9CC685-E658-4686-9C80-F1C8A1F8F34B.JPEG`, work: 0 },
+  { src: `${S}173s.jpg`, work: 1 },
+  { src: `${C}5B2D6299-114F-4212-ABDA-0FD0D1AFF831.JPEG`, work: 2 },
 ];
 
+type Phase = "strip" | "ring" | "focus";
+const DURATION: Record<Phase, number> = { strip: 2000, ring: 4500, focus: 3500 };
+
 export default function WorkHandoff() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState<Phase>("strip");
+  const [focus, setFocus] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const [still] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.35 });
+    if (stage.current) io.observe(stage.current);
+    return () => io.disconnect();
+  }, []);
 
-      mm.add(
-        {
-          motion: "(prefers-reduced-motion: no-preference)",
-          reduce: REDUCED_MOTION_QUERY,
-        },
-        (context) => {
-          const section = sectionRef.current;
-          const surface = section?.querySelector<HTMLElement>(".work-handoff__surface");
-          if (!section || !surface || context.conditions?.reduce) return;
+  useEffect(() => {
+    if (!visible || still) return;
+    const t = window.setTimeout(() => {
+      if (phase === "ring") setPhase("focus");
+      else {
+        if (phase === "focus") setFocus((f) => (f + 1) % TILES.length);
+        setPhase(phase === "strip" ? "ring" : "strip");
+      }
+    }, DURATION[phase]);
+    return () => window.clearTimeout(t);
+  }, [phase, visible, still]);
 
-          gsap.fromTo(
-            surface,
-            { filter: "blur(16px)", opacity: 0.35, scale: 0.97 },
-            {
-              filter: "blur(0px)",
-              opacity: 1,
-              scale: 1,
-              ease: "none",
-              force3D: true,
-              scrollTrigger: {
-                trigger: section,
-                start: "top 95%",
-                end: "top 30%",
-                scrub: 0.3,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-        },
-      );
+  // The ring turns while tiles stay upright.
+  useEffect(() => {
+    if (!visible || still || phase !== "ring") return;
+    let id = 0;
+    let last = performance.now();
+    let turn = parseFloat(stage.current?.style.getPropertyValue("--turn") || "0");
+    const tick = (now: number) => {
+      turn += (now - last) * 0.012;
+      last = now;
+      stage.current?.style.setProperty("--turn", `${turn}deg`);
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [phase, visible, still]);
 
-      return () => mm.revert();
-    },
-    { scope: sectionRef },
-  );
+  const shown = still ? "ring" : phase;
+  const active = WORK[TILES[focus].work];
 
   return (
-    <section
-      ref={sectionRef}
-      id="work-handoff"
-      className="work-handoff"
-      data-scene="work-handoff"
-      aria-label="Selected work"
-    >
-      <div className="work-handoff__surface">
-        <div className="work-handoff__inner">
-          <header className="work-handoff__head">
-            <div>
-              <p className="work-handoff__eyebrow">ACT III / SELECTED WORK</p>
-              <h2 className="work-handoff__title">BUILT FOR THE REAL WORLD</h2>
-            </div>
-            <Link to="/work" className="work-handoff__cta">
-              ALL WORK <span aria-hidden="true">→</span>
-            </Link>
-          </header>
-
-          <div className="work-handoff__grid">
-            {SELECTED_WORK.map((item) => (
-              <article key={item.index} className="work-card">
-                <Link to={item.to} className="work-card__link">
-                  <div className="work-card__media">
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="work-card__index" aria-hidden="true">
-                      {item.index}
-                    </span>
-                  </div>
-                  <div className="work-card__body">
-                    <p className="work-card__category">{item.category}</p>
-                    <h3 className="work-card__title">{item.title}</h3>
-                    <p className="work-card__desc">{item.description}</p>
-                    <span className="work-card__action">
-                      {item.cta} <span aria-hidden="true">→</span>
-                    </span>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
-
-          <div className="work-handoff__footer-bar">
-            <Link to="/work" className="work-handoff__primary">
-              ENTER FULL ARCHIVE <span aria-hidden="true">→</span>
-            </Link>
-            <div className="work-handoff__quick-links">
-              <Link to="/film">FILM</Link>
-              <Link to="/archive">ARCHIVE</Link>
-              <Link to="/ventures">VENTURES</Link>
-              <Link to="/contact">CONTACT</Link>
-            </div>
-          </div>
-        </div>
+    <section id="work-handoff" className="work-handoff" data-scene="work-handoff" aria-label="Selected work">
+      <div ref={stage} className={`orbit orbit--${shown}`}>
+        <img className="orbit__backdrop" src={TILES[focus].src} alt="" />
+        <h2 className="orbit__title">
+          <span>Built for the</span>
+          <span>real world</span>
+        </h2>
+        {TILES.map((tile, i) => (
+          <button
+            key={tile.src}
+            type="button"
+            className={`orbit__tile${i === focus ? " is-focus" : ""}`}
+            style={{ "--i": i } as CSSProperties}
+            aria-label={`Show ${WORK[tile.work].title}`}
+            onClick={() => { setFocus(i); setPhase("focus"); }}
+          >
+            <img src={tile.src} alt="" loading="lazy" decoding="async" />
+          </button>
+        ))}
+        <Link to={active.to} className="orbit__caption">{active.title}</Link>
+        <Link to="/work" className="orbit__all">All work</Link>
       </div>
     </section>
   );
