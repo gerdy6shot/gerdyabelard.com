@@ -62,3 +62,35 @@ html .unfazed .scene-unfazed__reflect {
   -webkit-mask-image: linear-gradient(to bottom, transparent 11%, #000 30%, #000 70%, transparent 89%);
   mask-image: linear-gradient(to bottom, transparent 11%, #000 30%, #000 70%, transparent 89%);
 }
+
+html .unfazed .scene-unfazed__backdrop,
+html .unfazed .scene-unfazed__reflect {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 11%, #000 30%, #000 70%, transparent 89%);
+  mask-image: linear-gradient(to bottom, transparent 11%, #000 30%, #000 70%, transparent 89%);
+}
+
+/* Floating bodies behind the TV stack. */
+html .bodies.bodies--seated { z-index: -1; -webkit-mask-image: none; mask-image: none; }
+
+/* TV stack: bodies behind it, floor carried into Act III. */
+html .bodies.bodies--seated { z-index: -1; -webkit-mask-image: none; mask-image: none; }
+html .unfazed .work-handoff { background: url("/images/act3-floor.webp") top center / max(100%, 900px) auto no-repeat; }
+
+/* Plain layers only: blends, masks and filters on video caused redraw glitches. */
+html .bodies.bodies { mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; }
+html .unfazed .scene-bodies__media,
+html .unfazed .scene-unfazed__stage,
+html .unfazed .scene-seated__stage { -webkit-mask-image: none; mask-image: none; }
+html .unfazed .scene-unfazed__backdrop,
+html .unfazed .scene-unfazed__reflect { display: none; }
+html .bodies.bodies--standing { opacity: 0.75; }
+html .bodies.bodies--seated { opacity: 0.55; }
+html .bodies.bodies--work { opacity: 0.3; }
+/* Simple top and bottom fade behind the standing figure. */
+html .unfazed .scene-unfazed__stage::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(to bottom, #000, transparent 25%, transparent 75%, #000);
+}
+
+/* No TV screens or CRT effect: just the floor. */
+html .unfazed .scene-seated__screens { display: none; }

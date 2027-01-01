@@ -1,5 +1,5 @@
 {
-  "videoInSky": true,
+  "videoInSky": false,
   "plate": {
     "webp": "/images/layers/unfazed-plate.webp",
     "jpg": "/images/layers/unfazed-plate.jpg",
