@@ -1,0 +1,44 @@
+{
+  "videoInSky": true,
+  "plate": {
+    "webp": "/images/layers/unfazed-plate.webp",
+    "jpg": "/images/layers/unfazed-plate.jpg",
+    "width": 5400,
+    "height": 4200,
+    "sourceX": 1950,
+    "sourceY": 1300,
+    "sourceWidth": 1500,
+    "sourceHeight": 2000,
+    "parallaxVh": 2
+  },
+  "skyVideo": {
+    "src": "/media/backdrop-loop.mp4",
+    "webm": "/media/backdrop-loop.webm",
+    "poster": "/media/backdrop-poster.webp",
+    "mask": "/images/layers/sky-video-mask.webp",
+    "opacity": 0.14,
+    "parallaxVh": 0.8
+  },
+  "figure": {
+    "webp": "/images/layers/gerdy-seated.webp",
+    "png": "/images/layers/gerdy-seated.png",
+    "boundsLeft": 269,
+    "boundsTop": 239,
+    "boundsRight": 1356,
+    "boundsBottom": 1880,
+    "feetSourceY": 1920,
+    "desktopHeight": 0.48,
+    "mobileHeight": 0.43,
+    "mobileFrameWidth": 1400,
+    "parallaxVh": 5.2,
+    "centerX": 632
+  },
+  "lockup": {
+    "desktopWidth": 0.36,
+    "mobileWidth": 0.84,
+    "maxHeightRatio": 0.55,
+    "bottom": 0.022,
+    "gap": 0.028,
+    "towerTop": 55
+  }
+}

@@ -167,6 +167,9 @@ export default function BodiesScene() {
       <div className="scene-bodies__vignette" aria-hidden="true" />
       <div className="scene-bodies__grain" aria-hidden="true" />
       <div className="scene-bodies__fade" aria-hidden="true" />
+      <div className="scene-header-track" aria-hidden="true">
+        <div className="scene-header-fade" />
+      </div>
       <div className="scene-bodies__content" />
     </section>
   );
