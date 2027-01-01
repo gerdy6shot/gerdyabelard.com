@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import BackdropVideo, { backdropVideo } from "./BackdropVideo";
 import layers from "./unfazed-layers.json";
+import SceneEdgeFades from "./SceneEdgeFades";
 import "./UnfazedScene.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,6 +19,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function UnfazedScene() {
   const sceneRef = useRef<HTMLElement>(null);
   const figureRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onLoad = () => ScrollTrigger.refresh();
@@ -48,10 +50,12 @@ export default function UnfazedScene() {
         } as CSSProperties
       }
     >
-      <div className="scene-unfazed__stage">
+      <div ref={stageRef} className="scene-unfazed__stage">
         {backdropVideo && (
           <BackdropVideo sceneRef={sceneRef} figureRef={figureRef} config={backdropVideo} />
         )}
+
+        <SceneEdgeFades sceneRef={sceneRef} stageRef={stageRef} entry />
 
         <div ref={figureRef} className="scene-unfazed__standing">
           <picture>
