@@ -51,7 +51,7 @@ export default function UnfazedScene() {
       }
     >
       <div ref={stageRef} className="scene-unfazed__stage">
-        {backdropVideo && (
+        {false && backdropVideo && (
           <BackdropVideo sceneRef={sceneRef} figureRef={figureRef} config={backdropVideo} />
         )}
 

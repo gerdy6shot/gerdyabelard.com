@@ -10,7 +10,9 @@ export default function SiteBackdrop() {
     video.muted = true;
     let raf = 0;
     const play = () => {
-      if (video.paused) void video.play().catch(() => {});
+      // AFTER-INTRO
+      if (window.scrollY < window.innerHeight * 0.4) video.pause();
+      else if (video.paused) void video.play().catch(() => {});
       // Also restart the opening video if Low Power Mode held it back.
       const act1 = document.querySelector<HTMLVideoElement>(".scene-bodies__video");
       if (act1?.paused && act1.getBoundingClientRect().bottom > 0) void act1.play().catch(() => {});
@@ -21,7 +23,7 @@ export default function SiteBackdrop() {
       const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       video.style.transform = `translate3d(0, ${8 - progress * 16}%, 0)`;
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(drift); };
+    const onScroll = () => { play(); if (!raf) raf = requestAnimationFrame(drift); };
     play();
     drift();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -37,7 +39,7 @@ export default function SiteBackdrop() {
   return (
     <div className="site-backdrop-wrap" aria-hidden="true">
       <div className="site-backdrop-box">
-        <video ref={ref} className="site-backdrop" src="/media/bodies-site.mp4" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} />
+        <video ref={ref} className="site-backdrop" src={window.matchMedia("(max-width: 900px), (pointer: coarse)").matches ? "/media/bodies-site-small.mp4" : "/media/bodies-site.mp4"} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
       </div>
     </div>
   );

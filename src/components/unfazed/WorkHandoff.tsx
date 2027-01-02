@@ -13,16 +13,16 @@ const WORK = [
   { title: "Venture Systems", to: "/ventures" },
 ];
 const TILES = [
-  { src: `${C}11C1F314-7D4D-4397-B885-7322031B62A2.JPEG`, work: 0 },
-  { src: `${S}48s.jpg`, work: 1 },
-  { src: `${C}367A1A36-DBEA-4479-A208-4733243D3885.JPEG`, work: 2 },
-  { src: "/images/ventures/comviewmedia-og.jpg", work: 3 },
-  { src: `${C}3F93AE2E-9D14-434B-996D-AA69150AB018.JPEG`, work: 0 },
-  { src: `${S}96s.jpg`, work: 1 },
-  { src: `${C}466E1840-3160-4130-81D8-2A633816D7B0.JPEG`, work: 2 },
-  { src: `${C}4B9CC685-E658-4686-9C80-F1C8A1F8F34B.JPEG`, work: 0 },
-  { src: `${S}173s.jpg`, work: 1 },
-  { src: `${C}5B2D6299-114F-4212-ABDA-0FD0D1AFF831.JPEG`, work: 2 },
+  { src: "/images/work-small/11C1F314-7D4D-4397-B885-7322031B62A2.jpg", work: 0 },
+  { src: "/images/work-small/shawty-48s.jpg", work: 1 },
+  { src: "/images/work-small/367A1A36-DBEA-4479-A208-4733243D3885.jpg", work: 2 },
+  { src: "/images/work-small/comviewmedia-og.jpg", work: 3 },
+  { src: "/images/work-small/3F93AE2E-9D14-434B-996D-AA69150AB018.jpg", work: 0 },
+  { src: "/images/work-small/shawty-96s.jpg", work: 1 },
+  { src: "/images/work-small/466E1840-3160-4130-81D8-2A633816D7B0.jpg", work: 2 },
+  { src: "/images/work-small/4B9CC685-E658-4686-9C80-F1C8A1F8F34B.jpg", work: 0 },
+  { src: "/images/work-small/shawty-173s.jpg", work: 1 },
+  { src: "/images/work-small/5B2D6299-114F-4212-ABDA-0FD0D1AFF831.jpg", work: 2 },
 ];
 
 type Phase = "strip" | "ring" | "focus";

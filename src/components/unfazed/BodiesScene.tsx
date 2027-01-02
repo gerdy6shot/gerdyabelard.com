@@ -8,7 +8,10 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 // Muted 8.0s loop of Gerdy's footage of dancers falling and floating in a black
 // void (native 1100x720 from Video-3.mp4; see public/media/README.md).
-const BODIES_VIDEO = "/media/bodies-act1.mp4";
+// ACT1-PHONE
+const BODIES_VIDEO = window.matchMedia("(max-width: 900px), (pointer: coarse)").matches
+  ? "/media/bodies-act1-small.mp4"
+  : "/media/bodies-act1.mp4";
 const BODIES_POSTER = "/media/bodies-act1.webp";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -93,7 +96,7 @@ export default function BodiesScene() {
   useEffect(() => {
     const scene = sceneRef.current;
     const video = videoRef.current;
-    if (!scene || !video || reduced || mobile || failed) return;
+    if (!scene || !video || reduced || failed) return;
 
     let visible = false;
     let active = true;
@@ -133,7 +136,7 @@ export default function BodiesScene() {
     };
   }, [reduced, mobile, failed]);
 
-  const posterOnly = reduced || mobile || failed;
+  const posterOnly = reduced || failed;
 
   return (
     <section
