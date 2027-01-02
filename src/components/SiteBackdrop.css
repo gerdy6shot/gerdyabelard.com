@@ -1,96 +1,84 @@
 html { background: #000; }
 html body, html #root { background: transparent; }
-/* "screen" makes the clip's black disappear without any processing. */
-.bodies {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  object-fit: cover; mix-blend-mode: screen; pointer-events: none;
+.site-backdrop {
+  position: fixed; top: 0; left: 0; z-index: -1;
+  width: 100%; height: 120lvh; object-fit: cover;
+  opacity: 0.6; pointer-events: none;
 }
-.bodies--base { position: fixed; height: 100lvh; z-index: -1; opacity: 0.4; }
-.bodies--standing { z-index: 2; }
-.bodies--seated {
-  z-index: 5;
-  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 55%);
-  mask-image: linear-gradient(to bottom, #000 20%, transparent 55%);
-}
-.bodies--work { z-index: 0; opacity: 0.5; }
-/* Dim the static footage so the bodies read clearly. */
-html .unfazed .scene-unfazed__backdrop,
-html .unfazed .scene-unfazed__reflect { filter: brightness(0.3); }
+
+/* Act I is solid black, so its video never doubles with the one below. */
+html .unfazed .scene-bodies { background: #000; }
+html .unfazed .scene-unfazed { background: linear-gradient(to bottom, #000, transparent 60vh); }
+
+/* Everything after Act I lets the single video through. */
 html .min-h-screen[class*="bg-[#0"],
 html .unfazed,
-html .unfazed .work-handoff { background: transparent; }
+html .unfazed .scene-unfazed__stage,
+html .unfazed .scene-seated__stage { background: transparent; }
 
-/* One continuous black page: every Act dissolves into the next. */
+/* No dark bands, static footage or TV screens. */
 html .unfazed .scene-edge-fade--entry,
 html .unfazed .scene-edge-fade--exit,
-html .unfazed .scene-bodies__fade { display: none; }
-html .unfazed .scene-bodies,
-html .unfazed .scene-unfazed { background: transparent; }
-html .unfazed .scene-bodies__media,
-html .unfazed .bodies--work {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 72%, transparent);
-}
-html .unfazed .scene-bodies__media {
-  -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent);
-  mask-image: linear-gradient(to bottom, #000 68%, transparent);
-}
+html .unfazed .scene-bodies__fade,
 html .unfazed .scene-unfazed__backdrop,
-html .unfazed .scene-unfazed__reflect { filter: brightness(0.22); }
-
-/* No panel behind Act III. */
-html .unfazed .work-handoff,
-html .unfazed .work-handoff :is(.work-handoff__surface, .work-handoff__inner, .work-handoff__head, .orbit) {
-  background: none; border: 0; box-shadow: none; backdrop-filter: none;
-}
-html .unfazed .work-handoff__surface { filter: none !important; opacity: 1 !important; }
+html .unfazed .scene-unfazed__reflect,
+html .unfazed .scene-seated__screens,
 html .unfazed .work-handoff::before,
 html .unfazed .work-handoff::after,
 html .unfazed .work-handoff .orbit__backdrop { display: none; }
 
-/* Less enlargement on upright screens, so the bodies stay sharper. */
-@media (orientation: portrait) {
-  .bodies--standing, .bodies--work {
-    top: 15%; height: 70%;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
-  }
+/* Act III: no panel, just the floor carried down. */
+html .unfazed .work-handoff :is(.work-handoff__surface, .work-handoff__inner, .work-handoff__head, .orbit) {
+  background: none; border: 0; box-shadow: none; backdrop-filter: none;
+}
+html .unfazed .work-handoff__surface { filter: none !important; opacity: 1 !important; }
+html .unfazed .work-handoff {
+  border: 0; box-shadow: none;
+  background: url("/images/act3-floor.webp") top center / max(100%, 900px) auto no-repeat;
 }
 
-html .unfazed .scene-unfazed__backdrop,
-html .unfazed .scene-unfazed__reflect {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 11%, #000 30%, #000 70%, transparent 89%);
-  mask-image: linear-gradient(to bottom, transparent 11%, #000 30%, #000 70%, transparent 89%);
+/* SMALLER-BODIES: shown nearer its real size, so it stays sharp. */
+.site-backdrop-wrap {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.site-backdrop-box { position: relative; width: min(100%, 1000px); }
+html .site-backdrop { position: static; display: block; width: 100%; height: auto; opacity: 0.75; }
+.site-backdrop-box::after {
+  content: ""; position: absolute; inset: -12% 0;
+  background: radial-gradient(closest-side, transparent 55%, #000);
+}
+/* Seated figure stays planted: no drift away from the floor. */
+html .unfazed .scene-seated__anchor,
+html .unfazed .scene-seated__figure { transform: none !important; }
+
+/* Keep the whole scene inside the visible screen, including on phones. */
+html .unfazed .scene-seated__stage { height: calc(100svh - var(--unfazed-header-height)); }
+
+/* Intro video nearer its real size, so it looks sharper. */
+html .unfazed .scene-bodies__media {
+  background: #000; display: flex; align-items: center; justify-content: center;
+}
+html .unfazed .scene-bodies__video {
+  position: static; width: min(100%, 1000px); height: auto; max-height: 100%;
 }
 
-html .unfazed .scene-unfazed__backdrop,
-html .unfazed .scene-unfazed__reflect {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 11%, #000 30%, #000 70%, transparent 89%);
-  mask-image: linear-gradient(to bottom, transparent 11%, #000 30%, #000 70%, transparent 89%);
+/* Keep the whole scene inside the visible screen, including on phones. */
+html .unfazed .scene-seated__stage { height: calc(100svh - var(--unfazed-header-height)); }
+
+/* Intro video nearer its real size, so it looks sharper. */
+html .unfazed .scene-bodies__media {
+  background: #000; display: flex; align-items: center; justify-content: center;
+}
+html .unfazed .scene-bodies__video {
+  position: static; width: min(100%, 1000px); height: auto; max-height: 100%;
 }
 
-/* Floating bodies behind the TV stack. */
-html .bodies.bodies--seated { z-index: -1; -webkit-mask-image: none; mask-image: none; }
-
-/* TV stack: bodies behind it, floor carried into Act III. */
-html .bodies.bodies--seated { z-index: -1; -webkit-mask-image: none; mask-image: none; }
-html .unfazed .work-handoff { background: url("/images/act3-floor.webp") top center / max(100%, 900px) auto no-repeat; }
-
-/* Plain layers only: blends, masks and filters on video caused redraw glitches. */
-html .bodies.bodies { mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; }
-html .unfazed .scene-bodies__media,
-html .unfazed .scene-unfazed__stage,
-html .unfazed .scene-seated__stage { -webkit-mask-image: none; mask-image: none; }
-html .unfazed .scene-unfazed__backdrop,
-html .unfazed .scene-unfazed__reflect { display: none; }
-html .bodies.bodies--standing { opacity: 0.75; }
-html .bodies.bodies--seated { opacity: 0.55; }
-html .bodies.bodies--work { opacity: 0.3; }
-/* Simple top and bottom fade behind the standing figure. */
-html .unfazed .scene-unfazed__stage::after {
-  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(to bottom, #000, transparent 25%, transparent 75%, #000);
+/* Feather the intro video into the black so no box edge shows. */
+html .unfazed .scene-bodies__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(
+    ellipse min(50vw, 500px) min(32.7vw, 327px) at center,
+    transparent 45%, #000 100%
+  );
 }
-
-/* No TV screens or CRT effect: just the floor. */
-html .unfazed .scene-seated__screens { display: none; }

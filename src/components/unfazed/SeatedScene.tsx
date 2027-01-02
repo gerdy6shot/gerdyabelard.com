@@ -324,6 +324,24 @@ export default function SeatedScene() {
       figure.style.height = px(2000 * figureScale);
       figure.style.left = px(sw / 2 - center * figureScale);
       figure.style.top = px(foregroundFeetY - f.boundsBottom * figureScale);
+
+      // SEATED-LEFT: chair on the floor, lettering beside it.
+      const wordW = portrait ? sw * 0.56 : Math.min(floorWidth, sw * 0.4);
+      const wordH = wordW / FLOOR_ASPECT;
+      const wordX = portrait ? sw * 0.69 : sw * 0.57;
+      const size = Math.min(
+        (sh * 0.4) / visibleHeight,
+        (wordX - wordW / 2) / (f.boundsRight - f.boundsLeft),
+      );
+      const ground = Math.min(sh * 0.85, feetY + (sh - feetY) * 0.3); // RAISED
+      floorText.style.width = px(wordW / scale);
+      floorText.style.height = px(wordH / scale);
+      floorText.style.left = px(cx + (wordX - sw / 2 - wordW / 2) / scale);
+      floorText.style.top = px(feetPlateY + (ground - wordH * 0.6 - feetY) / scale);
+      figure.style.width = px(1500 * size);
+      figure.style.height = px(2000 * size);
+      figure.style.left = px(wordX - wordW / 2 - f.boundsRight * size);
+      figure.style.top = px(ground - f.boundsBottom * size);
     };
 
     layout();
